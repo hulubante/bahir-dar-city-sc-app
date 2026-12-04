@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -71,6 +74,23 @@ jobs:
 
       - name: Show package versions
         run: grep -E '^  [a-z_]+:$|version:' pubspec.lock | paste - - | head -60 || true
+
+      - name: Name the files
+        run: |
+          mkdir -p out
+          cp build/app/outputs/flutter-apk/app-release.apk "out/Bahir-Dar-City-SC-${{ github.run_number }}.apk"
+          cp build/app/outputs/bundle/release/app-release.aab "out/Bahir-Dar-City-SC-${{ github.run_number }}.aab"
+
+      - name: Publish download link
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: App build ${{ github.run_number }}
+          prerelease: true
+          body: |
+            Test build ${{ github.run_number }} of the Bahir Dar City SC app.
+            On an Android phone: tap the .apk file below to download and install it.
+          files: out/Bahir-Dar-City-SC-${{ github.run_number }}.apk
 
       - uses: actions/upload-artifact@v4
         with:
