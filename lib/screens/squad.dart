@@ -77,6 +77,8 @@ class PlayerCard extends StatelessWidget {
                     child: Container(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(6)),
                         child: Text(t('u23'), style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: navy)))),
+              if (p['captain'] == 1 || p['captain'] == 2)
+                Positioned(left: 8, bottom: 8, child: CaptainBadge(p['captain'] as int)),
             ]),
           ),
           Padding(
@@ -118,6 +120,10 @@ class PlayerSheet extends StatelessWidget {
               Text(s(p['name']), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: navy)),
               Text([if (s(p['number']).isNotEmpty) '#${s(p['number'])}', s(p['position']), s(p['nationality'])].where((x) => x.isNotEmpty).join(' · '),
                   style: const TextStyle(color: Colors.black54)),
+              if (p['captain'] == 1 || p['captain'] == 2)
+                Padding(padding: const EdgeInsets.only(top: 6),
+                    child: Row(children: [CaptainBadge(p['captain'] as int, size: 22), const SizedBox(width: 6),
+                      Text(t(p['captain'] == 1 ? 'captain' : 'captain2'), style: const TextStyle(fontWeight: FontWeight.w700, color: navy))])),
             ])),
           ]),
           const SizedBox(height: 22),
@@ -272,4 +278,22 @@ class _Records extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Captain armband: "C" for the captain, "C2" for the second captain.
+class CaptainBadge extends StatelessWidget {
+  const CaptainBadge(this.rank, {super.key, this.size = 28});
+  final int rank;
+  final double size;
+  @override
+  Widget build(BuildContext context) => Tooltip(
+        message: t(rank == 1 ? 'captain' : 'captain2'),
+        child: Container(
+          height: size, constraints: BoxConstraints(minWidth: size), padding: const EdgeInsets.symmetric(horizontal: 5),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: const Color(0xFFF2C14E), borderRadius: BorderRadius.circular(size / 2),
+              border: Border.all(color: Colors.white, width: 2), boxShadow: const [BoxShadow(blurRadius: 4, color: Colors.black38)]),
+          child: Text(rank == 1 ? 'C' : 'C2', style: TextStyle(fontSize: size * .46, fontWeight: FontWeight.w900, color: navy)),
+        ),
+      );
 }

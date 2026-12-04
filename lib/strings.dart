@@ -71,6 +71,8 @@ const Map<String, List<String>> _t = {
   'related': ['More news', 'ተጨማሪ ዜናዎች'],
   'load_more': ['Load more', 'ተጨማሪ ጫን'],
   'u23': ['U-23', 'ከ23 በታች'],
+  'captain': ['Captain', 'አምበል'],
+  'captain2': ['2nd captain', 'ምክትል አምበል'],
   'about_app': ['About the app', 'ስለ መተግበሪያው'],
 };
 
