@@ -157,6 +157,8 @@ main{padding-top:30px}
 .subw .ar{position:absolute;top:36px;z-index:2;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .subw .ar.l{left:-8px}.subw .ar.r{right:-8px}
 @media(max-width:860px){.subw .ar{display:none}}
+/* one category menu per screen size: sidebar on computers, ☰ slide-in on phones */
+@media(min-width:861px){#menuBtn{display:none}}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:4px}
 .crumb button{border:0;background:none;padding:0;color:var(--redd);font-weight:700;min-height:0}
 /* checkout */
@@ -379,8 +381,7 @@ function openMenu(){$("mnav").classList.add("on");$("mscrim").classList.add("on"
 function closeMenu(){$("mnav").classList.remove("on");$("mscrim").classList.remove("on")}
 function drawSubs(){
   const w=$("subs").parentElement;
-  const items=st.cat==="all"
-    ?CATS.filter(c=>c[0]!=="all").map(([k,n,ic])=>({k,l:"",n,ic,c:nIn(k),on:false}))
+  const items=st.cat==="all"?[]
     :[{k:st.cat,l:"",n:"All",ic:CATS.find(c=>c[0]===st.cat)[2],c:nIn(st.cat),on:!st.sub},...(SUB[st.cat]||[]).map(([l,ic])=>({k:st.cat,l,n:l,ic,c:nSub(st.cat,l),on:st.sub===l}))];
   $("subs").innerHTML=items.map(i=>`<button type="button" role="listitem" data-pick="${i.k}" data-sub="${esc(i.l)}" aria-pressed="${i.on}"><span class="si" aria-hidden="true">${i.ic}</span>${esc(i.n)}<small>${ls(i.c)}</small></button>`).join("");
   w.hidden=!items.length;
