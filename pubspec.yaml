@@ -1,7 +1,7 @@
 name: app
 description: Official app of Bahir Dar City Sport Club.
 publish_to: 'none'
-version: 2.1.0+6
+version: 2.2.0+8
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
