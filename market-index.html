@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a7d3c">
 <title>Youtopia Market</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -10,10 +11,10 @@
 /* VOICE everyday trade: a busy wholesale market, clear and quick to scan
    IDEA a Merkato stall row: each card is a stall, price painted large, MOQ on a tag
    PICTURE the live product grid itself, with drawn product photos
-   COLOUR white ground, tomato red header band, ink, yellow price tags
+   COLOUR white ground, green header band, ink, yellow accents
    TYPE Figtree 800 for prices and titles, Figtree 400-600 for text
    LAYOUT header band, category rail, filters left + grid right; phone: stacked, filters in a row */
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#17171a,#f1f1ee);--mute:light-dark(#62626a,#a8a8a8);--line:light-dark(#e4e4e0,#2e2e2e);--red:#d7372f;--redd:light-dark(#b52a23,#ff6b62);--yel:#ffc93c;--chip:light-dark(#fbeceb,#3a1e1c)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#17171a,#f1f1ee);--mute:light-dark(#62626a,#a8a8a8);--line:light-dark(#e4e4e0,#2e2e2e);--red:#0a7d3c;--redd:light-dark(#06612e,#5fd896);--err:light-dark(#c4281f,#ff6b62);--yel:#ffc93c;--chip:light-dark(#fbeceb,#3a1e1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -55,7 +56,7 @@ aside h2{font-size:17px;margin:0 0 12px}
 .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .ph{aspect-ratio:1;position:relative}
 .ph svg{width:100%;height:100%;display:block}
-.tag{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px}
+.tag{position:absolute;left:10px;top:10px;background:var(--yel);color:#17171a;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px}
 .tag.loc{background:#17171a}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
 .t{font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
@@ -117,11 +118,11 @@ aside h2{font-size:17px;margin:0 0 12px}
 .f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
 .fl{margin-bottom:16px}
 .fl label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-.fl label i{color:#d7372f;font-style:normal}
+.fl label i{color:var(--err);font-style:normal}
 .fl input,.fl select,.fl textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 16px;font-size:16px}
 .fl textarea{border-radius:16px}
-.fl .err{color:var(--redd);font-size:13px;margin-top:4px;display:none}
-.fl.bad input,.fl.bad select{border-color:var(--redd)}
+.fl .err{color:var(--err);font-size:13px;margin-top:4px;display:none}
+.fl.bad input,.fl.bad select{border-color:var(--err)}
 .fl.bad .err{display:block}
 #map{height:240px;border:1px solid var(--line);border-radius:8px;margin-top:10px;background:#e9efe9}
 .mapsr{display:flex;gap:8px}
@@ -136,13 +137,13 @@ aside h2{font-size:17px;margin:0 0 12px}
 .sumc .q{display:inline-flex;align-items:center;gap:6px;margin-top:6px}
 .sumc .q button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:800;min-height:0}
 .sumc .q input{width:64px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;text-align:center;background:var(--bg);font-size:15px}
-.sumc .rm{background:none;border:0;color:var(--redd);font-size:13px;font-weight:700;padding:0;margin-left:6px;min-height:0}
+.sumc .rm{background:none;border:0;color:var(--err);font-size:13px;font-weight:700;padding:0;margin-left:6px;min-height:0}
 .sumc tfoot th{font-weight:800}
 .ship label{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 0;font-weight:400}
 .pay{border-top:1px solid var(--line);margin-top:6px}
 .pay .opt{border-bottom:1px dashed var(--line);padding:12px 4px}
 .pay .opt>label{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
-.pay .opt input{accent-color:#1a62d6;width:16px;height:16px}
+.pay .opt input{accent-color:var(--red);width:16px;height:16px}
 .pay .tb{margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-weight:800;font-size:12px;color:#0b6ecf;white-space:nowrap}
 .pay .desc{display:none;background:var(--bg);margin:10px -4px -12px;padding:12px;font-size:13px;color:var(--mute)}
 .pay .opt.sel .desc{display:block}
@@ -164,7 +165,7 @@ aside h2{font-size:17px;margin:0 0 12px}
 <div class="pv" role="note">Preview: sample products and suppliers only. Youtopia Market is not taking orders yet.</div>
 <header>
   <div class="top">
-    <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="34" height="24" rx="3" fill="#fff"/><path d="M3 14 L8 4 H32 L37 14 Z" fill="#ffc93c"/><path d="M3 14 q5.6 6 11.3 0 q5.7 6 11.4 0 q5.6 6 11.3 0" fill="#ffc93c"/><rect x="15" y="22" width="10" height="14" fill="#d7372f"/></svg>Youtopia Market</div>
+    <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="34" height="24" rx="3" fill="#fff"/><path d="M3 14 L8 4 H32 L37 14 Z" fill="#ffc93c"/><path d="M3 14 q5.6 6 11.3 0 q5.7 6 11.4 0 q5.6 6 11.3 0" fill="#ffc93c"/><rect x="15" y="22" width="10" height="14" fill="#0a7d3c"/></svg>Youtopia Market</div>
     <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="Search products, e.g. hoodies, coffee, solar" aria-label="Search products"><button type="submit">Search</button></form>
     <div class="acts">
       <button type="button" id="shipBtn">Deliver to: Addis Ababa</button>
