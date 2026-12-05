@@ -91,11 +91,12 @@
   '.mx-tb td{padding:10px 8px;border-top:1px solid #f1f5f9;text-align:center}.mx-tb td.t{text-align:left;display:flex;align-items:center;gap:8px}.mx-tb td.t img{width:22px;height:22px;object-fit:contain}' +
   '.mx-tb tr.hl td{background:#ecfdf5;font-weight:700}.mx-tb td.pos{font-weight:800;color:var(--n)}.mx-tb td.pts{font-weight:800}' +
   '.mx-more{display:block;text-align:center;padding:12px;font-weight:700;color:var(--sky);text-decoration:none}' +
-  '.mx-tk{margin-top:14px;margin-bottom:0}.mx-tkp{margin:0;position:relative}.mx-tkp img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}' +
-  '.mx-tkp figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 10px;background:linear-gradient(transparent,rgba(7,26,71,.85));color:#fff;font:700 14px Inter,sans-serif}.mx-tkl>div{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid #f1f5f9;font-size:15px}' +
-  '.mx-tkl small{display:block;color:var(--mut);font-size:12.5px;font-weight:500}.mx-tkl em{font-style:normal;font-weight:800;color:var(--n)}' +
-  '.mx-tkb{display:block;margin:14px 16px 8px;text-align:center;background:var(--n);color:#fff!important;text-decoration:none;font-weight:800;padding:14px;border-radius:12px}' +
-  '.mx-tkn{margin:0 16px 14px;color:var(--mut);font-size:12.5px;text-align:center}' +
+  '.mx-tk{margin-top:12px;margin-bottom:0}.mx-tkh{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #f1f5f9}' +
+  '.mx-tkh img{width:56px;height:38px;object-fit:cover;border-radius:8px;flex:none}.mx-tkh span{flex:1;min-width:0}.mx-tkh b{display:block;font-size:14px;color:var(--n)}.mx-tkh small{display:block;font-size:11.5px;color:var(--mut)}' +
+  '.mx-tkb{flex:none;background:var(--n);color:#fff!important;text-decoration:none;font-weight:800;font-size:13px;padding:8px 16px;border-radius:20px}' +
+  '.mx-tkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:10px 12px}' +
+  '.mx-tkl>div{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;font-weight:700}' +
+  '.mx-tkl small{color:var(--mut);font-weight:500;font-size:11px}.mx-tkl em{font-style:normal;font-weight:800;color:var(--n);white-space:nowrap}' +
   '.mx-nw{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid #f1f5f9;text-decoration:none;color:inherit;align-items:flex-start}.mx-nw:last-child{border-bottom:0}' +
   '.mx-nw img{width:120px;height:72px;flex:none;object-fit:cover;border-radius:10px}.mx-nw em{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--sky);text-transform:uppercase;letter-spacing:.05em}' +
   '.mx-nw b{display:block;font-size:15px;line-height:1.3;margin-top:2px;color:var(--n)}.mx-nw small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:13px;margin-top:4px}' +
@@ -110,13 +111,14 @@
     ['Cat.1', 'Belay Zeleke', null], ['Cat.2', 'Zimbaba', 100], ['Cat.3', '', 200], ['Premium', '', 400], ['VIP', '', 700]]};
   function ticketCard(m){
     if (m.status !== 'scheduled' || !m.home.is_us) return '';
-    return '<div class="mx-card mx-tk"><h3>🎟 Tickets<span class="r" style="font-weight:600;color:#64748b;font-size:12.5px">Official · EthioSport</span></h3>' +
-      '<figure class="mx-tkp"><img src="' + TICKETS.photo + '" alt="Bahir Dar International Stadium" loading="lazy"><figcaption>Bahir Dar International Stadium</figcaption></figure>' +
+    return '<div class="mx-card mx-tk"><div class="mx-tkh"><img src="' + TICKETS.photo + '" alt="Bahir Dar International Stadium">' +
+      '<span><b>🎟 Tickets</b><small>Official · EthioSport · prices incl. fees</small></span>' +
+      '<a class="mx-tkb" href="' + TICKETS.url + '" target="_blank" rel="noopener">Buy</a></div>' +
       '<div class="mx-tkl">' + TICKETS.cats.map(function(c){
-        return '<div><span><b>' + esc(c[0]) + '</b>' + (c[1] ? '<small>' + esc(c[1]) + '</small>' : '') + '</span><em>' + (c[2] != null ? 'ETB ' + c[2] : 'See ticket site') + '</em></div>';
-      }).join('') + '</div><a class="mx-tkb" href="' + TICKETS.url + '" target="_blank" rel="noopener">Buy tickets on EthioSport →</a>' +
-      '<p class="mx-tkn">Prices include fees. Tickets are sold only on the official league ticket site and the EthioSport app.</p></div>';
+        return '<div><span>' + esc(c[0]) + (c[1] ? ' <small>' + esc(c[1]) + '</small>' : '') + '</span><em>' + (c[2] != null ? 'ETB ' + c[2] : '—') + '</em></div>';
+      }).join('') + '</div></div>';
   }
+
 
   function ring(t, pc, side, yc, rc){
     var p = pc == null ? 100 : pc;
