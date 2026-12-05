@@ -80,6 +80,8 @@ const Map<String, List<String>> _t = {
   'mc_tickets': ['Tickets', 'ትኬት'],
   'mc_tickets_sub': ['Official · EthioSport · prices incl. fees', 'ይፋዊ · EthioSport · ዋጋው ክፍያዎችን ያካትታል'],
   'mc_buy': ['Buy', 'ግዛ'],
+  'mc_free': ['Free entry', 'መግቢያ በነጻ'],
+  'mc_free_badge': ['FREE', 'ነጻ'],
   'mc_events': ['Events', 'ክስተቶች'],
   'mc_lineups': ['Line-ups', 'አሰላለፍ'],
   'mc_stats': ['Stats', 'ስታቲስቲክስ'],

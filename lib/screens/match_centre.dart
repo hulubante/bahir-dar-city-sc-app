@@ -385,7 +385,10 @@ class _EventsTab extends StatelessWidget {
     final r = '${_count(ev, 'red', 'home')}-${_count(ev, 'red', 'away')}';
     final news = l(d['news']).map((e) => m(e)).toList();
     return Column(children: [
-      if (s(mt['status']) == 'scheduled' && i(m(mt['home'])['is_us']) == 1) const _TicketBox(),
+      if (d.containsKey('tickets'))
+        ...(d['tickets'] == null ? const <Widget>[] : [m(d['tickets'])['free'] == true ? _FreeEntryBox(m(d['tickets'])) : const _TicketBox()])
+      else if (s(mt['status']) == 'scheduled' && i(m(mt['home'])['is_us']) == 1)
+        const _TicketBox(),
       if (news.isNotEmpty)
         _Box(title: t('mc_news'), children: [
           for (final n in news) Padding(padding: const EdgeInsets.fromLTRB(4, 4, 4, 0), child: NewsRow(n)),
@@ -814,6 +817,42 @@ const _ticketCats = [
   ['Premium', '', 'ETB 400'],
   ['VIP', '', 'ETB 700'],
 ];
+
+/// Women's home matches: entry is free, so no prices and no Buy button.
+class _FreeEntryBox extends StatelessWidget {
+  const _FreeEntryBox(this.tk);
+  final Map<String, dynamic> tk;
+
+  @override
+  Widget build(BuildContext context) {
+    final am = lang.value == 'am';
+    final title = s(am && s(tk['title_am']).isNotEmpty ? tk['title_am'] : tk['title']);
+    final note = s(am && s(tk['note_am']).isNotEmpty ? tk['note_am'] : tk['note']);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: _line)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
+          child: Row(children: [
+            NetImage(img('/app/stadium-bahirdar.jpg'), width: 56, height: 38, radius: BorderRadius.circular(8)),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text('🎟 ${title.isEmpty ? t('mc_free') : title}', style: const TextStyle(color: navy, fontWeight: FontWeight.w900, fontSize: 14)),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+              decoration: BoxDecoration(color: const Color(0xFF16A34A), borderRadius: BorderRadius.circular(20)),
+              child: Text(t('mc_free_badge'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 13)),
+            ),
+          ]),
+        ),
+        if (note.isNotEmpty)
+          Padding(padding: const EdgeInsets.fromLTRB(12, 0, 12, 10), child: Text(note, style: const TextStyle(color: Colors.black87, fontSize: 13))),
+      ]),
+    );
+  }
+}
 
 class _TicketBox extends StatelessWidget {
   const _TicketBox();
