@@ -22,7 +22,6 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.pv{background:var(--yel);color:#17171a;text-align:center;font-size:14px;font-weight:600;padding:6px 16px}
 header{background:var(--red);color:#fff;padding:14px max(3vw,16px) 0;position:sticky;top:0;z-index:5}
 .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:1400px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
@@ -90,7 +89,7 @@ aside h2{font-size:17px;margin:0 0 12px}
 .dr.on{transform:none}
 .dr .x{position:absolute;right:12px;top:12px;border:0;background:var(--bg);border-radius:999px;width:44px;height:44px;font-size:22px}
 .dr h3{font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:8px 50px 8px 0}
-.dr .ph{border-radius:12px;overflow:hidden;max-height:300px;aspect-ratio:auto;height:300px}
+.dr .ph{border-radius:12px;overflow:hidden;max-height:320px;aspect-ratio:auto;height:320px;background:#fff;border:1px solid var(--line)}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
 .tiers div{background:var(--bg);border-radius:10px;padding:10px}
 .tiers b{display:block;font-size:18px;white-space:nowrap}
@@ -106,6 +105,23 @@ aside h2{font-size:17px;margin:0 0 12px}
 .ok.on{display:block}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:#17171a;color:#fff;padding:10px 18px;border-radius:999px;z-index:30;transition:transform .2s;font-weight:600}
 .toast.on{transform:translate(-50%,0)}
+a.hcall{color:#fff;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px;white-space:nowrap}
+a.hcall:hover{background:rgba(255,255,255,.15)}
+.ph img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+.ptype{font-size:13px;color:var(--mute)}
+.pq{font-weight:800;font-size:17px;margin-top:6px;color:var(--red)}
+.gal{display:flex;gap:8px;margin-top:8px;overflow-x:auto}
+.gal button{flex:none;width:64px;height:64px;border:2px solid var(--line);border-radius:10px;padding:0;overflow:hidden;background:#fff}
+.gal button[aria-pressed=true]{border-color:var(--red)}
+.gal img{width:100%;height:100%;object-fit:contain}
+.spec{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.spec th,.spec td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{width:42%;color:var(--mute);font-weight:600}
+.desc2{font-size:15px;margin:8px 0}
+.btn.wa{background:#1a9e4a;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.ft{max-width:1400px;margin:0 auto;padding:20px max(3vw,16px) 40px;font-size:14px;border-top:1px solid var(--line)}
+.ft a{color:var(--redd)}
+.ft .mute{color:var(--mute);margin-top:6px}
 /* checkout */
 .co{position:fixed;inset:0;z-index:25;background:var(--bg);overflow-y:auto;display:none}
 .co.on{display:block}
@@ -173,16 +189,13 @@ aside h2{font-size:17px;margin:0 0 12px}
 </style>
 </head>
 <body>
-<div class="pv" role="note">Preview: sample products and suppliers only. Youtopia Market is not taking orders yet.</div>
 <header>
   <div class="top">
     <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="34" height="24" rx="3" fill="#fff"/><path d="M3 14 L8 4 H32 L37 14 Z" fill="#ffc93c"/><path d="M3 14 q5.6 6 11.3 0 q5.7 6 11.4 0 q5.6 6 11.3 0" fill="#ffc93c"/><rect x="15" y="22" width="10" height="14" fill="#0a7d3c"/></svg>Youtopia Market</div>
     <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="What are you looking for?" aria-label="Search products"><button type="submit">Search</button></form>
     <div class="acts">
-      <button type="button" id="shipBtn">Deliver to: Addis Ababa</button>
-      <button type="button" id="inqBtn"><span class="lbl">Inquiries</span><span class="badge" id="inqN">0</span></button>
-      <button type="button" id="cartBtn"><span class="lbl">Cart</span><span class="badge" id="cartN">0</span></button>
-      <button type="button" id="signBtn">Sign in</button>
+      <button type="button" id="cartBtn"><span class="lbl">Quote list</span><span class="badge" id="cartN">0</span></button>
+      <a class="hcall" href="tel:+251903202092">📞 <span class="lbl">0903 20 20 92</span></a>
     </div>
   </div>
   <nav class="cats" id="cats" aria-label="Categories"></nav>
@@ -193,10 +206,8 @@ aside h2{font-size:17px;margin:0 0 12px}
   <nav class="clist" id="clist" aria-label="Browse categories"></nav>
   <aside aria-label="Filters">
     <h2>Filter</h2>
-    <div class="fg"><label class="h" for="org">Supplier from</label><select id="org"></select></div>
-    <div class="fg"><label class="h" for="moq">Max order minimum</label><select id="moq"><option value="0">Any</option><option value="1">1 piece</option><option value="10">Up to 10</option><option value="50">Up to 50</option><option value="200">Up to 200</option></select></div>
-    <div class="fg"><label class="h" for="pmax">Max price (ETB)</label><input id="pmax" type="number" min="0" step="100" placeholder="No limit" inputmode="numeric"></div>
-    <div class="fg"><label class="chk"><input type="checkbox" id="ver"> Verified suppliers only</label><label class="chk"><input type="checkbox" id="local"> Made in Ethiopia</label><label class="chk"><input type="checkbox" id="sale"> On sale</label></div>
+    <div class="fg"><label class="h" for="typ">Machine type</label><select id="typ"><option value="">All types</option></select></div>
+    <div class="fg"><label class="chk"><input type="checkbox" id="feat"> Featured only</label></div>
     <div class="fg"><button class="reset" type="button" id="reset">Clear filters</button></div>
   </aside>
   </div>
@@ -204,31 +215,32 @@ aside h2{font-size:17px;margin:0 0 12px}
   <section>
     <div class="bar">
       <div><h1 id="ttl">All products</h1><div class="n" id="cnt"></div></div>
-      <label><span class="n">Sort </span><select id="sort" aria-label="Sort"><option value="best">Best match</option><option value="sold">Most sold</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="moq">Lowest order minimum</option></select></label>
+      <label><span class="n">Sort </span><select id="sort" aria-label="Sort"><option value="best">Featured first</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></label>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note">Prototype: products, suppliers, prices and sales figures are made-up samples. Drawings stand in for real product photos.</p>
+    <p class="note" id="srcNote"></p>
   </section>
 </main>
 
+<footer class="ft"><div><b>Youtopia Market</b> · Products supplied by <a href="https://epowereth.com" rel="noopener">Epower Trading PLC</a>, Garad Building, 1st Floor, Office No. 6, Wolo Sefer, Addis Ababa · <a href="tel:+251903202092">+251 903 20 20 92</a> · Mon–Fri 8:30 AM – 6:00 PM</div><div class="mute">Prices on request. Powered by Youtopia Events &amp; Promotion.</div></footer>
 <div class="scrim" id="scrim"></div>
 <div class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="drT"></div>
 <div class="toast" id="toast" role="status"></div>
 
 <section class="co" id="co" aria-label="Checkout">
-  <div class="cohd"><div class="in"><b>Checkout</b><button type="button" id="coBack">← Continue shopping</button></div></div>
+  <div class="cohd"><div class="in"><b>Request a quote</b><button type="button" id="coBack">← Continue shopping</button></div></div>
   <div class="cow" id="coW">
     <div class="cobar" id="coAdded"></div>
-    <div class="coup">Have a coupon? <button type="button" id="coupT">Click here to enter your code</button>
-      <form id="coupF"><input id="coupI" placeholder="Coupon code" aria-label="Coupon code"><button type="submit">Apply</button></form></div>
+    <div class="coup">Prices are given by quote. Send your list and Epower Trading PLC will reply with prices and delivery time.</div>
     <form class="cog" id="coF" novalidate>
       <div>
-        <div class="coh"><h2>Billing details</h2></div>
+        <div class="coh"><h2>Your details</h2></div>
         <div class="f2">
+          <div class="fl" style="grid-column:1/-1"><label for="co_n">Company / business name</label><input id="co_n" autocomplete="organization"></div>
           <div class="fl"><label for="fn">First name <i>*</i></label><input id="fn" autocomplete="given-name" required><div class="err">Please enter your first name.</div></div>
           <div class="fl"><label for="ln">Last name <i>*</i></label><input id="ln" autocomplete="family-name" required><div class="err">Please enter your last name.</div></div>
           <div class="fl"><label for="ph">Phone <i>*</i></label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" required><div class="err">Enter an Ethiopian phone number, e.g. 0911 234 567.</div></div>
-          <div class="fl"><label for="em">Email address <i>*</i></label><input id="em" type="email" autocomplete="email" required><div class="err">Enter a valid email address.</div></div>
+          <div class="fl"><label for="em">Email address</label><input id="em" type="email" autocomplete="email"><div class="err">Enter a valid email address.</div></div>
         </div>
         <div class="fl"><label for="loc">Location <i>*</i></label><input id="loc" placeholder="የቦታ ስም · area / neighbourhood" required><div class="err">Please enter your area.</div></div>
         <div class="fl"><label for="city">City / Town <i>*</i></label><input id="city" placeholder="City name (የከተማ ስም)" autocomplete="address-level2" required><div class="err">Please enter your city or town.</div></div>
@@ -238,8 +250,7 @@ aside h2{font-size:17px;margin:0 0 12px}
           <div id="map" role="application" aria-label="Map: tap to set the delivery point"></div>
           <div class="pick" id="pick">Tap the map or drag the pin to your exact delivery point.</div>
           <div class="err" id="mapErr">Please set your delivery point on the map.</div></div>
-        <label class="chk"><input type="checkbox" id="acct"> Create an account?</label>
-        <div class="coh" style="margin-top:26px"><h2>Shipping details</h2></div>
+        <div class="coh" style="margin-top:26px"><h2>Delivery</h2></div>
         <label class="chk"><input type="checkbox" id="diff"> Ship to a different person or address?</label>
         <div id="diffF" hidden>
           <div class="f2" style="margin-top:10px">
@@ -248,23 +259,19 @@ aside h2{font-size:17px;margin:0 0 12px}
           </div>
           <div class="fl"><label for="sa">Delivery address <i>*</i></label><input id="sa"><div class="err">Please enter the delivery address.</div></div>
         </div>
-        <div class="fl" style="margin-top:12px"><label for="note">Order notes (optional)</label><textarea id="note" rows="3" placeholder="e.g. call me before delivery, gate colour, best time"></textarea></div>
+        <div class="fl" style="margin-top:12px"><label for="note">Order notes (optional)</label><textarea id="note" rows="3" placeholder="e.g. voltage on site (220V / 380V), installation needed, when you need it"></textarea></div>
       </div>
       <div class="sumc">
-        <h2>Your order</h2>
-        <table><thead><tr><th>Product</th><th>Subtotal</th></tr></thead><tbody id="coItems"></tbody>
-          <tfoot>
-            <tr><th>Subtotal</th><th id="coSub"></th></tr>
-            <tr id="coDiscR" hidden><th>Coupon</th><th id="coDisc"></th></tr>
-            <tr><td colspan="2"><b>Shipment</b><div class="ship" id="coShip"></div></td></tr>
-            <tr><th>Total</th><th id="coTot"></th></tr>
-          </tfoot></table>
-        <div class="pay" role="radiogroup" aria-label="Payment method">
-          <div class="opt sel"><label><input type="radio" name="pm" value="telebirr" checked> Pay with telebirr <span class="tb">telebirr</span></label><div class="desc">Pay via telebirr, Ethio Telecom mobile money. You confirm the payment on your phone.</div></div>
-          <div class="opt"><label><input type="radio" name="pm" value="cod"> Payment on delivery</label><div class="desc">Pay in cash or by telebirr when your order arrives.</div></div>
+        <h2>Your quote list</h2>
+        <table><thead><tr><th>Product</th><th>Qty</th></tr></thead><tbody id="coItems"></tbody></table>
+        <div class="pay" role="radiogroup" aria-label="Payment preference">
+          <div class="opt"><b style="font-size:14px">Preferred payment</b></div>
+          <div class="opt sel"><label><input type="radio" name="pm" value="telebirr" checked> telebirr <span class="tb">telebirr</span></label></div>
+          <div class="opt"><label><input type="radio" name="pm" value="bank"> Bank transfer</label></div>
+          <div class="opt"><label><input type="radio" name="pm" value="cod"> Payment on delivery</label></div>
         </div>
-        <button class="place" type="submit" id="placeBtn">Place order</button>
-        <p class="note">By placing your order you agree to the delivery and return terms of each supplier.</p>
+        <button class="place" type="submit" id="placeBtn">Send quote request on WhatsApp</button>
+        <p class="note">This opens WhatsApp with your list ready to send to Epower Trading PLC (+251 903 20 20 92). Prefer to talk? <a href="tel:+251903202092">Call now</a>.</p>
       </div>
     </form>
   </div>
@@ -273,188 +280,99 @@ aside h2{font-size:17px;margin:0 0 12px}
 <script>
 {
 const CATS=[["all","All categories","🛍️"],["veh","Vehicles","🚗"],["prop","Property","🏠"],["phone","Phones & Tablets","📱"],["elec","Electronics","💻"],["home","Home, Furniture & Appliances","🛋️"],["fashion","Fashion","👗"],["beauty","Beauty & Personal Care","💄"],["serv","Services","🧰"],["build","Repair & Construction","👷"],["equip","Commercial Equipment & Tools","🛠️"],["leis","Leisure & Activities","🏋️"],["kids","Babies & Kids","🧸"],["food","Food, Agriculture & Farming","🌾"],["pets","Animals & Pets","🐾"],["jobs","Jobs","💼"],["cv","Seeking Work - CVs","📄"],["biz","Business & Industry","🏭"]];
-const ORG={ET:"Ethiopia",CN:"China",TR:"Türkiye",IN:"India",AE:"UAE",KE:"Kenya"};
-/* id, title, cat, art, colour, price lo, price hi, moq, unit, sold, origin, city, years, verified, discount% */
-const P=[
-["Heavyweight cotton pullover hoodie, custom logo print, unisex sizes S to 3XL","fashion","hoodie","#2f4a7a",890,1240,20,"pieces",412,"CN","Guangzhou",4,1,0],
-["Handwoven Habesha kemis dress with tilet border, cotton","fashion","dress","#f3efe6",4200,6800,2,"pieces",96,"ET","Addis Ababa",9,1,0],
-["Men's wide leg pleated trousers, drape fabric, 6 colours","fashion","pants","#22304f",1359,1359,2,"pieces",46,"CN","Yiwu",1,0,0],
-["Gabi and netela cotton shawl set, hand spun, wholesale bundle","fashion","scarf","#fbf8f0",1150,1600,10,"sets",230,"ET","Chencha",6,1,0],
-["Men's casual bomber jacket, washed PU leather","fashion","jacket","#7a5236",1651,2018,2,"pieces",232,"TR","Istanbul",3,1,10],
-["Leather ankle boots, Ethiopian full grain, men's","fashion","boot","#5a3420",2950,3600,12,"pairs",188,"ET","Modjo",7,1,0],
-["Enamel cast iron casserole set, 5 pots with lids","home","pot","#6c5aa8",3765,4100,4,"sets",25,"CN","Shijiazhuang",3,0,0],
-["Clay jebena coffee pot, hand made, 1 litre","home","jebena","#3b2a22",180,260,50,"pieces",1240,"ET","Addis Ababa",11,1,0],
-["Stainless steel injera mitad, electric, 60 cm","home","mitad","#9aa3ab",6900,7800,5,"units",310,"ET","Adama",5,1,8],
-["Plastic storage boxes with lids, stackable, 3 sizes","home","box","#3fa7a0",95,160,200,"pieces",3400,"CN","Taizhou",6,1,0],
-["Android smartphone 6.7 inch, 8 GB + 256 GB, dual SIM","phone","phone","#4a4f63",11400,13200,1,"piece",210,"CN","Shenzhen",2,1,10],
-["Cordless hair clipper, professional vector motor, USB charge","elec","clipper","#c8322b",1290,1650,10,"units",540,"CN","Ningbo",4,0,0],
-["Rechargeable LED lantern with phone charging port","elec","lantern","#f2a900",420,560,50,"pieces",890,"IN","Delhi",3,1,0],
-["Bluetooth speaker, waterproof, 20 W","elec","speaker","#1f7a5a",980,1300,20,"pieces",320,"AE","Dubai",2,0,12],
-["Shea butter body cream, 250 ml, private label","beauty","jar","#e9c98f",210,330,100,"pieces",780,"KE","Nairobi",4,1,0],
-["Natural henna powder, 500 g pouch","beauty","pouch","#5b7a2a",140,190,100,"pouches",1500,"IN","Jaipur",8,1,0],
-["Yirgacheffe green coffee beans, grade 1 washed, 60 kg bag","food","sack","#b9a27a",38500,42000,5,"bags",64,"ET","Yirgacheffe",12,1,0],
-["Roasted Sidama coffee, 1 kg retail bag, private label","food","coffeebag","#2d1b12",1150,1380,40,"bags",420,"ET","Hawassa",5,1,0],
-["Berbere spice blend, 500 g, export packed","food","spice","#b83a1b",290,360,100,"packs",2100,"ET","Addis Ababa",7,1,5],
-["Mitmita chili powder, 250 g jar","food","spicejar","#c4471f",160,210,120,"jars",960,"ET","Bahir Dar",4,0,0],
-["Monocrystalline solar panel, 450 W","build","solar","#1d3557",9800,11200,10,"panels",145,"CN","Changzhou",8,1,0],
-["Glazed porcelain floor tiles, 60 x 60 cm","build","tiles","#d9d2c3",780,950,100,"m²",620,"IN","Morbi",6,1,0],
-["Corrugated roofing sheet (korkoro), 0.3 mm, 3 m","build","sheet","#8c99a6",620,720,100,"sheets",5400,"TR","Mersin",9,1,0],
-["Hand tractor, 15 hp diesel, with rotary tiller","food","tractor","#c8322b",165000,182000,1,"unit",18,"CN","Changzhou",5,1,0],
-["Knapsack sprayer, 16 litre, manual","equip","sprayer","#e27b1f",1450,1750,20,"pieces",360,"IN","Rajkot",4,0,0],
-["Teff seed, white Magna variety, 50 kg bag","food","sack","#efe3c4",9200,9900,4,"bags",230,"ET","Debre Zeit",6,1,0]
-].map((r,i)=>({id:i,t:r[0],cat:r[1],art:r[2],c:r[3],lo:r[4],hi:r[5],moq:r[6],u:r[7],sold:r[8],o:r[9],city:r[10],yrs:r[11],v:!!r[12],off:r[13]}));
+/* Epower's own product types -> market categories */
+const TYPE2CAT={"Bakery & Food Processing":"equip","Commercial Cooking & Snacks":"equip","Agricultural Machinery":"food","Communication Systems":"elec"};
+const WA="251903202092";
 
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const fmt=n=>"ETB "+n.toLocaleString("en-US",{maximumFractionDigits:0});
-const price=p=>p.lo===p.hi?fmt(p.lo):fmt(p.lo)+" to "+p.hi.toLocaleString("en-US");
-
-/* simple product drawings, one per kind, coloured per item */
-const sh='<ellipse cx="100" cy="176" rx="62" ry="8" fill="#000" opacity=".12"/>';
-const ART={
-hoodie:c=>`${sh}<path d="M62 52 Q100 30 138 52 L170 80 L156 104 L142 94 L142 170 L58 170 L58 94 L44 104 L30 80 Z" fill="${c}"/><path d="M78 50 Q100 82 122 50 Q100 40 78 50Z" fill="#000" opacity=".25"/><rect x="76" y="124" width="48" height="26" rx="6" fill="#000" opacity=".15"/><path d="M95 64 v28 M105 64 v28" stroke="#fff" stroke-width="2"/><path d="M62 52 L58 170" stroke="#fff" opacity=".25" stroke-width="3"/>`,
-dress:c=>`${sh}<path d="M80 34 h40 l10 34 l-6 6 l32 96 h-112 l32 -96 l-6 -6 Z" fill="${c}" stroke="#d6cdb9"/><path d="M50 158 h100 l4 12 h-108Z" fill="#2f8f5b"/><path d="M50 150 h100" stroke="#e0a21b" stroke-width="5" stroke-dasharray="6 4"/><path d="M92 40 v40 h16 v-40" fill="none" stroke="#2f8f5b" stroke-width="4"/>`,
-pants:c=>`${sh}<path d="M64 30 h72 l8 140 h-34 l-10 -96 l-10 96 h-34 Z" fill="${c}"/><rect x="64" y="30" width="72" height="12" fill="#000" opacity=".25"/><path d="M82 46 l-4 120 M118 46 l4 120" stroke="#fff" opacity=".2" stroke-width="2"/>`,
-scarf:c=>`${sh}<path d="M40 60 h120 v100 h-120 Z" fill="${c}" stroke="#ddd5c2"/><path d="M40 140 h120 v8 h-120Z M40 152 h120 v4 h-120Z" fill="#c8322b"/><path d="M40 160 v10 M50 160 v10 M60 160 v10 M70 160 v10 M80 160 v10 M90 160 v10 M100 160 v10 M110 160 v10 M120 160 v10 M130 160 v10 M140 160 v10 M150 160 v10 M160 160 v10" stroke="#bfb59c" stroke-width="2"/><path d="M40 60 L160 80 L160 60Z" fill="#000" opacity=".06"/>`,
-jacket:c=>`${sh}<path d="M60 44 L84 36 L100 52 L116 36 L140 44 L168 72 L152 166 L48 166 L32 72 Z" fill="${c}"/><path d="M100 52 V166" stroke="#000" opacity=".35" stroke-width="3"/><path d="M84 36 L100 52 L92 70Z M116 36 L100 52 L108 70Z" fill="#000" opacity=".25"/><rect x="60" y="110" width="22" height="4" fill="#000" opacity=".3"/><rect x="118" y="110" width="22" height="4" fill="#000" opacity=".3"/><path d="M48 160 h104" stroke="#000" opacity=".25" stroke-width="8"/>`,
-boot:c=>`${sh}<path d="M60 50 h44 v70 q40 4 52 30 v18 h-96 Z" fill="${c}"/><path d="M60 158 h96 v10 h-96Z" fill="#1b120c"/><path d="M70 60 l14 4 M70 76 l14 4 M70 92 l14 4" stroke="#e6d3b5" stroke-width="3"/><path d="M60 50 h44 v8 h-44Z" fill="#000" opacity=".25"/>`,
-pot:c=>`${sh}<ellipse cx="100" cy="88" rx="66" ry="14" fill="${c}"/><path d="M34 88 v58 q0 20 66 20 q66 0 66 -20 v-58 q0 14 -66 14 q-66 0 -66 -14Z" fill="${c}"/><path d="M34 88 v58 q0 20 66 20 q-20 -4 -40 -20 v-50Z" fill="#000" opacity=".15"/><ellipse cx="100" cy="74" rx="62" ry="12" fill="${c}"/><ellipse cx="100" cy="74" rx="62" ry="12" fill="#fff" opacity=".15"/><rect x="88" y="56" width="24" height="10" rx="5" fill="#222"/><rect x="18" y="100" width="18" height="10" rx="5" fill="${c}"/><rect x="164" y="100" width="18" height="10" rx="5" fill="${c}"/>`,
-jebena:c=>`${sh}<circle cx="100" cy="128" r="42" fill="${c}"/><path d="M92 40 h16 l6 54 h-28Z" fill="${c}"/><path d="M134 100 q30 -40 36 -50" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M66 92 q-22 30 0 60" stroke="${c}" stroke-width="8" fill="none"/><ellipse cx="86" cy="116" rx="12" ry="20" fill="#fff" opacity=".12"/><rect x="84" y="148" width="32" height="20" fill="#e8c46a" opacity=".8"/>`,
-mitad:c=>`${sh}<ellipse cx="100" cy="120" rx="80" ry="26" fill="#333"/><ellipse cx="100" cy="112" rx="76" ry="22" fill="${c}"/><ellipse cx="100" cy="110" rx="62" ry="16" fill="#f2e3c0"/><g fill="#d8c493"><circle cx="80" cy="106" r="2"/><circle cx="96" cy="112" r="2"/><circle cx="114" cy="104" r="2"/><circle cx="124" cy="114" r="2"/><circle cx="88" cy="118" r="2"/></g><rect x="170" y="116" width="20" height="8" rx="3" fill="#222"/>`,
-box:c=>`${sh}<g><rect x="30" y="110" width="140" height="60" rx="6" fill="${c}" opacity=".9"/><rect x="26" y="104" width="148" height="12" rx="4" fill="${c}"/><rect x="44" y="64" width="112" height="40" rx="6" fill="${c}" opacity=".75"/><rect x="40" y="58" width="120" height="10" rx="4" fill="${c}"/><rect x="58" y="28" width="84" height="30" rx="5" fill="${c}" opacity=".6"/><rect x="54" y="24" width="92" height="8" rx="3" fill="${c}"/></g>`,
-phone:c=>`${sh}<rect x="60" y="24" width="80" height="150" rx="14" fill="${c}"/><rect x="66" y="32" width="68" height="134" rx="9" fill="#0d1020"/><path d="M66 120 L134 70 V166 H66Z" fill="#fff" opacity=".06"/><rect x="88" y="36" width="24" height="5" rx="2.5" fill="#000"/><circle cx="100" cy="100" r="18" fill="#d7372f" opacity=".7"/>`,
-clipper:c=>`${sh}<rect x="78" y="40" width="44" height="120" rx="18" fill="${c}"/><rect x="76" y="30" width="48" height="16" rx="3" fill="#ccd"/><path d="M78 30 h44 v4 h-44" stroke="#889" stroke-dasharray="2 2"/><rect x="88" y="70" width="24" height="40" rx="6" fill="#111"/><circle cx="100" cy="128" r="6" fill="#f2c14e"/><rect x="66" y="160" width="68" height="12" rx="6" fill="#222"/>`,
-lantern:c=>`${sh}<rect x="68" y="56" width="64" height="104" rx="10" fill="#fff8d6"/><rect x="68" y="56" width="64" height="104" rx="10" fill="${c}" opacity=".35"/><rect x="62" y="44" width="76" height="16" rx="6" fill="#333"/><rect x="62" y="156" width="76" height="16" rx="6" fill="#333"/><path d="M80 44 q20 -30 40 0" stroke="#333" stroke-width="6" fill="none"/><circle cx="100" cy="108" r="16" fill="#fff" opacity=".9"/>`,
-speaker:c=>`${sh}<rect x="34" y="70" width="132" height="90" rx="40" fill="${c}"/><circle cx="80" cy="115" r="26" fill="#000" opacity=".3"/><circle cx="124" cy="115" r="26" fill="#000" opacity=".3"/><circle cx="80" cy="115" r="10" fill="#fff" opacity=".2"/><circle cx="124" cy="115" r="10" fill="#fff" opacity=".2"/><rect x="80" y="62" width="40" height="10" rx="5" fill="#222"/>`,
-jar:c=>`${sh}<rect x="52" y="78" width="96" height="90" rx="14" fill="${c}"/><rect x="48" y="58" width="104" height="24" rx="6" fill="#4a3624"/><rect x="62" y="104" width="76" height="40" rx="4" fill="#fff" opacity=".85"/><path d="M72 118 h56 M72 128 h36" stroke="#4a3624" stroke-width="4"/>`,
-pouch:c=>`${sh}<path d="M56 40 h88 l8 128 h-104Z" fill="${c}"/><rect x="56" y="40" width="88" height="12" fill="#000" opacity=".2"/><circle cx="100" cy="110" r="26" fill="#fff" opacity=".85"/><path d="M90 112 q10 -20 20 0 q-10 16 -20 0" fill="${c}"/>`,
-sack:c=>`${sh}<path d="M50 54 q50 -14 100 0 l10 110 q-60 14 -120 0Z" fill="${c}"/><path d="M50 54 q50 -14 100 0 q-50 18 -100 0" fill="#000" opacity=".12"/><path d="M70 48 q8 -16 30 -16 q22 0 30 16" fill="none" stroke="#8a6d3b" stroke-width="5"/><rect x="74" y="96" width="52" height="40" fill="#fff" opacity=".6"/><path d="M80 108 h40 M80 120 h28" stroke="#2f8f5b" stroke-width="4"/>`,
-coffeebag:c=>`${sh}<path d="M60 52 h80 l6 116 h-92Z" fill="${c}"/><path d="M60 52 l8 -16 h64 l8 16" fill="${c}"/><rect x="60" y="52" width="80" height="6" fill="#000" opacity=".3"/><ellipse cx="100" cy="108" rx="18" ry="26" fill="#c08a4b"/><path d="M100 84 q-8 24 0 48" stroke="${c}" stroke-width="3" fill="none"/>`,
-spice:c=>`${sh}<path d="M40 150 q60 -100 120 0Z" fill="${c}"/><path d="M40 150 q30 -60 60 -74 q-20 40 -10 74Z" fill="#fff" opacity=".12"/><ellipse cx="100" cy="152" rx="66" ry="14" fill="#7a4a2a"/><ellipse cx="100" cy="148" rx="62" ry="10" fill="${c}"/>`,
-spicejar:c=>`${sh}<rect x="66" y="64" width="68" height="104" rx="10" fill="#fff" opacity=".55"/><rect x="70" y="96" width="60" height="68" rx="6" fill="${c}"/><rect x="62" y="44" width="76" height="24" rx="5" fill="#2f2f2f"/><rect x="74" y="108" width="52" height="20" fill="#fff" opacity=".8"/>`,
-solar:c=>`${sh}<path d="M40 60 L160 46 L176 150 L28 164Z" fill="${c}"/>${[0,1,2,3].map(i=>`<path d="M${40+i*30+2} ${60-i*3.5} L${44+i*37} ${164-i*3.5}" stroke="#8fb6e6" stroke-width="1.5"/>`).join("")}${[1,2,3,4,5].map(i=>`<path d="M${40-i*2.4} ${60+i*17.3} L${160+i*3.2} ${46+i*17.3}" stroke="#8fb6e6" stroke-width="1.5"/>`).join("")}<path d="M40 60 L160 46 L120 120Z" fill="#fff" opacity=".1"/>`,
-tiles:c=>`${sh}${[0,1,2].map(r=>[0,1,2].map(k=>`<rect x="${34+k*46}" y="${36+r*46}" width="42" height="42" fill="${c}"/><path d="M${34+k*46} ${36+r*46} l42 42" stroke="#fff" opacity=".35"/>`).join("")).join("")}`,
-sheet:c=>`${sh}${[0,1,2].map(i=>`<path d="M30 ${70+i*30} ${Array.from({length:8},(_,k)=>`q${8} -12 ${17.5} 0`).join(" ")} v14 H30Z" fill="${c}" opacity="${1-i*.15}"/>`).join("")}`,
-tractor:c=>`${sh}<rect x="70" y="80" width="80" height="36" rx="6" fill="${c}"/><rect x="104" y="56" width="10" height="26" fill="#333"/><circle cx="148" cy="138" r="30" fill="#222"/><circle cx="148" cy="138" r="12" fill="#888"/><circle cx="72" cy="148" r="20" fill="#222"/><circle cx="72" cy="148" r="8" fill="#888"/><path d="M40 70 L74 92" stroke="#444" stroke-width="6" stroke-linecap="round"/><path d="M26 64 h28" stroke="#444" stroke-width="6" stroke-linecap="round"/>`,
-sprayer:c=>`${sh}<rect x="62" y="44" width="76" height="120" rx="18" fill="${c}"/><rect x="88" y="30" width="24" height="18" rx="4" fill="#333"/><path d="M138 140 q30 0 30 -40 l10 -40" stroke="#333" stroke-width="5" fill="none"/><path d="M70 60 v90" stroke="#fff" opacity=".25" stroke-width="6"/>`
-};
-const bgFor=c=>`color-mix(in srgb, ${c} 14%, #fafaf7)`;
-const pic=(p)=>`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(p.t)}"><rect width="200" height="200" fill="${bgFor(p.c)}"/>${ART[p.art](p.c)}</svg>`;
-
 const $=id=>document.getElementById(id);
-const st={cat:"all",q:"",org:"",moq:0,pmax:0,ver:false,local:false,sale:false,sort:"best"};
-let inq=[];
+const st={cat:"all",q:"",typ:"",feat:false,sort:"best"};
+let P=[],SUP={};
 
-$("cats").innerHTML=CATS.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k==="all"}">${n}</button>`).join("");
 const nIn=k=>k==="all"?P.length:P.filter(p=>p.cat===k).length;
-$("clist").innerHTML=CATS.map(([k,n,ic])=>`<button type="button" data-k="${k}" aria-pressed="${k==="all"}"><span class="ci" aria-hidden="true">${ic}</span><span class="cn">${esc(n)}<small>${nIn(k).toLocaleString("en-US")} listing${nIn(k)===1?"":"s"}</small></span><span class="cv" aria-hidden="true">›</span></button>`).join("");
-$("org").innerHTML=`<option value="">All countries</option>`+Object.entries(ORG).map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
-
-const fin=p=>p.off?Math.round(p.lo*(1-p.off/100)):p.lo;
+function drawCats(){
+  $("cats").innerHTML=CATS.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===st.cat}">${n}</button>`).join("");
+  $("clist").innerHTML=CATS.map(([k,n,ic])=>`<button type="button" data-k="${k}" aria-pressed="${k===st.cat}"><span class="ci" aria-hidden="true">${ic}</span><span class="cn">${esc(n)}<small>${nIn(k).toLocaleString("en-US")} listing${nIn(k)===1?"":"s"}</small></span><span class="cv" aria-hidden="true">›</span></button>`).join("");
+}
 function list(){
   const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
-  let r=P.filter(p=>(st.cat==="all"||p.cat===st.cat)
-    &&(!st.org||p.o===st.org)&&(!st.moq||p.moq<=st.moq)&&(!st.pmax||fin(p)<=st.pmax)
-    &&(!st.ver||p.v)&&(!st.local||p.o==="ET")&&(!st.sale||p.off>0)
-    &&words.every(w=>(p.t+" "+p.city+" "+ORG[p.o]+" "+CATS.find(c=>c[0]===p.cat)[1]).toLowerCase().includes(w)));
-  const s={sold:(a,b)=>b.sold-a.sold,lo:(a,b)=>fin(a)-fin(b),hi:(a,b)=>fin(b)-fin(a),moq:(a,b)=>a.moq-b.moq,best:(a,b)=>(b.v-a.v)||(b.o==="ET")-(a.o==="ET")||b.sold-a.sold}[st.sort];
+  const r=P.filter(p=>(st.cat==="all"||p.cat===st.cat)&&(!st.typ||p.type===st.typ)&&(!st.feat||p.featured)
+    &&words.every(w=>(p.name+" "+p.type+" "+p.description+" "+Object.values(p.specs).join(" ")).toLowerCase().includes(w)));
+  const s={az:(a,b)=>a.name.localeCompare(b.name),za:(a,b)=>b.name.localeCompare(a.name),best:(a,b)=>(b.featured-a.featured)||(a.id-b.id)}[st.sort];
   return r.sort(s);
 }
+const img=(src,alt,lazy=true)=>`<img src="${esc(src)}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} onerror="this.style.visibility='hidden'">`;
 function card(p){
-  const lo=fin(p),hi=p.off?Math.round(p.hi*(1-p.off/100)):p.hi;
   return `<button type="button" class="card" data-id="${p.id}">
-  <div class="ph">${pic(p)}${p.off?`<span class="tag">Sale</span>`:p.o==="ET"?`<span class="tag loc">Made in Ethiopia</span>`:""}</div>
-  <div class="cb"><div class="t">${esc(p.t)}</div>
-  <div class="pr">${lo===hi?fmt(lo):fmt(lo)+"–"+hi.toLocaleString("en-US")}${p.off?`<small>${fmt(p.lo)}</small>`:""}</div>
-  ${p.off?`<div class="off">${p.off}% off</div>`:""}
-  <div class="moq">Min. order: <b>${p.moq} ${esc(p.u)}</b> <span>· ${p.sold.toLocaleString("en-US")} sold</span></div>
-  <div class="org">${p.v?`<span class="ver">✓ Verified</span>`:""}<span>${p.yrs} yr${p.yrs>1?"s":""} · ${esc(p.city)}, ${p.o}</span></div></div></button>`;
+  <div class="ph">${img(p.images[0]||"",p.name)}${p.featured?`<span class="tag">Featured</span>`:""}</div>
+  <div class="cb"><div class="t">${esc(p.name)}</div><div class="ptype">${esc(p.type)}</div>
+  <div class="pq">Price on request</div>
+  <div class="org"><span>${esc(SUP.name||"")} · Addis Ababa</span></div></div></button>`;
 }
 function render(){
-  const r=list();
-  const cn=CATS.find(c=>c[0]===st.cat)[1];
+  const r=list(),cn=CATS.find(c=>c[0]===st.cat)[1];
   $("ttl").textContent=st.q?`Results for “${st.q}”`:(st.cat==="all"?"All products":cn);
   $("cnt").textContent=`${r.length} product${r.length===1?"":"s"}${st.q&&st.cat!=="all"?" in "+cn:""}`;
-  $("grid").innerHTML=r.length?r.map(card).join(""):(st.cat!=="all"&&!st.q&&!nIn(st.cat)?`<div class="empty"><b>No listings in ${esc(cn)} yet.</b><br>Sellers will be able to post here soon.</div>`:`<div class="empty"><b>No products match.</b><br>Try a shorter search or clear the filters.</div>`);
+  $("grid").innerHTML=r.length?r.map(card).join(""):(st.cat!=="all"&&!st.q&&!nIn(st.cat)
+    ?`<div class="empty"><b>No listings in ${esc(cn)} yet.</b><br>Sellers will be able to post here soon.</div>`
+    :`<div class="empty"><b>No products match.</b><br>Try a shorter search or clear the filters.</div>`);
   document.querySelectorAll("#cats button,#clist button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===st.cat));
 }
 let tt;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)}
+const byId=id=>P.find(p=>p.id===id);
+const waLink=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 
 function open(id){
-  const p=P[id],base=fin(p);
-  const tiers=[[p.moq,base],[p.moq*5,Math.round(base*.94)],[p.moq*20,Math.round(base*.88)]];
+  const p=byId(id);if(!p)return;
+  const specs=Object.entries(p.specs);
   $("dr").innerHTML=`<button class="x" type="button" id="xBtn" aria-label="Close">×</button>
-  <div class="ph">${pic(p)}</div>
-  <h3 id="drT">${esc(p.t)}</h3>
-  <div class="n">${p.sold.toLocaleString("en-US")} sold · ships from ${esc(p.city)}, ${ORG[p.o]}</div>
-  <div class="tiers">${tiers.map(([q,v])=>`<div><b>${fmt(v)}</b><span>${q.toLocaleString("en-US")}+ ${esc(p.u)}</span></div>`).join("")}</div>
-  <div class="sup"><b>${esc(p.city)} ${["Trading","Industries","Supply","Manufacturing"][p.id%4]} PLC</b> ${p.v?`<span class="ver">✓ Verified</span>`:""}<br>${p.yrs} year${p.yrs>1?"s":""} on Youtopia Market · replies in about ${2+p.id%6} hours</div>
-  <form id="rfq"><label for="qty">Quantity (${esc(p.u)})</label><input id="qty" type="number" min="${p.moq}" value="${p.moq}" required>
-  <label for="msg">Message to supplier</label><textarea id="msg" rows="3">Hello, please send your best price and delivery time to Addis Ababa.</textarea>
-  <div class="n" id="est"></div>
-  <div class="row"><button class="btn p" type="button" id="buyBtn">Buy now</button><button class="btn s" type="button" id="cartAdd">Add to cart</button></div>
-  <div class="row"><button class="btn s" type="submit">Send inquiry</button><button class="btn s" type="button" id="addBtn">Add to inquiry list</button></div>
-  <div class="ok" id="ok">Inquiry saved in this prototype. In the real site it would go to the supplier.</div></form>`;
-  const est=()=>{const q=+$("qty").value||0;const t=tiers.filter(x=>q>=x[0]).pop();$("est").textContent=t?`Estimated: ${fmt(t[1]*q)} at ${fmt(t[1])} each`:`Minimum order is ${p.moq} ${p.u}`};
-  est();$("qty").addEventListener("input",est);
-  $("rfq").addEventListener("submit",e=>{e.preventDefault();if(!inq.includes(p.id))inq.push(p.id);$("inqN").textContent=inq.length;$("ok").classList.add("on")});
-  $("addBtn").addEventListener("click",()=>{if(!inq.includes(p.id))inq.push(p.id);$("inqN").textContent=inq.length;toast("Added to inquiry list")});
-  const qty=()=>Math.max(p.moq,Math.round(+$("qty").value||p.moq));
-  $("cartAdd").addEventListener("click",()=>{addCart(p.id,qty());close();toast("Added to cart")});
-  $("buyBtn").addEventListener("click",()=>{addCart(p.id,qty());close();openCo(`“${p.t.split(",")[0]}” has been added to your cart.`)});
+  <div class="ph" id="bigPh">${img(p.images[0]||"",p.name,false)}</div>
+  ${p.images.length>1?`<div class="gal">${p.images.map((u,i)=>`<button type="button" data-u="${esc(u)}" aria-pressed="${i===0}" aria-label="Photo ${i+1}">${img(u,"")}</button>`).join("")}</div>`:""}
+  <h3 id="drT">${esc(p.name)}</h3>
+  <div class="n">${esc(p.type)} · Price on request</div>
+  <p class="desc2">${esc(p.description)}</p>
+  ${specs.length?`<table class="spec"><tbody>${specs.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>`:""}
+  <div class="sup"><b>${esc(SUP.name)}</b><br>${esc(SUP.address)}<br>${esc(SUP.hours)} · <a href="tel:+${WA}">+251 903 20 20 92</a></div>
+  <label class="h" for="qty" style="font-weight:700;font-size:14px">Quantity</label>
+  <input id="qty" type="number" min="1" value="1" style="width:120px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:16px;display:block;margin-top:4px">
+  <div class="row"><button class="btn p" type="button" id="cartAdd">Add to quote list</button><a class="btn wa" id="waOne" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+  <div class="row"><a class="btn s" href="tel:+${WA}" style="text-align:center;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center">📞 Call Epower</a></div>`;
+  const qty=()=>Math.max(1,Math.round(+$("qty").value||1));
+  const setWa=()=>{$("waOne").href=waLink(`Hello Epower, I found this on Youtopia Market and would like a price quote:\n\n• ${p.name} × ${qty()}\n\nPlease send the price and delivery time.`)};
+  setWa();$("qty").addEventListener("input",setWa);
+  $("dr").querySelectorAll(".gal button").forEach(b=>b.addEventListener("click",()=>{$("bigPh").innerHTML=img(b.dataset.u,p.name,false);$("dr").querySelectorAll(".gal button").forEach(x=>x.setAttribute("aria-pressed",x===b))}));
+  $("cartAdd").addEventListener("click",()=>{addCart(p.id,qty());close();toast("Added to your quote list")});
   $("xBtn").addEventListener("click",close);
-  $("dr").classList.add("on");$("scrim").classList.add("on");$("xBtn").focus();
+  $("dr").classList.add("on");$("scrim").classList.add("on");$("dr").scrollTop=0;$("xBtn").focus();
 }
 function close(){$("dr").classList.remove("on");$("scrim").classList.remove("on")}
 
-["cats","clist"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.cat=b.dataset.k;render();if(id==="clist")window.scrollTo({top:0,behavior:"smooth"})}));
-$("sf").addEventListener("submit",e=>{e.preventDefault();st.q=$("q").value.trim();render()});
-$("q").addEventListener("input",e=>{if(!e.target.value){st.q="";render()}});
-$("org").addEventListener("change",e=>{st.org=e.target.value;render()});
-$("moq").addEventListener("change",e=>{st.moq=+e.target.value;render()});
-$("pmax").addEventListener("input",e=>{st.pmax=+e.target.value||0;render()});
-["ver","local","sale"].forEach(k=>$(k).addEventListener("change",e=>{st[k]=e.target.checked;render()}));
-$("sort").addEventListener("change",e=>{st.sort=e.target.value;render()});
-$("reset").addEventListener("click",()=>{Object.assign(st,{org:"",moq:0,pmax:0,ver:false,local:false,sale:false});$("org").value="";$("moq").value="0";$("pmax").value="";["ver","local","sale"].forEach(k=>$(k).checked=false);render()});
-$("grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.id)});
-$("scrim").addEventListener("click",close);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-$("inqBtn").addEventListener("click",()=>toast(inq.length?`${inq.length} product${inq.length>1?"s":""} in your inquiry list`:"Your inquiry list is empty"));
-$("signBtn").addEventListener("click",()=>toast("Sign in is not built in this prototype yet"));
-$("shipBtn").addEventListener("click",()=>toast("Delivery city picker comes in the next version"));
-/* ---------- cart & checkout ---------- */
-const SHIP=[["express","Express delivery (1–2 days)",200],["standard","Standard delivery (3–5 days)",100],["pickup","Pick up from supplier",0]];
-const COUPONS={};               /* e.g. {WELCOME10:10} — percent off; none active in the preview */
-let cart=[],ship="express",coupon=null,map=null,pin=null,pt=null;
-try{cart=JSON.parse(localStorage.getItem("ym_cart")||"[]").filter(x=>P[x.id])}catch(e){cart=[]}
-const save=()=>{try{localStorage.setItem("ym_cart",JSON.stringify(cart))}catch(e){}};
-const unit=(p,q)=>{const b=fin(p);return q>=p.moq*20?Math.round(b*.88):q>=p.moq*5?Math.round(b*.94):b};
+/* ---------- quote list & request ---------- */
+let cart=[],map=null,pin=null,pt=null;
+try{cart=JSON.parse(localStorage.getItem("ym_quote")||"[]")}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem("ym_quote",JSON.stringify(cart))}catch(e){}};
 function addCart(id,q){const c=cart.find(x=>x.id===id);if(c)c.q+=q;else cart.push({id,q});save();badge()}
 function badge(){$("cartN").textContent=cart.length}
-const sub=()=>cart.reduce((s,c)=>s+unit(P[c.id],c.q)*c.q,0);
 
 function drawSum(){
-  if(!cart.length){$("coW").innerHTML=`<div class="cempty"><h2>Your cart is empty</h2><p class="n">Browse the market and add products to your cart.</p><button class="btn p" type="button" id="goShop" style="max-width:260px">Start shopping</button></div>`;$("goShop").onclick=closeCo;return}
-  $("coItems").innerHTML=cart.map((c,i)=>{const p=P[c.id],u=unit(p,c.q);return `<tr><td class="it">${esc(p.t.split(",")[0])} <b>× ${c.q}</b><small>${fmt(u)} each · min. ${p.moq} ${esc(p.u)}</small>
-    <span class="q"><button type="button" data-d="-1" data-i="${i}" aria-label="Fewer">−</button><input data-i="${i}" type="number" min="${p.moq}" value="${c.q}" aria-label="Quantity"><button type="button" data-d="1" data-i="${i}" aria-label="More">+</button><button type="button" class="rm" data-r="${i}">Remove</button></span></td><td>${fmt(u*c.q)}</td></tr>`}).join("");
-  const s=sub(),d=coupon?Math.round(s*COUPONS[coupon]/100):0,sh=SHIP.find(x=>x[0]===ship)[2];
-  $("coSub").textContent=fmt(s);$("coDiscR").hidden=!d;$("coDisc").textContent="− "+fmt(d);
-  $("coShip").innerHTML=SHIP.map(([k,n,v])=>`<label><span><input type="radio" name="sh" value="${k}" ${k===ship?"checked":""}> ${n}</span><span>${v?fmt(v):"Free"}</span></label>`).join("");
-  $("coTot").textContent=fmt(s-d+sh);
+  cart=cart.filter(c=>byId(c.id));
+  if(!cart.length){$("coItems").innerHTML=`<tr><td colspan="2">Your quote list is empty. Open a product and tap <b>Add to quote list</b>.</td></tr>`;$("placeBtn").disabled=true;return}
+  $("placeBtn").disabled=false;
+  $("coItems").innerHTML=cart.map((c,i)=>{const p=byId(c.id);return `<tr><td class="it">${esc(p.name)}<small>${esc(p.type)}</small>
+    <span class="q"><button type="button" data-d="-1" data-i="${i}" aria-label="Fewer">−</button><input data-i="${i}" type="number" min="1" value="${c.q}" aria-label="Quantity"><button type="button" data-d="1" data-i="${i}" aria-label="More">+</button><button type="button" class="rm" data-r="${i}">Remove</button></span></td><td>× ${c.q}</td></tr>`}).join("");
 }
 function openCo(msg){
   $("coAdded").textContent=msg||"";$("coAdded").classList.toggle("on",!!msg);
-  $("co").classList.add("on");document.body.style.overflow="hidden";drawSum();$("co").scrollTop=0;
-  if(cart.length)loadMap();
+  $("co").classList.add("on");document.body.style.overflow="hidden";drawSum();$("co").scrollTop=0;loadMap();
 }
 function closeCo(){$("co").classList.remove("on");document.body.style.overflow=""}
 
-/* Leaflet map with OpenStreetMap, loaded only when checkout opens */
 function loadMap(){
   if(map){setTimeout(()=>map.invalidateSize(),50);return}
   if(!window.L){
     if(!document.getElementById("lfc")){const l=document.createElement("link");l.id="lfc";l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(l);
-      const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.onload=loadMap;s.onerror=()=>{$("pick").textContent="The map could not load. Describe your delivery point in Order notes."};document.head.appendChild(s)}
+      const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.onload=loadMap;s.onerror=()=>{$("pick").textContent="The map could not load. Describe your delivery point in the notes."};document.head.appendChild(s)}
     return}
   map=L.map("map").setView([9.0108,38.7613],12);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);
@@ -470,51 +388,77 @@ async function findPlace(){
     if(j[0]){const ll=L.latLng(+j[0].lat,+j[0].lon);map.setView(ll,16);window._ymSet(ll,j[0].display_name.split(",").slice(0,2).join(","))}
     else $("pick").textContent="No match. Try a nearby landmark, or tap the map."}catch(e){$("pick").textContent="Search is unavailable. Tap the map instead."}
 }
-
 const ETPHONE=v=>/^(?:\+?251|0)?[79]\d{8}$/.test(v.replace(/[\s-]/g,""));
 function validate(){
   let ok=true,first=null;
   const chk=(id,good)=>{const f=$(id).closest(".fl");f.classList.toggle("bad",!good);if(!good){ok=false;first=first||$(id)}};
   ["fn","ln","loc","city"].forEach(id=>chk(id,$(id).value.trim().length>1));
-  chk("ph",ETPHONE($("ph").value));chk("em",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("em").value.trim()));
+  chk("ph",ETPHONE($("ph").value));
+  chk("em",!$("em").value.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("em").value.trim()));
   if($("diff").checked){chk("sn",$("sn").value.trim().length>1);chk("sp",ETPHONE($("sp").value));chk("sa",$("sa").value.trim().length>3)}
   if(!pt&&map){ok=false;$("mapErr").style.display="block";first=first||$("mapq")}
   if(first)first.focus();
   return ok;
 }
-function placed(){
-  const s=sub(),d=coupon?Math.round(s*COUPONS[coupon]/100):0,sh=SHIP.find(x=>x[0]===ship),pm=document.querySelector("input[name=pm]:checked").value;
-  const no="YM-"+Date.now().toString(36).toUpperCase().slice(-6);
-  const lines=cart.map(c=>`<li>${esc(P[c.id].t.split(",")[0])} × ${c.q} — ${fmt(unit(P[c.id],c.q)*c.q)}</li>`).join("");
-  $("coW").innerHTML=`<div class="done" role="status"><h2>Thank you, ${esc($("fn").value.trim())}!</h2><div class="n">Order ${no} · ${new Date().toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}</div>
-    <div class="pvn"><b>Preview only:</b> Youtopia Market is not taking orders yet, so this order was <b>not sent</b> to any supplier and <b>no payment was taken</b>.</div>
-    <ul>${lines}</ul><p>Shipment: ${esc(sh[1])} — ${sh[2]?fmt(sh[2]):"Free"}<br><b>Total: ${fmt(s-d+sh[2])}</b><br>Payment: ${pm==="telebirr"?"telebirr":"Payment on delivery"}</p>
-    <div class="btnrow"><button class="btn p" type="button" id="goShop">Continue shopping</button></div></div>`;
-  $("goShop").onclick=()=>{closeCo();location.reload()};
-  cart=[];save();badge();
+function send(){
+  const v=id=>$(id).value.trim(),pm={telebirr:"telebirr",bank:"Bank transfer",cod:"Payment on delivery"}[document.querySelector("input[name=pm]:checked").value];
+  const lines=[
+    "Hello Epower, I would like a price quote (sent from Youtopia Market):","",
+    ...cart.map(c=>`• ${byId(c.id).name} × ${c.q}`),"",
+    `Name: ${v("fn")} ${v("ln")}`+(v("co_n")?` (${v("co_n")})`:""),
+    `Phone: ${v("ph")}`+(v("em")?` · Email: ${v("em")}`:""),
+    `Location: ${v("loc")}, ${v("city")}, ${$("ctry").value}`,
+    pt?`Map: https://maps.google.com/?q=${pt.lat.toFixed(6)},${pt.lng.toFixed(6)}`:null,
+    $("diff").checked?`Deliver to: ${v("sn")}, ${v("sp")}, ${v("sa")}`:null,
+    `Preferred payment: ${pm}`,
+    v("note")?`Notes: ${v("note")}`:null
+  ].filter(x=>x!==null);
+  const url=waLink(lines.join("\n"));
+  window.open(url,"_blank","noopener");
+  $("coW").innerHTML=`<div class="done" role="status"><h2>Almost done, ${esc(v("fn"))}!</h2>
+    <p>WhatsApp has opened with your quote request ready. <b>Press send in WhatsApp</b> to deliver it to Epower Trading PLC.</p>
+    <div class="btnrow"><a class="btn wa" href="${esc(url)}" target="_blank" rel="noopener">Open WhatsApp again</a><a class="btn s" href="tel:+${WA}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center">📞 Call +251 903 20 20 92</a></div>
+    <div class="btnrow" style="margin-top:14px"><button class="btn p" type="button" id="goShop">Back to the market</button></div></div>`;
+  $("goShop").onclick=()=>{cart=[];save();closeCo();location.reload()};
 }
 
+/* ---------- wiring ---------- */
+["cats","clist"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.cat=b.dataset.k;render();if(id==="clist")window.scrollTo({top:0,behavior:"smooth"})}));
+$("sf").addEventListener("submit",e=>{e.preventDefault();st.q=$("q").value.trim();render()});
+$("q").addEventListener("input",e=>{if(!e.target.value){st.q="";render()}});
+$("typ").addEventListener("change",e=>{st.typ=e.target.value;render()});
+$("feat").addEventListener("change",e=>{st.feat=e.target.checked;render()});
+$("sort").addEventListener("change",e=>{st.sort=e.target.value;render()});
+$("reset").addEventListener("click",()=>{Object.assign(st,{typ:"",feat:false});$("typ").value="";$("feat").checked=false;render()});
+$("grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.id)});
+$("scrim").addEventListener("click",close);
 $("cartBtn").addEventListener("click",()=>openCo());
 $("coBack").addEventListener("click",closeCo);
-$("coupT").addEventListener("click",()=>{$("coupF").classList.toggle("on");$("coupI").focus()});
-$("coupF").addEventListener("submit",e=>{e.preventDefault();const c=$("coupI").value.trim().toUpperCase();if(COUPONS[c]){coupon=c;drawSum();toast("Coupon applied")}else toast("This coupon code is not valid")});
 $("co").addEventListener("click",e=>{
   const b=e.target.closest("button[data-d],button[data-r]");if(!b)return;
-  if(b.dataset.r!==undefined){cart.splice(+b.dataset.r,1)}else{const c=cart[+b.dataset.i],p=P[c.id];c.q=Math.max(p.moq,c.q+(+b.dataset.d)*Math.max(1,Math.round(p.moq/2)))}
+  if(b.dataset.r!==undefined)cart.splice(+b.dataset.r,1);else{const c=cart[+b.dataset.i];c.q=Math.max(1,c.q+(+b.dataset.d))}
   save();badge();drawSum();
 });
 $("co").addEventListener("change",e=>{
-  if(e.target.name==="sh"){ship=e.target.value;drawSum()}
-  else if(e.target.name==="pm"){document.querySelectorAll(".pay .opt").forEach(o=>o.classList.toggle("sel",o.contains(document.querySelector("input[name=pm]:checked"))))}
-  else if(e.target.matches("#coItems input")){const c=cart[+e.target.dataset.i],p=P[c.id];c.q=Math.max(p.moq,Math.round(+e.target.value||p.moq));save();drawSum()}
-  else if(e.target.id==="diff"){$("diffF").hidden=!e.target.checked}
+  if(e.target.name==="pm")document.querySelectorAll(".pay .opt").forEach(o=>o.classList.toggle("sel",o.contains(document.querySelector("input[name=pm]:checked"))));
+  else if(e.target.matches("#coItems input")){const c=cart[+e.target.dataset.i];c.q=Math.max(1,Math.round(+e.target.value||1));save();drawSum()}
+  else if(e.target.id==="diff")$("diffF").hidden=!e.target.checked;
 });
 $("mapGo").addEventListener("click",findPlace);
 $("mapq").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findPlace()}});
-$("coF").addEventListener("submit",e=>{e.preventDefault();if(validate())placed()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("co").classList.contains("on")&&!$("dr").classList.contains("on"))closeCo()});
-badge();
-render();
+$("coF").addEventListener("submit",e=>{e.preventDefault();if(cart.length&&validate())send()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("dr").classList.contains("on"))close();else if($("co").classList.contains("on"))closeCo()});
+
+/* ---------- load products ---------- */
+drawCats();
+$("grid").innerHTML=`<div class="empty">Loading products…</div>`;
+fetch("products.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  SUP=d.supplier||{};
+  P=(d.products||[]).map(p=>({...p,cat:TYPE2CAT[p.type]||"biz"}));
+  $("typ").innerHTML=`<option value="">All types</option>`+[...new Set(P.map(p=>p.type))].map(t=>`<option>${esc(t)}</option>`).join("");
+  $("srcNote").innerHTML=`Product details and photos from <a href="${esc(d.source||"https://epowereth.com/products")}" rel="noopener">${esc(SUP.name||"the supplier")}</a>. Prices are given by quote.`;
+  drawCats();badge();render();
+}).catch(()=>{$("grid").innerHTML=`<div class="empty"><b>Products could not load.</b><br>Please refresh the page.</div>`});
 }
 </script>
 </body>
