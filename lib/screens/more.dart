@@ -5,6 +5,7 @@ import '../api.dart';
 import '../push.dart';
 import '../strings.dart';
 import '../ui.dart';
+import '../version.dart';
 import 'squad.dart' show ClubScreen;
 import 'web.dart';
 
@@ -80,6 +81,11 @@ class _MoreScreenState extends State<MoreScreen> {
           const ListTile(
             title: Text('Bahir Dar City Sport Club', style: TextStyle(fontWeight: FontWeight.w700, color: navy)),
             subtitle: Text('ባሕር ዳር ከተማ ስፖርት ክለብ · Est. 1973 E.C.'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.info_outline, color: navy),
+            title: Text(t('app_version')),
+            trailing: const Text(appVersion, style: TextStyle(fontWeight: FontWeight.w800, color: navy)),
           ),
         ]),
       ]),

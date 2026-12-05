@@ -205,12 +205,11 @@ class NewsDetail extends StatelessWidget {
         ],
       ),
       body: Loader(
-        query: {'a': 'news_item', 'id': '$id'},
+        query: {'a': 'news_item', 'id': '$id', 'fmt': 'md'},
         builder: (context, d) {
           final n = m(m(d)['item']);
           final gallery = l(n['gallery']).map((e) => m(e)).toList();
           final related = l(m(d)['related']).map((e) => m(e)).toList();
-          final paras = s(n['body']).replaceAll('\r', '').split(RegExp(r'\n\s*\n|\n')).where((p) => p.trim().isNotEmpty).toList();
           return ListView(padding: const EdgeInsets.only(bottom: 30), children: [
             if (img(n['image']).isNotEmpty) AspectRatio(aspectRatio: 16 / 9, child: NetImage(img(n['image']))),
             if (s(n['image_caption']).isNotEmpty)
@@ -226,9 +225,7 @@ class NewsDetail extends StatelessWidget {
                 Text([newsDate(s(n['date'])), if (s(n['author']).isNotEmpty) s(n['author'])].join(' · '),
                     style: const TextStyle(fontSize: 12, color: Colors.black54)),
                 const SizedBox(height: 16),
-                for (final p in paras)
-                  Padding(padding: const EdgeInsets.only(bottom: 12),
-                      child: SelectableText(p.trim(), style: const TextStyle(fontSize: 16, height: 1.6, color: Color(0xFF1B2232)))),
+                ...articleBlocks(s(n['body'])),
               ]),
             ),
             if (gallery.isNotEmpty)
@@ -274,4 +271,64 @@ class PhotoViewer extends StatelessWidget {
           ]),
         ),
       );
+}
+
+
+/* ---------- article text: the same simple formatting as the website ----------
+   **bold**, "## " sub-heading, "- " bullet list, "> " quote; empty line = new paragraph */
+const _bodyStyle = TextStyle(fontSize: 16, height: 1.6, color: Color(0xFF1B2232));
+
+TextSpan _inline(String text, TextStyle base) {
+  final parts = text.split('**');
+  return TextSpan(style: base, children: [
+    for (var k = 0; k < parts.length; k++)
+      if (parts[k].isNotEmpty) TextSpan(text: parts[k], style: k.isOdd ? const TextStyle(fontWeight: FontWeight.w800) : null),
+  ]);
+}
+
+List<Widget> articleBlocks(String body) {
+  final out = <Widget>[];
+  final lines = body.replaceAll('\r', '').split('\n');
+  final para = <String>[];
+  void flush() {
+    if (para.isEmpty) return;
+    out.add(Padding(padding: const EdgeInsets.only(bottom: 12), child: SelectableText.rich(_inline(para.join(' '), _bodyStyle))));
+    para.clear();
+  }
+
+  for (final raw in lines) {
+    final ln = raw.trim();
+    if (ln.isEmpty) {
+      flush();
+    } else if (ln.startsWith('#')) {
+      flush();
+      out.add(Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 8),
+        child: Text.rich(_inline(ln.replaceFirst(RegExp(r'^#+\s*'), ''),
+            const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: navy, height: 1.3))),
+      ));
+    } else if (RegExp(r'^[-*]\s+').hasMatch(ln)) {
+      flush();
+      out.add(Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 6),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Padding(padding: EdgeInsets.only(top: 9, right: 10), child: Icon(Icons.circle, size: 7, color: sky)),
+          Expanded(child: SelectableText.rich(_inline(ln.replaceFirst(RegExp(r'^[-*]\s+'), ''), _bodyStyle))),
+        ]),
+      ));
+    } else if (ln.startsWith('>')) {
+      flush();
+      out.add(Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
+        decoration: const BoxDecoration(color: skyLight, border: Border(left: BorderSide(color: sky, width: 4))),
+        child: SelectableText.rich(_inline(ln.replaceFirst(RegExp(r'^>\s?'), ''),
+            _bodyStyle.copyWith(fontStyle: FontStyle.italic, color: navy))),
+      ));
+    } else {
+      para.add(ln);
+    }
+  }
+  flush();
+  return out;
 }

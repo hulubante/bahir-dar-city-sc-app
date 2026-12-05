@@ -74,6 +74,7 @@ const Map<String, List<String>> _t = {
   'captain': ['Captain', 'አምበል'],
   'captain2': ['2nd captain', 'ምክትል አምበል'],
   'about_app': ['About the app', 'ስለ መተግበሪያው'],
+  'app_version': ['App version', 'የመተግበሪያ ስሪት'],
   'mc_title': ['Match Centre', 'የጨዋታ ማዕከል'],
   'mc_events': ['Events', 'ክስተቶች'],
   'mc_lineups': ['Line-ups', 'አሰላለፍ'],
