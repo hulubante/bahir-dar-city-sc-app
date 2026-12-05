@@ -271,8 +271,14 @@
     }).catch(function(){});
   }
 
-  window.bdkMatchCentre = function(id){
-    var host = document.getElementById('bdkView'); if (!host) return;
+  function hostEl(){
+    var v = document.getElementById('bdkView');
+    if (!v){ var root = document.getElementById('root'); if (!root) return null; v = document.createElement('div'); v.id = 'bdkView'; v.className = 'bdk'; root.parentNode.insertBefore(v, root.nextSibling); }
+    return v;
+  }
+  window.bdkMatchCentre = function(id, tries){
+    var host = hostEl();
+    if (!host){ if ((tries || 0) < 40) setTimeout(function(){ window.bdkMatchCentre(id, (tries || 0) + 1); }, 150); return; }
     document.documentElement.classList.add('bdk-custom');
     document.documentElement.classList.add('mx-on');
     if (!document.getElementById('mxCss')){ var s = document.createElement('style'); s.id = 'mxCss'; s.textContent = CSS; document.head.appendChild(s); }
