@@ -96,9 +96,9 @@
   var state = {id:null, tab:'events', d:null, table:null, timer:null, tick:null, fetchedAt:0};
 
   function ring(t, pc, side, yc, rc){
-    var p = pc == null ? 50 : pc;
+    var p = pc == null ? 100 : pc;
     return '<div class="mx-team ' + side + '">' + (yc ? '<span class="mx-yc">' + yc + '</span>' : '') + (rc ? '<span class="mx-yc mx-rc">' + rc + '</span>' : '') +
-      '<div class="mx-ring" style="--p:' + p + ';--c:' + (side === 'h' ? '#f87171' : '#4ade80') + '"><div>' + (t.logo ? '<img src="' + esc(t.logo) + '" alt="">' : '<span class="ini">' + esc(t.short || initials(t.name)) + '</span>') + '</div></div>' +
+      '<div class="mx-ring" style="--p:' + p + ';--c:' + (pc == null ? 'rgba(255,255,255,.35)' : side === 'h' ? '#f87171' : '#4ade80') + '"><div>' + (t.logo ? '<img src="' + esc(t.logo) + '" alt="">' : '<span class="ini">' + esc(t.short || initials(t.name)) + '</span>') + '</div></div>' +
       (pc != null ? '<div class="mx-pc">' + pc + '%</div>' : '') + '<b>' + esc(t.name) + '</b></div>';
   }
   function clockText(){
