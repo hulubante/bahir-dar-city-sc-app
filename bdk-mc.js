@@ -96,6 +96,10 @@
   '.mx-tkl small{display:block;color:var(--mut);font-size:12.5px;font-weight:500}.mx-tkl em{font-style:normal;font-weight:800;color:var(--n)}' +
   '.mx-tkb{display:block;margin:14px 16px 8px;text-align:center;background:var(--n);color:#fff!important;text-decoration:none;font-weight:800;padding:14px;border-radius:12px}' +
   '.mx-tkn{margin:0 16px 14px;color:var(--mut);font-size:12.5px;text-align:center}' +
+  '.mx-nw{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid #f1f5f9;text-decoration:none;color:inherit;align-items:flex-start}.mx-nw:last-child{border-bottom:0}' +
+  '.mx-nw img{width:120px;height:72px;flex:none;object-fit:cover;border-radius:10px}.mx-nw em{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--sky);text-transform:uppercase;letter-spacing:.05em}' +
+  '.mx-nw b{display:block;font-size:15px;line-height:1.3;margin-top:2px;color:var(--n)}.mx-nw small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:13px;margin-top:4px}' +
+  '@media(max-width:560px){.mx-nw img{width:92px;height:60px}}' +
   '@media(max-width:560px){.mx-ring{width:76px;height:76px}.mx-ring img{width:50px;height:50px}.mx-score .s{font-size:46px}.mx-team b{font-size:14px}.mx-pl{width:68px}.mx-face{width:48px;height:48px}.mx-no{top:37px}.mx-nm{font-size:11.5px}.mx-bench{grid-template-columns:1fr}.mx-ev{grid-template-columns:1fr 52px 1fr;padding:10px 10px}}';
 
   var state = {id:null, tab:'events', d:null, table:null, timer:null, tick:null, fetchedAt:0};
@@ -155,6 +159,13 @@
     return '<div class="mx-ev">' + (e.side === 'away' ? '<div></div>' : who) + '<div class="min">' + (e.minute != null ? e.minute + "'" : '') + '</div>' + (e.side === 'away' ? who : '<div></div>') + '</div>';
   }
   function asc(list){ return list.slice().sort(function(a, b){ return (a.minute || 0) - (b.minute || 0) || a.id - b.id; }); }
+  function newsCards(d){
+    var n = d.news || []; if (!n.length) return '';
+    return '<div class="mx-card"><h3>Match news</h3>' + n.map(function(a){
+      return '<a class="mx-nw" href="/newsDis/' + a.id + '">' + (a.thumb || a.image ? '<img src="' + esc(a.thumb || a.image) + '" alt="" loading="lazy">' : '') +
+        '<span><em>' + esc(a.category_label || '') + '</em><b>' + esc(a.title) + '</b>' + (a.summary ? '<small>' + esc(a.summary) + '</small>' : '') + '</span></a>';
+    }).join('') + '</div>';
+  }
   function tabEvents(d){
     var ev = d.events || [], m = d.match;
     var goals = asc(ev.filter(function(e){ return /^(goal|penalty|own_goal)$/.test(e.type); }));
@@ -162,7 +173,7 @@
     var subs = asc(ev.filter(function(e){ return e.type === 'sub'; }));
     var y = count(ev, 'yellow', 'home') + '-' + count(ev, 'yellow', 'away'), r = count(ev, 'red', 'home') + '-' + count(ev, 'red', 'away');
     var tl = ev.filter(function(e){ return e.type !== 'status' || e.text; });
-    return '<div class="mx-card"><h3>Goals</h3>' + (goals.length ? goals.map(function(e){
+    return newsCards(d) + '<div class="mx-card"><h3>Goals</h3>' + (goals.length ? goals.map(function(e){
         return evRow(e, '<b>' + esc(e.player || '') + '</b>', e.type === 'own_goal' ? 'Own goal' : e.type === 'penalty' ? 'Penalty' : e.assist ? 'Assist: ' + esc(e.assist) : '');
       }).join('') : '<div class="mx-empty">No goals yet.</div>') + '</div>' +
       '<div class="mx-card"><h3>Cards<span class="r"><span><i style="background:#facc15"></i>' + y + '</span><span><i style="background:#dc2626"></i>' + r + '</span></span></h3>' +
