@@ -22,7 +22,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-header{background:var(--red);color:#fff;padding:14px max(3vw,16px) 0;position:sticky;top:0;z-index:5}
+header{background:var(--red);color:#fff;padding:14px max(3vw,16px);position:sticky;top:0;z-index:5}
 .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:1400px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
 .logo svg{width:34px;height:34px}
@@ -34,9 +34,6 @@ form.search button{border:0;background:var(--ink);color:var(--bg);border-radius:
 .acts button{background:transparent;border:0;color:#fff;font-weight:600;padding:8px 12px;border-radius:10px;min-height:44px;white-space:nowrap}
 .acts button:hover{background:rgba(255,255,255,.15)}
 .badge{display:inline-block;background:var(--yel);color:#17171a;border-radius:999px;font-size:13px;font-weight:800;padding:0 7px;margin-left:4px}
-nav.cats{display:flex;gap:4px;overflow-x:auto;max-width:1400px;margin:10px auto 0;scrollbar-width:none}
-nav.cats button{flex:none;background:transparent;border:0;color:#fff;padding:10px 14px;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
-nav.cats button[aria-pressed=true]{border-bottom-color:var(--yel)}
 main{max-width:1400px;margin:0 auto;padding:20px max(3vw,16px) 40px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px}
 aside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 aside h2{font-size:17px;margin:0 0 12px}
@@ -49,7 +46,7 @@ aside h2{font-size:17px;margin:0 0 12px}
 .clist .cn{flex:1;font-size:14.5px;font-weight:600;line-height:1.25}
 .clist .cn small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
 .clist .cv{flex:none;color:var(--mute);font-size:18px}
-.side{align-self:start;position:sticky;top:130px;max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:thin}
+.side{align-self:start;position:sticky;top:92px;max-height:calc(100vh - 104px);overflow-y:auto;scrollbar-width:thin}
 .side aside{position:static}
 .fg{margin-bottom:18px}
 .fg label.h{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
@@ -228,7 +225,6 @@ a.hcall:hover{background:rgba(255,255,255,.15)}
       <a class="hcall" href="tel:+251903202092">📞 <span class="lbl">0903 20 20 92</span></a>
     </div>
   </div>
-  <nav class="cats" id="cats" aria-label="Categories"></nav>
 </header>
 
 <main>
@@ -359,7 +355,6 @@ function drawNav(el){
   el.classList.toggle("sub",!!c);
 }
 function drawCats(){
-  $("cats").innerHTML=CATS.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===st.cat}">${n}</button>`).join("");
   drawNav($("clist"));drawNav($("mlist"));
 }
 function pick(cat,sub){st.cat=cat;st.sub=sub||"";navCat=cat==="all"?null:cat;drawCats();render();closeMenu();window.scrollTo({top:0,behavior:"smooth"})}
@@ -404,7 +399,6 @@ function render(){
   $("grid").innerHTML=r.length?r.map(card).join(""):(st.cat!=="all"&&!st.q&&(st.sub?!nSub(st.cat,st.sub):!nIn(st.cat))
     ?`<div class="empty"><b>No listings in ${esc(st.sub||cn)} yet.</b><br>Sellers will be able to post here soon.</div>`
     :`<div class="empty"><b>No products match.</b><br>Try a shorter search or clear the filters.</div>`);
-  document.querySelectorAll("#cats button,#clist button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===st.cat));
 }
 let tt;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)}
@@ -511,7 +505,6 @@ function send(){
 }
 
 /* ---------- wiring ---------- */
-$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b.dataset.k)});
 ["clist","mlist"].forEach(id=>$(id).addEventListener("click",navClick));
 ["subs","crumb"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("button[data-pick]");if(b)pick(b.dataset.pick,b.dataset.sub)}));
 $("subL").addEventListener("click",()=>$("subs").scrollBy({left:-300,behavior:"smooth"}));
