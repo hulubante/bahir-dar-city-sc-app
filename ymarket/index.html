@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a7d3c">
-<title>Youtopia Market</title>
+<meta name="theme-color" content="#05572e">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/mark-192.png">
+<title>Bazargebeya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +16,7 @@
    COLOUR white ground, green header band, ink, yellow accents
    TYPE Figtree 800 for prices and titles, Figtree 400-600 for text
    LAYOUT header band, category rail, filters left + grid right; phone: stacked, filters in a row */
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#17171a,#f1f1ee);--mute:light-dark(#62626a,#a8a8a8);--line:light-dark(#e4e4e0,#2e2e2e);--red:#0a7d3c;--redd:light-dark(#06612e,#5fd896);--err:light-dark(#c4281f,#ff6b62);--yel:#ffc93c;--chip:light-dark(#fbeceb,#3a1e1c)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#17171a,#f1f1ee);--mute:light-dark(#62626a,#a8a8a8);--line:light-dark(#e4e4e0,#2e2e2e);--red:#05572e;--redd:light-dark(#05572e,#6ee39b);--err:light-dark(#c4281f,#ff6b62);--yel:#ffc93c;--chip:light-dark(#fbeceb,#3a1e1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -25,7 +27,7 @@ button{cursor:pointer}
 header{background:var(--red);color:#fff;padding:14px max(3vw,16px);position:sticky;top:0;z-index:5}
 .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:1400px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
-.logo svg{width:34px;height:34px}
+.logo .lmark{width:40px;height:40px;border-radius:10px;background:#fff;display:block}
 form.search{flex:1 1 380px;display:flex;background:#fff;border-radius:999px;padding:4px;border:2px solid #fff}
 form.search input{flex:1;border:0;background:transparent;padding:8px 16px;font-size:16px;color:#17171a;outline:none}
 form.search button{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 22px;font-weight:700;min-height:44px}
@@ -120,7 +122,7 @@ a.hcall:hover{background:rgba(255,255,255,.15)}
 .ft a{color:var(--redd)}
 .ft .mute{color:var(--mute);margin-top:6px}
 /* signature: thin tibeb border (woven Ethiopian band) */
-:root{--tibeb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10' viewBox='0 0 28 10'%3E%3Crect width='28' height='10' fill='%23fffdf5'/%3E%3Crect width='28' height='1.4' fill='%230a7d3c'/%3E%3Crect y='8.6' width='28' height='1.4' fill='%230a7d3c'/%3E%3Cpath d='M0 5L3.5 2L7 5L3.5 8ZM14 5L17.5 2L21 5L17.5 8Z' fill='%230a7d3c'/%3E%3Cpath d='M7 5L10.5 2L14 5L10.5 8ZM21 5L24.5 2L28 5L24.5 8Z' fill='%23ffc93c'/%3E%3Ccircle cx='3.5' cy='5' r='1' fill='%23ffc93c'/%3E%3Ccircle cx='17.5' cy='5' r='1' fill='%23ffc93c'/%3E%3Ccircle cx='10.5' cy='5' r='.9' fill='%2317171a'/%3E%3Ccircle cx='24.5' cy='5' r='.9' fill='%2317171a'/%3E%3C/svg%3E")}
+:root{--tibeb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10' viewBox='0 0 28 10'%3E%3Crect width='28' height='10' fill='%23fffdf5'/%3E%3Crect width='28' height='1.4' fill='%2305572e'/%3E%3Crect y='8.6' width='28' height='1.4' fill='%2305572e'/%3E%3Cpath d='M0 5L3.5 2L7 5L3.5 8ZM14 5L17.5 2L21 5L17.5 8Z' fill='%2305572e'/%3E%3Cpath d='M7 5L10.5 2L14 5L10.5 8ZM21 5L24.5 2L28 5L24.5 8Z' fill='%23ffc93c'/%3E%3Ccircle cx='3.5' cy='5' r='1' fill='%23ffc93c'/%3E%3Ccircle cx='17.5' cy='5' r='1' fill='%23ffc93c'/%3E%3Ccircle cx='10.5' cy='5' r='.9' fill='%2317171a'/%3E%3Ccircle cx='24.5' cy='5' r='.9' fill='%2317171a'/%3E%3C/svg%3E")}
 header{position:relative}
 header::after,.cohd::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:var(--tibeb) repeat-x 0 0/28px 10px;pointer-events:none}
 .cohd{position:sticky}
@@ -272,7 +274,7 @@ body:not(.is-home) #home{display:none}
 <header>
   <div class="top">
     <button type="button" class="cbtn" id="menuBtn" aria-label="All categories" style="background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;min-height:44px">☰ <span class="lbl">Categories</span></button>
-    <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="34" height="24" rx="3" fill="#fff"/><path d="M3 14 L8 4 H32 L37 14 Z" fill="#ffc93c"/><path d="M3 14 q5.6 6 11.3 0 q5.7 6 11.4 0 q5.6 6 11.3 0" fill="#ffc93c"/><rect x="15" y="22" width="10" height="14" fill="#0a7d3c"/></svg>Youtopia Market</div>
+    <div class="logo"><img src="/brand/mark-128.png" width="40" height="40" alt="" class="lmark"><span class="lname">Bazargebeya</span></div>
     <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="What are you looking for?" aria-label="Search products"><button type="submit">Search</button></form>
     <div class="acts">
       <button type="button" id="cartBtn"><span class="lbl">Quote list</span><span class="badge" id="cartN">0</span></button>
@@ -306,7 +308,7 @@ body:not(.is-home) #home{display:none}
   </section>
 </main>
 
-<footer class="ft"><div><b>Youtopia Market</b> · Products supplied by <a href="https://epowereth.com" rel="noopener">Epower Trading PLC</a>, Garad Building, 1st Floor, Office No. 6, Wolo Sefer, Addis Ababa · <a href="tel:+251903202092">+251 903 20 20 92</a> · Mon–Fri 8:30 AM – 6:00 PM</div><div class="mute">Prices on request. Powered by Youtopia Events &amp; Promotion.</div></footer>
+<footer class="ft"><div><b>Bazargebeya</b> · Products supplied by <a href="https://epowereth.com" rel="noopener">Epower Trading PLC</a>, Garad Building, 1st Floor, Office No. 6, Wolo Sefer, Addis Ababa · <a href="tel:+251903202092">+251 903 20 20 92</a> · Mon–Fri 8:30 AM – 6:00 PM</div><div class="mute">Prices on request. Powered by Youtopia Events &amp; Promotion.</div></footer>
 <div class="mscrim" id="mscrim"></div>
 <nav class="mnav" id="mnav" aria-label="All categories"><div class="mh">Categories<button type="button" id="mClose" aria-label="Close">×</button></div><div class="clist cnav" id="mlist"></div></nav>
 <div class="scrim" id="scrim"></div>
@@ -494,7 +496,7 @@ function open(id){
   <div class="row"><button class="btn p" type="button" id="cartAdd">Add to quote list</button><a class="btn wa" id="waOne" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
   <div class="row"><a class="btn s" href="tel:${esc(PHONE)}" style="text-align:center;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center">📞 Call ${esc(SUP.name||"us")}</a></div>`;
   const qty=()=>Math.max(1,Math.round(+$("qty").value||1));
-  const setWa=()=>{$("waOne").href=waLink(`Hello ${SUP.name||""}, I found this on ${SET.market_name||"Youtopia Market"} and would like a price quote:\n\n• ${p.name} × ${qty()}\n\nPlease send the price and delivery time.`)};
+  const setWa=()=>{$("waOne").href=waLink(`Hello ${SUP.name||""}, I found this on ${SET.market_name||"Bazargebeya"} and would like a price quote:\n\n• ${p.name} × ${qty()}\n\nPlease send the price and delivery time.`)};
   setWa();$("qty").addEventListener("input",setWa);
   $("dr").querySelectorAll(".gal button").forEach(b=>b.addEventListener("click",()=>{$("bigPh").innerHTML=img(b.dataset.u,p.name,false);$("dr").querySelectorAll(".gal button").forEach(x=>x.setAttribute("aria-pressed",x===b))}));
   $("cartAdd").addEventListener("click",()=>{addCart(p.id,qty());close();toast("Added to your quote list")});
@@ -559,7 +561,7 @@ function validate(){
 function send(){
   const v=id=>$(id).value.trim(),pm={telebirr:"telebirr",bank:"Bank transfer",cod:"Payment on delivery"}[document.querySelector("input[name=pm]:checked").value];
   const lines=[
-    `Hello ${SUP.name||""}, I would like a price quote (sent from ${SET.market_name||"Youtopia Market"}):`,"",
+    `Hello ${SUP.name||""}, I would like a price quote (sent from ${SET.market_name||"Bazargebeya"}):`,"",
     ...cart.map(c=>`• ${byId(c.id).name} × ${c.q}`+(byId(c.id).price!=null?` (${money(byId(c.id).price)} each)`:"")),"",
     `Name: ${v("fn")} ${v("ln")}`+(v("co_n")?` (${v("co_n")})`:""),
     `Phone: ${v("ph")}`+(v("em")?` · Email: ${v("em")}`:""),
@@ -625,11 +627,11 @@ function applySettings(s){
   if(s.whatsapp)WA=s.whatsapp.replace(/\D/g,"");
   if(s.phone)PHONE=s.phone.replace(/[^\d+]/g,"");
   SUP={name:s.seller_name||"",address:s.address||"",hours:s.hours||""};
-  if(s.market_name){document.title=s.market_name;document.querySelector(".logo").lastChild.textContent=s.market_name}
+  if(s.market_name){document.title=s.market_name;document.querySelector(".logo .lname").textContent=s.market_name}
   document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+PHONE;if(/\d{2}/.test(a.textContent))a.querySelectorAll(".lbl").length?a.querySelector(".lbl").textContent=phoneTxt():a.textContent=a.textContent.replace(/[+\d][\d ]{7,}\d/,phoneTxt())});
-  const ft=document.querySelector(".ft");if(ft)ft.firstElementChild.innerHTML=`<b>${esc(s.market_name||"Youtopia Market")}</b> · Products supplied by ${esc(SUP.name)}, ${esc(SUP.address)} · <a href="tel:${esc(PHONE)}">${esc(phoneTxt())}</a> · ${esc(SUP.hours)}`;
+  const ft=document.querySelector(".ft");if(ft)ft.firstElementChild.innerHTML=`<b>${esc(s.market_name||"Bazargebeya")}</b> · Products supplied by ${esc(SUP.name)}, ${esc(SUP.address)} · <a href="tel:${esc(PHONE)}">${esc(phoneTxt())}</a> · ${esc(SUP.hours)}`;
   document.querySelectorAll(".note").forEach(n=>{n.innerHTML=n.innerHTML.replace(/Epower Trading PLC \(\+251 903 20 20 92\)/,esc(SUP.name)+" ("+esc(phoneTxt())+")")});
-  if(s.brand==="blue"){const r=document.documentElement.style;r.setProperty("--red","#1546a0");r.setProperty("--redd","light-dark(#0f3478,#8fb4ff)");r.setProperty("--tibeb",TIBEB("#1546a0"));document.querySelector('meta[name=theme-color]').content="#1546a0";document.querySelector('.logo rect[fill="#0a7d3c"]')?.setAttribute("fill","#1546a0")}
+  if(s.brand==="blue"){const r=document.documentElement.style;r.setProperty("--red","#1546a0");r.setProperty("--redd","light-dark(#0f3478,#8fb4ff)");r.setProperty("--tibeb",TIBEB("#1546a0"));document.querySelector('meta[name=theme-color]').content="#1546a0";0}
   if(s.notice){const b=document.createElement("div");b.className="notice";b.textContent=s.notice;document.body.prepend(b)}
 }
 fetch("api.php?a=catalog",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>({settings:d.settings||{},products:(d.products||[]).map(p=>({...p,type:p.sub||(CATS.find(c=>c[0]===p.cat)||[,""])[1]}))}))

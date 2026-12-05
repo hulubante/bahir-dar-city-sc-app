@@ -1,5 +1,5 @@
 <?php
-/* Youtopia Market — admin panel */
+/* Bazargebeya market — admin panel */
 define('YM', 1);
 require dirname(__DIR__) . '/lib.php';
 
@@ -145,8 +145,9 @@ $img = fn($u) => str_starts_with((string)$u, '/') ? $u : $u;
 ?><!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title><?= h(setting('market_name')) ?> · Admin</title>
+<link rel="icon" type="image/png" href="/brand/favicon.png">
 <style>
-:root{--g:#0a7d3c;--gd:#06612e;--y:#ffc93c;--ink:#17171a;--mute:#62626a;--line:#e4e4e0;--bg:#f4f4f2;--err:#c4281f}
+:root{--g:#05572e;--gd:#05572e;--y:#ffc93c;--ink:#17171a;--mute:#62626a;--line:#e4e4e0;--bg:#f4f4f2;--err:#c4281f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:var(--gd)}button,input,select,textarea{font:inherit}
 .top{background:var(--g);color:#fff;position:relative}
@@ -181,7 +182,7 @@ td img{width:52px;height:52px;object-fit:contain;background:#fff;border:1px soli
 @media(max-width:700px){.g2{grid-template-columns:1fr}.hide-m{display:none}}
 </style></head><body>
 <?php if ($me): ?>
-<div class="top"><div class="in"><b><?= h(setting('market_name')) ?></b>
+<div class="top"><div class="in"><b style="display:flex;align-items:center;gap:8px"><img src="/brand/mark-64.png" width="32" height="32" alt="" style="background:#fff;border-radius:8px"><?= h(setting('market_name')) ?></b>
 <nav><?php foreach (['home' => 'Dashboard', 'products' => 'Products', 'quotes' => 'Quote requests', 'settings' => 'Settings', 'account' => 'Account'] as $k => $l): ?>
 <a href="?p=<?= $k ?>" class="<?= ($p === $k || ($p === 'product' && $k === 'products') || ($p === 'quote' && $k === 'quotes')) ? 'on' : '' ?>"><?= $l ?><?= $k === 'quotes' && $newQ ? '<span class="badge">' . $newQ . '</span>' : '' ?></a><?php endforeach ?>
 <a href="/" target="_blank">View market ↗</a></nav>

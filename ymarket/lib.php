@@ -1,5 +1,5 @@
 <?php
-/* Youtopia Market — shared code for the public API and the admin panel.
+/* Bazargebeya market — shared code for the public API and the admin panel.
    Data lives outside the website folder: /home/<account>/ym-private/market.sqlite */
 if (!defined('YM')) { http_response_code(403); exit; }
 
@@ -30,7 +30,7 @@ const YM_CATS = [
 ];
 
 const YM_DEFAULTS = [
-  'market_name' => 'Youtopia Market',
+  'market_name' => 'Bazargebeya',
   'seller_name' => 'Epower Trading PLC',
   'address' => 'Garad Building, 1st Floor, Office No. 6, Wolo Sefer, Addis Ababa',
   'phone' => '+251903202092',
