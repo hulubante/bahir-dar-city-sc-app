@@ -91,7 +91,8 @@
   '.mx-tb td{padding:10px 8px;border-top:1px solid #f1f5f9;text-align:center}.mx-tb td.t{text-align:left;display:flex;align-items:center;gap:8px}.mx-tb td.t img{width:22px;height:22px;object-fit:contain}' +
   '.mx-tb tr.hl td{background:#ecfdf5;font-weight:700}.mx-tb td.pos{font-weight:800;color:var(--n)}.mx-tb td.pts{font-weight:800}' +
   '.mx-more{display:block;text-align:center;padding:12px;font-weight:700;color:var(--sky);text-decoration:none}' +
-  '.mx-tk{margin-top:14px;margin-bottom:0}.mx-tkl>div{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid #f1f5f9;font-size:15px}' +
+  '.mx-tk{margin-top:14px;margin-bottom:0}.mx-tkp{margin:0;position:relative}.mx-tkp img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}' +
+  '.mx-tkp figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 10px;background:linear-gradient(transparent,rgba(7,26,71,.85));color:#fff;font:700 14px Inter,sans-serif}.mx-tkl>div{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid #f1f5f9;font-size:15px}' +
   '.mx-tkl small{display:block;color:var(--mut);font-size:12.5px;font-weight:500}.mx-tkl em{font-style:normal;font-weight:800;color:var(--n)}' +
   '.mx-tkb{display:block;margin:14px 16px 8px;text-align:center;background:var(--n);color:#fff!important;text-decoration:none;font-weight:800;padding:14px;border-radius:12px}' +
   '.mx-tkn{margin:0 16px 14px;color:var(--mut);font-size:12.5px;text-align:center}' +
@@ -101,11 +102,12 @@
 
   /* Official tickets (EthioSport, the league's ticket site) — Bahir Dar International Stadium seat categories.
      price null = not announced here; fans see it on the ticket site. */
-  var TICKETS = {url:'https://ticket.ethiosport.pro/home', cats:[
+  var TICKETS = {url:'https://ticket.ethiosport.pro/home', photo:'/app/stadium-bahirdar.jpg', cats:[
     ['Cat.1', 'Belay Zeleke', null], ['Cat.2', 'Zimbaba', 100], ['Cat.3', '', 200], ['Premium', '', 400], ['VIP', '', 700]]};
   function ticketCard(m){
     if (m.status !== 'scheduled' || !m.home.is_us) return '';
     return '<div class="mx-card mx-tk"><h3>🎟 Tickets<span class="r" style="font-weight:600;color:#64748b;font-size:12.5px">Official · EthioSport</span></h3>' +
+      '<figure class="mx-tkp"><img src="' + TICKETS.photo + '" alt="Bahir Dar International Stadium" loading="lazy"><figcaption>Bahir Dar International Stadium</figcaption></figure>' +
       '<div class="mx-tkl">' + TICKETS.cats.map(function(c){
         return '<div><span><b>' + esc(c[0]) + '</b>' + (c[1] ? '<small>' + esc(c[1]) + '</small>' : '') + '</span><em>' + (c[2] != null ? 'ETB ' + c[2] : 'See ticket site') + '</em></div>';
       }).join('') + '</div><a class="mx-tkb" href="' + TICKETS.url + '" target="_blank" rel="noopener">Buy tickets on EthioSport →</a>' +
