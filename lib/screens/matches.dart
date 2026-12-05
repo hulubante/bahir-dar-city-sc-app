@@ -4,6 +4,7 @@ import '../api.dart';
 import '../strings.dart';
 import '../ui.dart';
 
+import 'match_centre.dart';
 export 'match_centre.dart';
 
 bool isLive(String st) => st == 'live1' || st == 'live2' || st == 'ht';
