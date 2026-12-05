@@ -108,7 +108,7 @@
   /* Official tickets (EthioSport, the league's ticket site) — Bahir Dar International Stadium seat categories.
      price null = not announced here; fans see it on the ticket site. */
   var TICKETS = {url:'https://ticket.ethiosport.pro/home', photo:'/app/stadium-bahirdar.jpg', cats:[
-    ['Cat.1', 'Belay Zeleke', null], ['Cat.2', 'Zimbaba', 100], ['Cat.3', '', 200], ['Premium', '', 400], ['VIP', '', 700]]};
+    ['Cat.1', '', null], ['Cat.2', 'Belay Zeleke', 100], ['Cat.3', 'Zenebaba', 200], ['Premium', '', 400], ['VIP', '', 700]]};
   function ticketCard(m){
     if (m.status !== 'scheduled' || !m.home.is_us) return '';
     return '<div class="mx-card mx-tk"><div class="mx-tkh"><img src="' + TICKETS.photo + '" alt="Bahir Dar International Stadium">' +
