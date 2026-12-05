@@ -158,10 +158,50 @@ main{padding-top:30px}
 .subw .ar.l{left:-8px}.subw .ar.r{right:-8px}
 @media(max-width:860px){.subw .ar{display:none}}
 /* one category menu per screen size: sidebar on computers, ☰ slide-in on phones */
-@media(min-width:861px){#menuBtn{display:none}}
+
 .crumb{font-size:14px;color:var(--mute);margin-bottom:4px}
 .crumb button{border:0;background:none;padding:0;color:var(--redd);font-weight:700;min-height:0}
 .notice{background:var(--yel);color:#17171a;text-align:center;font-weight:700;font-size:14px;padding:7px 16px}
+/* front page: trust strip, hero (menu + popular tiles + banner) */
+main{display:block}
+.trust{background:var(--card);border-bottom:1px solid var(--line)}
+.trust .in{max-width:1400px;margin:0 auto;padding:22px max(3vw,16px) 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.trust .in>div{display:flex;gap:12px;align-items:flex-start}
+.trust .in>div+div{border-left:1px solid var(--line);padding-left:18px}
+.trust .ti{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--yel) 35%,transparent)}
+.trust p{margin:0;font-size:13.5px;color:var(--mute);line-height:1.4}
+.trust b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.hero{max-width:1400px;margin:0 auto;padding:20px max(3vw,16px) 4px;display:grid;grid-template-columns:270px minmax(0,1.7fr) minmax(0,1.25fr);gap:14px;align-items:stretch}
+.hmenu{height:370px;overflow-y:auto;overflow-x:hidden;margin:0;scrollbar-width:thin}
+.hmenu .trk{min-height:100%}
+.pops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pop{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;text-align:left;cursor:pointer;min-width:0}
+.pop:hover{box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.pop b{font-size:17px;line-height:1.2}
+.pop span{font-size:14px;color:var(--mute);margin-top:2px}
+.pop .pim{flex:1;margin-top:12px;border-radius:10px;background:#fff;display:grid;place-items:center;min-height:150px;overflow:hidden}
+.pop img{width:100%;height:100%;max-height:250px;object-fit:contain}
+.bnr{position:relative;border-radius:14px;overflow:hidden;min-height:370px;background:var(--red);color:#fff}
+.bnr .sl{position:absolute;inset:0;padding:22px 22px 54px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;background:linear-gradient(160deg,var(--red) 0%,color-mix(in srgb,var(--red) 70%,#000) 100%)}
+.bnr .sl.on{opacity:1;visibility:visible;transition:opacity .5s}
+.bnr .sl::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--tibeb) repeat-x 0 0/28px 10px}
+.bnr small{color:var(--yel);font-weight:700;font-size:14px;margin-top:6px}
+.bnr h2{margin:4px 0 0;font-size:clamp(20px,2.1vw,28px);line-height:1.15;letter-spacing:-.01em}
+.bnr .bim{flex:1;display:grid;place-items:center;margin:12px 0;min-height:0}
+.bnr .bim img{max-width:100%;max-height:200px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.bnr .go{align-self:center;background:var(--yel);color:#17171a;border:0;border-radius:999px;padding:11px 30px;font-weight:800;min-height:44px}
+.bnr .dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:6px}
+.bnr .dots button{width:9px;height:9px;border-radius:999px;border:0;background:rgba(255,255,255,.5);padding:0;min-height:0}
+.bnr .dots button[aria-current=true]{width:22px;background:#fff}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.fchip input{accent-color:var(--red)}
+body.is-home main{padding-top:24px}
+body:not(.is-home) #home{display:none}
+@media(min-width:861px){body.is-home #menuBtn{display:none}}
+@media(max-width:1100px){.hero{grid-template-columns:240px minmax(0,1fr)}.bnr{grid-column:1/-1;min-height:300px}.pops{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.trust .in{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 16px}.trust .in>div+div{border-left:0;padding-left:0}.hero{grid-template-columns:minmax(0,1fr)}.hmenu{display:none}
+  .pops{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.pop{flex:none;width:62%;scroll-snap-align:start}.bnr{min-height:320px}}
 /* checkout */
 .co{position:fixed;inset:0;z-index:25;background:var(--bg);overflow-y:auto;display:none}
 .co.on{display:block}
@@ -241,20 +281,24 @@ main{padding-top:30px}
   </div>
 </header>
 
-<main>
-  <div class="side">
-  <nav class="clist cnav" id="clist" aria-label="Browse categories"></nav>
-  <aside aria-label="Filters">
-    <h2>Filter</h2>
-    <div class="fg"><label class="chk"><input type="checkbox" id="feat"> Featured only</label></div>
-    <div class="fg"><button class="reset" type="button" id="reset">Clear filters</button></div>
-  </aside>
+<div id="home">
+  <div class="trust"><div class="in">
+    <div><span class="ti" aria-hidden="true">🤝</span><p><b>Real Ethiopian sellers</b>Every product comes from a named business with an address in Ethiopia.</p></div>
+    <div><span class="ti" aria-hidden="true">💬</span><p><b>Quotes straight to WhatsApp</b>Send one list, get prices and delivery time from the seller.</p></div>
+    <div><span class="ti" aria-hidden="true">🛠️</span><p><b>Installation &amp; support</b>Machines delivered, set up and serviced locally.</p></div>
+  </div></div>
+  <div class="hero">
+    <nav class="clist cnav hmenu" id="clist" aria-label="Browse categories"></nav>
+    <div class="pops" id="pops"></div>
+    <div class="bnr" id="bnr" aria-roledescription="carousel" aria-label="Featured"></div>
   </div>
-
+</div>
+<main>
   <section>
     <div class="bar">
       <div><div class="crumb" id="crumb"></div><h1 id="ttl">All products</h1><div class="n" id="cnt"></div></div>
-      <label><span class="n">Sort </span><select id="sort" aria-label="Sort"><option value="best">Featured first</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></label>
+      <div class="tools"><label class="fchip"><input type="checkbox" id="feat"> ⭐ Featured only</label>
+      <label><span class="n">Sort </span><select id="sort" aria-label="Sort"><option value="best">Featured first</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></label></div>
     </div>
     <div class="subw"><button type="button" class="ar l" id="subL" aria-label="Scroll left">‹</button><div class="subs" id="subs" role="list"></div><button type="button" class="ar r" id="subR" aria-label="Scroll right">›</button></div>
     <div class="grid" id="grid"></div>
@@ -380,6 +424,20 @@ function navClick(e){
   if(b.dataset.open!==undefined){const k=b.dataset.open;if(k==="all"){pick("all");return}navCat=k;drawCats();return}
   if(b.dataset.pick!==undefined)pick(b.dataset.pick,b.dataset.sub);
 }
+/* front page: popular tiles + rotating featured banner */
+let bTimer=null,bIdx=0;
+function drawHome(){
+  const subs={};P.forEach(p=>{if(!p.sub)return;const k=p.cat+"|"+p.sub;(subs[k]=subs[k]||{cat:p.cat,sub:p.sub,items:[]}).items.push(p)});
+  const top=Object.values(subs).sort((a,b)=>b.items.length-a.items.length).slice(0,3);
+  $("pops").innerHTML=top.map(g=>{const p=g.items.find(x=>x.featured)||g.items[0];return `<button type="button" class="pop" data-pick="${g.cat}" data-sub="${esc(g.sub)}"><b>Popular</b><span>${esc(g.sub)} · ${ls(g.items.length)}</span><div class="pim">${img(p.images[0]||"",g.sub)}</div></button>`}).join("");
+  const seen=new Set(),slides=[];
+  P.filter(p=>p.featured).concat(P).forEach(p=>{if(slides.length<5&&!seen.has(p.sub||p.id)&&p.images[0]){seen.add(p.sub||p.id);slides.push(p)}});
+  $("bnr").innerHTML=slides.map((p,i)=>`<div class="sl${i?"":" on"}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${slides.length}"><small>${esc(p.featured?"Featured machine":p.sub||"")}</small><h2>${esc(p.name)}</h2><div class="bim">${img(p.images[0],p.name,i===0?false:true)}</div><button type="button" class="go" data-id="${p.id}">View now</button></div>`).join("")+
+    (slides.length>1?`<div class="dots">${slides.map((_,i)=>`<button type="button" aria-label="Show slide ${i+1}" ${i?"":'aria-current="true"'} data-i="${i}"></button>`).join("")}</div>`:"");
+  bIdx=0;startBanner();
+}
+function showSlide(i){const sl=$("bnr").querySelectorAll(".sl"),d=$("bnr").querySelectorAll(".dots button");if(!sl.length)return;bIdx=(i+sl.length)%sl.length;sl.forEach((x,k)=>x.classList.toggle("on",k===bIdx));d.forEach((x,k)=>x.toggleAttribute("aria-current",k===bIdx))}
+function startBanner(){clearInterval(bTimer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;bTimer=setInterval(()=>{if(document.body.classList.contains("is-home")&&!document.hidden)showSlide(bIdx+1)},5000)}
 function openMenu(){$("mnav").classList.add("on");$("mscrim").classList.add("on");setTimeout(()=>$("mClose").focus(),50)}
 function closeMenu(){$("mnav").classList.remove("on");$("mscrim").classList.remove("on")}
 function drawSubs(){
@@ -406,7 +464,8 @@ function card(p){
 }
 function render(){
   const r=list(),cn=CATS.find(c=>c[0]===st.cat)[1];
-  $("ttl").textContent=st.q?`Results for “${st.q}”`:(st.sub||(st.cat==="all"?"All products":cn));
+  document.body.classList.toggle("is-home",st.cat==="all"&&!st.q);
+  $("ttl").textContent=st.q?`Results for “${st.q}”`:(st.sub||(st.cat==="all"?"Products for you":cn));
   $("crumb").innerHTML=st.cat==="all"?"":`<button type="button" data-pick="all" data-sub="">All</button> › `+(st.sub?`<button type="button" data-pick="${st.cat}" data-sub="">${esc(cn)}</button> › ${esc(st.sub)}`:esc(cn));
   drawSubs();
   $("cnt").textContent=`${r.length} product${r.length===1?"":"s"}${st.q&&st.cat!=="all"?" in "+cn:""}`;
@@ -529,13 +588,15 @@ function send(){
 $("subL").addEventListener("click",()=>$("subs").scrollBy({left:-300,behavior:"smooth"}));
 $("subR").addEventListener("click",()=>$("subs").scrollBy({left:300,behavior:"smooth"}));
 $("menuBtn").addEventListener("click",openMenu);
+$("pops").addEventListener("click",e=>{const b=e.target.closest(".pop");if(b)pick(b.dataset.pick,b.dataset.sub)});
+$("bnr").addEventListener("click",e=>{const g=e.target.closest(".go");if(g){open(+g.dataset.id);return}const d=e.target.closest(".dots button");if(d){showSlide(+d.dataset.i);startBanner()}});
+$("bnr").addEventListener("mouseenter",()=>clearInterval(bTimer));$("bnr").addEventListener("mouseleave",startBanner);
 $("mClose").addEventListener("click",closeMenu);
 $("mscrim").addEventListener("click",closeMenu);
 $("sf").addEventListener("submit",e=>{e.preventDefault();st.q=$("q").value.trim();render()});
 $("q").addEventListener("input",e=>{if(!e.target.value){st.q="";render()}});
 $("feat").addEventListener("change",e=>{st.feat=e.target.checked;render()});
 $("sort").addEventListener("change",e=>{st.sort=e.target.value;render()});
-$("reset").addEventListener("click",()=>{st.feat=false;$("feat").checked=false;render()});
 $("grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.id)});
 $("scrim").addEventListener("click",close);
 $("cartBtn").addEventListener("click",()=>openCo());
@@ -577,7 +638,7 @@ fetch("api.php?a=catalog",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r
   applySettings(d.settings);
   P=d.products;
   $("srcNote").innerHTML=P.some(p=>p.price==null)?`Where no price is shown, ${esc(SUP.name||"the seller")} sends a quote.`:"";
-  drawCats();badge();render();
+  drawCats();drawHome();badge();render();
 }).catch(()=>{$("grid").innerHTML=`<div class="empty"><b>Products could not load.</b><br>Please refresh the page.</div>`});
 }
 </script>
