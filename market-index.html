@@ -94,6 +94,67 @@ aside h2{font-size:17px;margin:0 0 12px}
 .ok.on{display:block}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:#17171a;color:#fff;padding:10px 18px;border-radius:999px;z-index:30;transition:transform .2s;font-weight:600}
 .toast.on{transform:translate(-50%,0)}
+/* checkout */
+.co{position:fixed;inset:0;z-index:25;background:var(--bg);overflow-y:auto;display:none}
+.co.on{display:block}
+.cohd{background:var(--red);color:#fff;position:sticky;top:0;z-index:3}
+.cohd .in{max-width:1180px;margin:0 auto;padding:12px max(3vw,16px);display:flex;align-items:center;gap:12px}
+.cohd .in b{font-size:20px;font-weight:800;flex:1}
+.cohd button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;min-height:44px}
+.cow{max-width:1180px;margin:0 auto;padding:20px max(3vw,16px) 60px}
+.cobar{background:#1a8754;color:#fff;border-radius:6px;padding:14px 18px;font-weight:600;font-size:14px;margin-bottom:14px;display:none}
+.cobar.on{display:block}
+.coup{background:var(--yel);color:#17171a;border-radius:4px;border-left:5px solid #c99a00;padding:12px 18px;font-size:14px;margin-bottom:24px}
+.coup button{background:none;border:0;padding:0;font-weight:800;text-decoration:underline;color:inherit;min-height:0}
+.coup form{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}
+.coup form.on{display:flex}
+.coup input{flex:1 1 200px;border:1px solid #c9a227;border-radius:999px;padding:9px 14px;background:#fff;color:#17171a;font-size:16px}
+.coup form button{background:#17171a;color:#fff;border-radius:999px;padding:9px 18px;text-decoration:none}
+.cog{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);gap:26px;align-items:start}
+.cog h2{font-size:22px;font-weight:600;margin:0 0 4px}
+.cog h2::after{content:"";display:block;width:100px;height:3px;background:var(--yel);margin-top:8px}
+.coh{border-bottom:1px solid var(--line);margin-bottom:18px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.fl{margin-bottom:16px}
+.fl label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.fl label i{color:#d7372f;font-style:normal}
+.fl input,.fl select,.fl textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 16px;font-size:16px}
+.fl textarea{border-radius:16px}
+.fl .err{color:var(--redd);font-size:13px;margin-top:4px;display:none}
+.fl.bad input,.fl.bad select{border-color:var(--redd)}
+.fl.bad .err{display:block}
+#map{height:240px;border:1px solid var(--line);border-radius:8px;margin-top:10px;background:#e9efe9}
+.mapsr{display:flex;gap:8px}
+.mapsr input{flex:1}
+.mapsr button{border:0;background:#17171a;color:#fff;border-radius:999px;padding:0 18px;font-weight:700;min-height:44px}
+.pick{font-size:13px;color:var(--mute);margin-top:6px}
+.sumc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;position:sticky;top:90px}
+.sumc table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.sumc th,.sumc td{padding:12px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sumc th:last-child,.sumc td:last-child{text-align:right;white-space:nowrap}
+.sumc .it small{display:block;color:var(--mute)}
+.sumc .q{display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+.sumc .q button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:800;min-height:0}
+.sumc .q input{width:64px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;text-align:center;background:var(--bg);font-size:15px}
+.sumc .rm{background:none;border:0;color:var(--redd);font-size:13px;font-weight:700;padding:0;margin-left:6px;min-height:0}
+.sumc tfoot th{font-weight:800}
+.ship label{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 0;font-weight:400}
+.pay{border-top:1px solid var(--line);margin-top:6px}
+.pay .opt{border-bottom:1px dashed var(--line);padding:12px 4px}
+.pay .opt>label{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.pay .opt input{accent-color:#1a62d6;width:16px;height:16px}
+.pay .tb{margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-weight:800;font-size:12px;color:#0b6ecf;white-space:nowrap}
+.pay .desc{display:none;background:var(--bg);margin:10px -4px -12px;padding:12px;font-size:13px;color:var(--mute)}
+.pay .opt.sel .desc{display:block}
+.place{width:100%;margin-top:20px;border:0;border-radius:999px;background:var(--yel);color:#17171a;font-weight:800;font-size:17px;padding:16px;min-height:52px}
+.place:disabled{opacity:.5;cursor:not-allowed}
+.cempty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:40px;text-align:center}
+.done{max-width:640px;margin:30px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.done h2{margin:0 0 6px}
+.done .pvn{background:#fff6d6;color:#5a4700;border-radius:10px;padding:10px 12px;font-size:14px;margin:14px 0}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:860px){.cog{grid-template-columns:minmax(0,1fr)}.sumc{position:static}}
+@media(max-width:560px){.f2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}aside h2{grid-column:1/-1;margin:0}.fg{margin:0}header{position:static}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cb{padding:10px}.pr{font-size:17px}.t{font-size:14px}.acts .lbl{display:none}.logo{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.card,.dr,.toast{transition:none}}
@@ -108,6 +169,7 @@ aside h2{font-size:17px;margin:0 0 12px}
     <div class="acts">
       <button type="button" id="shipBtn">Deliver to: Addis Ababa</button>
       <button type="button" id="inqBtn"><span class="lbl">Inquiries</span><span class="badge" id="inqN">0</span></button>
+      <button type="button" id="cartBtn"><span class="lbl">Cart</span><span class="badge" id="cartN">0</span></button>
       <button type="button" id="signBtn">Sign in</button>
     </div>
   </div>
@@ -137,6 +199,61 @@ aside h2{font-size:17px;margin:0 0 12px}
 <div class="scrim" id="scrim"></div>
 <div class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="drT"></div>
 <div class="toast" id="toast" role="status"></div>
+
+<section class="co" id="co" aria-label="Checkout">
+  <div class="cohd"><div class="in"><b>Checkout</b><button type="button" id="coBack">← Continue shopping</button></div></div>
+  <div class="cow" id="coW">
+    <div class="cobar" id="coAdded"></div>
+    <div class="coup">Have a coupon? <button type="button" id="coupT">Click here to enter your code</button>
+      <form id="coupF"><input id="coupI" placeholder="Coupon code" aria-label="Coupon code"><button type="submit">Apply</button></form></div>
+    <form class="cog" id="coF" novalidate>
+      <div>
+        <div class="coh"><h2>Billing details</h2></div>
+        <div class="f2">
+          <div class="fl"><label for="fn">First name <i>*</i></label><input id="fn" autocomplete="given-name" required><div class="err">Please enter your first name.</div></div>
+          <div class="fl"><label for="ln">Last name <i>*</i></label><input id="ln" autocomplete="family-name" required><div class="err">Please enter your last name.</div></div>
+          <div class="fl"><label for="ph">Phone <i>*</i></label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" required><div class="err">Enter an Ethiopian phone number, e.g. 0911 234 567.</div></div>
+          <div class="fl"><label for="em">Email address <i>*</i></label><input id="em" type="email" autocomplete="email" required><div class="err">Enter a valid email address.</div></div>
+        </div>
+        <div class="fl"><label for="loc">Location <i>*</i></label><input id="loc" placeholder="የቦታ ስም · area / neighbourhood" required><div class="err">Please enter your area.</div></div>
+        <div class="fl"><label for="city">City / Town <i>*</i></label><input id="city" placeholder="City name (የከተማ ስም)" autocomplete="address-level2" required><div class="err">Please enter your city or town.</div></div>
+        <div class="fl" style="max-width:280px"><label for="ctry">Country / Region <i>*</i></label><select id="ctry" autocomplete="country"><option>Ethiopia</option><option>Kenya</option><option>Djibouti</option><option>Somalia</option><option>Sudan</option><option>South Sudan</option><option>Eritrea</option></select></div>
+        <div class="fl"><label for="mapq">Delivery location <i>*</i></label>
+          <div class="mapsr"><input id="mapq" placeholder="Search… e.g. Bole Medhanialem, Addis Ababa"><button type="button" id="mapGo">Find</button></div>
+          <div id="map" role="application" aria-label="Map: tap to set the delivery point"></div>
+          <div class="pick" id="pick">Tap the map or drag the pin to your exact delivery point.</div>
+          <div class="err" id="mapErr">Please set your delivery point on the map.</div></div>
+        <label class="chk"><input type="checkbox" id="acct"> Create an account?</label>
+        <div class="coh" style="margin-top:26px"><h2>Shipping details</h2></div>
+        <label class="chk"><input type="checkbox" id="diff"> Ship to a different person or address?</label>
+        <div id="diffF" hidden>
+          <div class="f2" style="margin-top:10px">
+            <div class="fl"><label for="sn">Receiver's full name <i>*</i></label><input id="sn"><div class="err">Please enter the receiver's name.</div></div>
+            <div class="fl"><label for="sp">Receiver's phone <i>*</i></label><input id="sp" type="tel" inputmode="tel" placeholder="09xx xxx xxx"><div class="err">Enter an Ethiopian phone number.</div></div>
+          </div>
+          <div class="fl"><label for="sa">Delivery address <i>*</i></label><input id="sa"><div class="err">Please enter the delivery address.</div></div>
+        </div>
+        <div class="fl" style="margin-top:12px"><label for="note">Order notes (optional)</label><textarea id="note" rows="3" placeholder="e.g. call me before delivery, gate colour, best time"></textarea></div>
+      </div>
+      <div class="sumc">
+        <h2>Your order</h2>
+        <table><thead><tr><th>Product</th><th>Subtotal</th></tr></thead><tbody id="coItems"></tbody>
+          <tfoot>
+            <tr><th>Subtotal</th><th id="coSub"></th></tr>
+            <tr id="coDiscR" hidden><th>Coupon</th><th id="coDisc"></th></tr>
+            <tr><td colspan="2"><b>Shipment</b><div class="ship" id="coShip"></div></td></tr>
+            <tr><th>Total</th><th id="coTot"></th></tr>
+          </tfoot></table>
+        <div class="pay" role="radiogroup" aria-label="Payment method">
+          <div class="opt sel"><label><input type="radio" name="pm" value="telebirr" checked> Pay with telebirr <span class="tb">telebirr</span></label><div class="desc">Pay via telebirr, Ethio Telecom mobile money. You confirm the payment on your phone.</div></div>
+          <div class="opt"><label><input type="radio" name="pm" value="cod"> Payment on delivery</label><div class="desc">Pay in cash or by telebirr when your order arrives.</div></div>
+        </div>
+        <button class="place" type="submit" id="placeBtn">Place order</button>
+        <p class="note">By placing your order you agree to the delivery and return terms of each supplier.</p>
+      </div>
+    </form>
+  </div>
+</section>
 
 <script>
 {
@@ -258,12 +375,16 @@ function open(id){
   <form id="rfq"><label for="qty">Quantity (${esc(p.u)})</label><input id="qty" type="number" min="${p.moq}" value="${p.moq}" required>
   <label for="msg">Message to supplier</label><textarea id="msg" rows="3">Hello, please send your best price and delivery time to Addis Ababa.</textarea>
   <div class="n" id="est"></div>
-  <div class="row"><button class="btn p" type="submit">Send inquiry</button><button class="btn s" type="button" id="addBtn">Add to inquiry list</button></div>
+  <div class="row"><button class="btn p" type="button" id="buyBtn">Buy now</button><button class="btn s" type="button" id="cartAdd">Add to cart</button></div>
+  <div class="row"><button class="btn s" type="submit">Send inquiry</button><button class="btn s" type="button" id="addBtn">Add to inquiry list</button></div>
   <div class="ok" id="ok">Inquiry saved in this prototype. In the real site it would go to the supplier.</div></form>`;
   const est=()=>{const q=+$("qty").value||0;const t=tiers.filter(x=>q>=x[0]).pop();$("est").textContent=t?`Estimated: ${fmt(t[1]*q)} at ${fmt(t[1])} each`:`Minimum order is ${p.moq} ${p.u}`};
   est();$("qty").addEventListener("input",est);
   $("rfq").addEventListener("submit",e=>{e.preventDefault();if(!inq.includes(p.id))inq.push(p.id);$("inqN").textContent=inq.length;$("ok").classList.add("on")});
   $("addBtn").addEventListener("click",()=>{if(!inq.includes(p.id))inq.push(p.id);$("inqN").textContent=inq.length;toast("Added to inquiry list")});
+  const qty=()=>Math.max(p.moq,Math.round(+$("qty").value||p.moq));
+  $("cartAdd").addEventListener("click",()=>{addCart(p.id,qty());close();toast("Added to cart")});
+  $("buyBtn").addEventListener("click",()=>{addCart(p.id,qty());close();openCo(`“${p.t.split(",")[0]}” has been added to your cart.`)});
   $("xBtn").addEventListener("click",close);
   $("dr").classList.add("on");$("scrim").classList.add("on");$("xBtn").focus();
 }
@@ -284,6 +405,98 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 $("inqBtn").addEventListener("click",()=>toast(inq.length?`${inq.length} product${inq.length>1?"s":""} in your inquiry list`:"Your inquiry list is empty"));
 $("signBtn").addEventListener("click",()=>toast("Sign in is not built in this prototype yet"));
 $("shipBtn").addEventListener("click",()=>toast("Delivery city picker comes in the next version"));
+/* ---------- cart & checkout ---------- */
+const SHIP=[["express","Express delivery (1–2 days)",200],["standard","Standard delivery (3–5 days)",100],["pickup","Pick up from supplier",0]];
+const COUPONS={};               /* e.g. {WELCOME10:10} — percent off; none active in the preview */
+let cart=[],ship="express",coupon=null,map=null,pin=null,pt=null;
+try{cart=JSON.parse(localStorage.getItem("ym_cart")||"[]").filter(x=>P[x.id])}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem("ym_cart",JSON.stringify(cart))}catch(e){}};
+const unit=(p,q)=>{const b=fin(p);return q>=p.moq*20?Math.round(b*.88):q>=p.moq*5?Math.round(b*.94):b};
+function addCart(id,q){const c=cart.find(x=>x.id===id);if(c)c.q+=q;else cart.push({id,q});save();badge()}
+function badge(){$("cartN").textContent=cart.length}
+const sub=()=>cart.reduce((s,c)=>s+unit(P[c.id],c.q)*c.q,0);
+
+function drawSum(){
+  if(!cart.length){$("coW").innerHTML=`<div class="cempty"><h2>Your cart is empty</h2><p class="n">Browse the market and add products to your cart.</p><button class="btn p" type="button" id="goShop" style="max-width:260px">Start shopping</button></div>`;$("goShop").onclick=closeCo;return}
+  $("coItems").innerHTML=cart.map((c,i)=>{const p=P[c.id],u=unit(p,c.q);return `<tr><td class="it">${esc(p.t.split(",")[0])} <b>× ${c.q}</b><small>${fmt(u)} each · min. ${p.moq} ${esc(p.u)}</small>
+    <span class="q"><button type="button" data-d="-1" data-i="${i}" aria-label="Fewer">−</button><input data-i="${i}" type="number" min="${p.moq}" value="${c.q}" aria-label="Quantity"><button type="button" data-d="1" data-i="${i}" aria-label="More">+</button><button type="button" class="rm" data-r="${i}">Remove</button></span></td><td>${fmt(u*c.q)}</td></tr>`}).join("");
+  const s=sub(),d=coupon?Math.round(s*COUPONS[coupon]/100):0,sh=SHIP.find(x=>x[0]===ship)[2];
+  $("coSub").textContent=fmt(s);$("coDiscR").hidden=!d;$("coDisc").textContent="− "+fmt(d);
+  $("coShip").innerHTML=SHIP.map(([k,n,v])=>`<label><span><input type="radio" name="sh" value="${k}" ${k===ship?"checked":""}> ${n}</span><span>${v?fmt(v):"Free"}</span></label>`).join("");
+  $("coTot").textContent=fmt(s-d+sh);
+}
+function openCo(msg){
+  $("coAdded").textContent=msg||"";$("coAdded").classList.toggle("on",!!msg);
+  $("co").classList.add("on");document.body.style.overflow="hidden";drawSum();$("co").scrollTop=0;
+  if(cart.length)loadMap();
+}
+function closeCo(){$("co").classList.remove("on");document.body.style.overflow=""}
+
+/* Leaflet map with OpenStreetMap, loaded only when checkout opens */
+function loadMap(){
+  if(map){setTimeout(()=>map.invalidateSize(),50);return}
+  if(!window.L){
+    if(!document.getElementById("lfc")){const l=document.createElement("link");l.id="lfc";l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(l);
+      const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.onload=loadMap;s.onerror=()=>{$("pick").textContent="The map could not load. Describe your delivery point in Order notes."};document.head.appendChild(s)}
+    return}
+  map=L.map("map").setView([9.0108,38.7613],12);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);
+  const set=(ll,label)=>{pt=ll;if(!pin){pin=L.marker(ll,{draggable:true}).addTo(map);pin.on("dragend",()=>set(pin.getLatLng()))}else pin.setLatLng(ll);
+    $("pick").textContent=(label?label+" · ":"")+"Delivery point set ("+ll.lat.toFixed(5)+", "+ll.lng.toFixed(5)+")";$("mapErr").style.display="none"};
+  map.on("click",e=>set(e.latlng));
+  window._ymSet=set;
+}
+async function findPlace(){
+  const q=$("mapq").value.trim();if(!q||!map)return;
+  $("pick").textContent="Searching…";
+  try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=et&q="+encodeURIComponent(q));const j=await r.json();
+    if(j[0]){const ll=L.latLng(+j[0].lat,+j[0].lon);map.setView(ll,16);window._ymSet(ll,j[0].display_name.split(",").slice(0,2).join(","))}
+    else $("pick").textContent="No match. Try a nearby landmark, or tap the map."}catch(e){$("pick").textContent="Search is unavailable. Tap the map instead."}
+}
+
+const ETPHONE=v=>/^(?:\+?251|0)?[79]\d{8}$/.test(v.replace(/[\s-]/g,""));
+function validate(){
+  let ok=true,first=null;
+  const chk=(id,good)=>{const f=$(id).closest(".fl");f.classList.toggle("bad",!good);if(!good){ok=false;first=first||$(id)}};
+  ["fn","ln","loc","city"].forEach(id=>chk(id,$(id).value.trim().length>1));
+  chk("ph",ETPHONE($("ph").value));chk("em",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("em").value.trim()));
+  if($("diff").checked){chk("sn",$("sn").value.trim().length>1);chk("sp",ETPHONE($("sp").value));chk("sa",$("sa").value.trim().length>3)}
+  if(!pt&&map){ok=false;$("mapErr").style.display="block";first=first||$("mapq")}
+  if(first)first.focus();
+  return ok;
+}
+function placed(){
+  const s=sub(),d=coupon?Math.round(s*COUPONS[coupon]/100):0,sh=SHIP.find(x=>x[0]===ship),pm=document.querySelector("input[name=pm]:checked").value;
+  const no="YM-"+Date.now().toString(36).toUpperCase().slice(-6);
+  const lines=cart.map(c=>`<li>${esc(P[c.id].t.split(",")[0])} × ${c.q} — ${fmt(unit(P[c.id],c.q)*c.q)}</li>`).join("");
+  $("coW").innerHTML=`<div class="done" role="status"><h2>Thank you, ${esc($("fn").value.trim())}!</h2><div class="n">Order ${no} · ${new Date().toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}</div>
+    <div class="pvn"><b>Preview only:</b> Youtopia Market is not taking orders yet, so this order was <b>not sent</b> to any supplier and <b>no payment was taken</b>.</div>
+    <ul>${lines}</ul><p>Shipment: ${esc(sh[1])} — ${sh[2]?fmt(sh[2]):"Free"}<br><b>Total: ${fmt(s-d+sh[2])}</b><br>Payment: ${pm==="telebirr"?"telebirr":"Payment on delivery"}</p>
+    <div class="btnrow"><button class="btn p" type="button" id="goShop">Continue shopping</button></div></div>`;
+  $("goShop").onclick=()=>{closeCo();location.reload()};
+  cart=[];save();badge();
+}
+
+$("cartBtn").addEventListener("click",()=>openCo());
+$("coBack").addEventListener("click",closeCo);
+$("coupT").addEventListener("click",()=>{$("coupF").classList.toggle("on");$("coupI").focus()});
+$("coupF").addEventListener("submit",e=>{e.preventDefault();const c=$("coupI").value.trim().toUpperCase();if(COUPONS[c]){coupon=c;drawSum();toast("Coupon applied")}else toast("This coupon code is not valid")});
+$("co").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-d],button[data-r]");if(!b)return;
+  if(b.dataset.r!==undefined){cart.splice(+b.dataset.r,1)}else{const c=cart[+b.dataset.i],p=P[c.id];c.q=Math.max(p.moq,c.q+(+b.dataset.d)*Math.max(1,Math.round(p.moq/2)))}
+  save();badge();drawSum();
+});
+$("co").addEventListener("change",e=>{
+  if(e.target.name==="sh"){ship=e.target.value;drawSum()}
+  else if(e.target.name==="pm"){document.querySelectorAll(".pay .opt").forEach(o=>o.classList.toggle("sel",o.contains(document.querySelector("input[name=pm]:checked"))))}
+  else if(e.target.matches("#coItems input")){const c=cart[+e.target.dataset.i],p=P[c.id];c.q=Math.max(p.moq,Math.round(+e.target.value||p.moq));save();drawSum()}
+  else if(e.target.id==="diff"){$("diffF").hidden=!e.target.checked}
+});
+$("mapGo").addEventListener("click",findPlace);
+$("mapq").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findPlace()}});
+$("coF").addEventListener("submit",e=>{e.preventDefault();if(validate())placed()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("co").classList.contains("on")&&!$("dr").classList.contains("on"))closeCo()});
+badge();
 render();
 }
 </script>
