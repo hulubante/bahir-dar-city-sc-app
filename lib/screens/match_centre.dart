@@ -808,9 +808,9 @@ class _StatRow extends StatelessWidget {
 /* ---------------- official tickets (EthioSport) ---------------- */
 const _ticketUrl = 'https://ticket.ethiosport.pro/home';
 const _ticketCats = [
-  ['Cat.1', 'Belay Zeleke', ''],
-  ['Cat.2', 'Zimbaba', 'ETB 100'],
-  ['Cat.3', '', 'ETB 200'],
+  ['Cat.1', '', ''],
+  ['Cat.2', 'Belay Zeleke', 'ETB 100'],
+  ['Cat.3', 'Zenebaba', 'ETB 200'],
   ['Premium', '', 'ETB 400'],
   ['VIP', '', 'ETB 700'],
 ];
