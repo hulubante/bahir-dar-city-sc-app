@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2463">
+<title>Download the official app | Bahir Dar City SC</title>
+<meta name="description" content="Get the official Bahir Dar City SC app: live scores, results, the league table, club news, the squad and goal alerts.">
+<meta property="og:title" content="Bahir Dar City SC — official app">
+<meta property="og:description" content="Live scores, results, table, news, squad and goal alerts. Free download for Android.">
+<meta property="og:image" content="https://bahirdarcitysc.com/app-icon-512.png">
+<meta property="og:url" content="https://bahirdarcitysc.com/app">
+<meta property="og:type" content="website">
+<link rel="icon" href="/app-icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+Ethiopic:wght@400;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0a2463;--sky:#0288cd;--gold:#f2c14e;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,"Noto Sans Ethiopic",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f1f5f9}
+  a{color:inherit}
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,#123a8c 55%,var(--sky) 100%);color:#fff;text-align:center;padding:44px 20px 96px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--sky),var(--gold))}
+  .hero img{width:112px;height:112px;filter:drop-shadow(0 12px 26px rgba(0,0,0,.35))}
+  .eye{display:inline-block;margin-top:14px;font:700 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#bfe3f7}
+  h1{font:700 34px/1.1 Oswald,sans-serif;margin:10px 0 8px;text-transform:uppercase;letter-spacing:.01em}
+  .hero p{margin:0 auto;max-width:440px;opacity:.9;line-height:1.55}
+  .am{font-family:"Noto Sans Ethiopic",sans-serif}
+  main{max-width:560px;margin:-70px auto 0;padding:0 16px 48px;position:relative}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(10,36,99,.10);margin-bottom:16px}
+  .card h2{font:700 18px/1.2 Oswald,sans-serif;text-transform:uppercase;margin:0 0 4px;color:var(--navy);display:flex;align-items:center;gap:10px}
+  .card h2 svg{width:22px;height:22px;flex:none}
+  .sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--navy);color:#fff;text-decoration:none;border:0;border-radius:14px;padding:16px;font:800 17px/1 Inter,sans-serif;cursor:pointer}
+  .btn:hover{background:#0d2e7c}
+  .btn svg{width:22px;height:22px}
+  .btn small{font-weight:600;opacity:.75;font-size:13px}
+  .alt{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--sky);font-weight:600}
+  .btn2{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+  .btn2:hover{background:#f1f5ff}
+  ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
+  ol li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.45}
+  ol li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:#e0f2fe;color:var(--navy);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}
+  .feat li{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;font-weight:600}
+  .feat li span{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}
+  .share{display:flex;gap:10px;flex-wrap:wrap}
+  .share > *{flex:1 1 140px}
+  .qr{display:none;text-align:center;margin-top:16px}
+  .qr canvas,.qr img{width:180px;height:180px;image-rendering:pixelated;border:8px solid #fff;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
+  @media (min-width:700px){ .qr{display:block} }
+  .note{font-size:13px;color:var(--mut);margin:12px 0 0;line-height:1.5}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .3s}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 32px}
+  footer a{color:var(--navy);font-weight:700;text-decoration:none}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="/app-icon-512.png" alt="Bahir Dar City SC crest" width="112" height="112">
+  <div class="eye">Official app · ይፋዊ መተግበሪያ</div>
+  <h1>Bahir Dar City SC</h1>
+  <p>Live scores, results, the league table, club news, the squad and goal alerts — in English and Amharic.</p>
+  <p class="am" lang="am">የቀጥታ ውጤቶች፣ የሊግ ሰንጠረዥ፣ ዜናዎች፣ ተጫዋቾች እና የጎል ማሳወቂያዎች።</p>
+</header>
+
+<main>
+  <section class="card" id="android">
+    <h2><svg viewBox="0 0 24 24" fill="#3ddc84"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5ZM7 15.3a1 1 0 1 1 1-1 1 1 0 0 1-1 1Zm10 0a1 1 0 1 1 1-1 1 1 0 0 1-1 1Z"/></svg>Android</h2>
+    <p class="sub">Free · about 18 MB · <span class="am" lang="am">ነፃ</span></p>
+    <a class="btn" id="dl" href="/app/BahirDarCitySC.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download for Android</a>
+    <a class="alt" href="/app/BahirDarCitySC-older-phones.apk" download>Older phone? Download this version (16 MB)</a>
+    <ol>
+      <li><span>Tap <b>Download for Android</b> and open the file when it finishes.</span></li>
+      <li><span>If your phone asks, tap <b>Settings</b> and turn on <b>Allow from this source</b>, then go back.</span></li>
+      <li><span>Tap <b>Install</b>, then <b>Open</b>. Allow notifications to get goal alerts.</span></li>
+    </ol>
+    <p class="note am" lang="am">ፋይሉን ያውርዱ → ይክፈቱ → ስልክዎ ከጠየቀ «ከዚህ ምንጭ ፍቀድ» ያብሩ → ጫን (Install)።</p>
+  </section>
+
+  <section class="card" id="ios">
+    <h2><svg viewBox="0 0 24 24" fill="#0f172a"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.4.8 2.2-1.3 3-2.5a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.6-4.2ZM13.9 4.9A4.3 4.3 0 0 0 14.9 1.7a4.4 4.4 0 0 0-2.9 1.5 4.1 4.1 0 0 0-1 3.1 3.7 3.7 0 0 0 2.9-1.4Z"/></svg>iPhone</h2>
+    <p class="sub">Add the club website to your home screen — it opens like an app.</p>
+    <ol>
+      <li><span>Open <b>bahirdarcitysc.com</b> in <b>Safari</b>.</span></li>
+      <li><span>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>.</span></li>
+      <li><span>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</span></li>
+    </ol>
+    <a class="btn btn2" href="/" style="margin-top:14px">Open bahirdarcitysc.com</a>
+  </section>
+
+  <section class="card">
+    <h2>What's inside</h2>
+    <ul class="feat">
+      <li>Live match centre<span>Scores, goals, cards and line-ups</span></li>
+      <li>Fixtures &amp; table<span>Men's and women's leagues</span></li>
+      <li>Club news<span>With goal and news alerts</span></li>
+      <li>Squads<span>Every player's profile and stats</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Share with fans</h2>
+    <p class="sub">Send this page to friends: <b>bahirdarcitysc.com/app</b></p>
+    <div class="share">
+      <button class="btn" type="button" id="shareBtn">Share</button>
+      <a class="btn btn2" id="tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A%2F%2Fbahirdarcitysc.com%2Fapp&amp;text=Get%20the%20official%20Bahir%20Dar%20City%20SC%20app">Telegram</a>
+      <a class="btn btn2" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=Get%20the%20official%20Bahir%20Dar%20City%20SC%20app%3A%20https%3A%2F%2Fbahirdarcitysc.com%2Fapp">WhatsApp</a>
+    </div>
+    <div class="qr"><div id="qr"></div><p class="note">Scan with your phone camera to open this page.</p></div>
+  </section>
+</main>
+<footer>© Bahir Dar City Sport Club · <a href="/">bahirdarcitysc.com</a></footer>
+<div class="toast" id="toast">Link copied</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+  var URL_ = 'https://bahirdarcitysc.com/app', ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  /* show the right section first */
+  if (ios){ var m = document.querySelector('main'); m.insertBefore(document.getElementById('ios'), m.firstChild); }
+  function toast(t){ var e = document.getElementById('toast'); e.textContent = t; e.classList.add('show'); setTimeout(function(){ e.classList.remove('show'); }, 2200); }
+  document.getElementById('shareBtn').onclick = function(){
+    var d = {title:'Bahir Dar City SC app', text:'Get the official Bahir Dar City SC app', url:URL_};
+    if (navigator.share) { navigator.share(d).catch(function(){}); return; }
+    try { navigator.clipboard.writeText(URL_).then(function(){ toast('Link copied'); }, function(){ prompt('Copy this link', URL_); }); }
+    catch (e) { prompt('Copy this link', URL_); }
+  };
+  try { if (window.qrcode){ var q = qrcode(0, 'M'); q.addData(URL_); q.make(); document.getElementById('qr').innerHTML = q.createImgTag(6, 0); } } catch (e) {}
+})();
+</script>
+</body>
+</html>
