@@ -39,8 +39,19 @@ nav.cats{display:flex;gap:4px;overflow-x:auto;max-width:1400px;margin:10px auto 
 nav.cats button{flex:none;background:transparent;border:0;color:#fff;padding:10px 14px;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
 nav.cats button[aria-pressed=true]{border-bottom-color:var(--yel)}
 main{max-width:1400px;margin:0 auto;padding:20px max(3vw,16px) 40px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px}
-aside{align-self:start;position:sticky;top:130px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+aside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 aside h2{font-size:17px;margin:0 0 12px}
+.clist{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.clist button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;min-height:52px}
+.clist button:last-child{border-bottom:0}
+.clist button:hover,.clist button[aria-pressed=true]{background:color-mix(in srgb,var(--red) 8%,transparent)}
+.clist button[aria-pressed=true] .cn{color:var(--red)}
+.clist .ci{flex:none;width:36px;height:36px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-size:20px}
+.clist .cn{flex:1;font-size:14.5px;font-weight:600;line-height:1.25}
+.clist .cn small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.clist .cv{flex:none;color:var(--mute);font-size:18px}
+.side{align-self:start;position:sticky;top:130px;max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:thin}
+.side aside{position:static}
 .fg{margin-bottom:18px}
 .fg label.h{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 .fg select,.fg input[type=number]{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:16px}
@@ -156,7 +167,7 @@ aside h2{font-size:17px;margin:0 0 12px}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 @media(max-width:860px){.cog{grid-template-columns:minmax(0,1fr)}.sumc{position:static}}
 @media(max-width:560px){.f2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}aside h2{grid-column:1/-1;margin:0}.fg{margin:0}header{position:static}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;overflow:visible}.clist{display:none}aside{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}aside h2{grid-column:1/-1;margin:0}.fg{margin:0}header{position:static}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cb{padding:10px}.pr{font-size:17px}.t{font-size:14px}.acts .lbl{display:none}.logo{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.card,.dr,.toast{transition:none}}
 </style>
@@ -166,7 +177,7 @@ aside h2{font-size:17px;margin:0 0 12px}
 <header>
   <div class="top">
     <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="34" height="24" rx="3" fill="#fff"/><path d="M3 14 L8 4 H32 L37 14 Z" fill="#ffc93c"/><path d="M3 14 q5.6 6 11.3 0 q5.7 6 11.4 0 q5.6 6 11.3 0" fill="#ffc93c"/><rect x="15" y="22" width="10" height="14" fill="#0a7d3c"/></svg>Youtopia Market</div>
-    <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="Search products, e.g. hoodies, coffee, solar" aria-label="Search products"><button type="submit">Search</button></form>
+    <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="What are you looking for?" aria-label="Search products"><button type="submit">Search</button></form>
     <div class="acts">
       <button type="button" id="shipBtn">Deliver to: Addis Ababa</button>
       <button type="button" id="inqBtn"><span class="lbl">Inquiries</span><span class="badge" id="inqN">0</span></button>
@@ -178,6 +189,8 @@ aside h2{font-size:17px;margin:0 0 12px}
 </header>
 
 <main>
+  <div class="side">
+  <nav class="clist" id="clist" aria-label="Browse categories"></nav>
   <aside aria-label="Filters">
     <h2>Filter</h2>
     <div class="fg"><label class="h" for="org">Supplier from</label><select id="org"></select></div>
@@ -186,6 +199,7 @@ aside h2{font-size:17px;margin:0 0 12px}
     <div class="fg"><label class="chk"><input type="checkbox" id="ver"> Verified suppliers only</label><label class="chk"><input type="checkbox" id="local"> Made in Ethiopia</label><label class="chk"><input type="checkbox" id="sale"> On sale</label></div>
     <div class="fg"><button class="reset" type="button" id="reset">Clear filters</button></div>
   </aside>
+  </div>
 
   <section>
     <div class="bar">
@@ -258,21 +272,21 @@ aside h2{font-size:17px;margin:0 0 12px}
 
 <script>
 {
-const CATS=[["all","All categories"],["app","Clothing"],["home","Home & kitchen"],["elec","Phones & electronics"],["beauty","Beauty & care"],["food","Coffee & spices"],["build","Building & solar"],["agri","Farm & machinery"]];
+const CATS=[["all","All categories","🛍️"],["veh","Vehicles","🚗"],["prop","Property","🏠"],["phone","Phones & Tablets","📱"],["elec","Electronics","💻"],["home","Home, Furniture & Appliances","🛋️"],["fashion","Fashion","👗"],["beauty","Beauty & Personal Care","💄"],["serv","Services","🧰"],["build","Repair & Construction","👷"],["equip","Commercial Equipment & Tools","🛠️"],["leis","Leisure & Activities","🏋️"],["kids","Babies & Kids","🧸"],["food","Food, Agriculture & Farming","🌾"],["pets","Animals & Pets","🐾"],["jobs","Jobs","💼"],["cv","Seeking Work - CVs","📄"],["biz","Business & Industry","🏭"]];
 const ORG={ET:"Ethiopia",CN:"China",TR:"Türkiye",IN:"India",AE:"UAE",KE:"Kenya"};
 /* id, title, cat, art, colour, price lo, price hi, moq, unit, sold, origin, city, years, verified, discount% */
 const P=[
-["Heavyweight cotton pullover hoodie, custom logo print, unisex sizes S to 3XL","app","hoodie","#2f4a7a",890,1240,20,"pieces",412,"CN","Guangzhou",4,1,0],
-["Handwoven Habesha kemis dress with tilet border, cotton","app","dress","#f3efe6",4200,6800,2,"pieces",96,"ET","Addis Ababa",9,1,0],
-["Men's wide leg pleated trousers, drape fabric, 6 colours","app","pants","#22304f",1359,1359,2,"pieces",46,"CN","Yiwu",1,0,0],
-["Gabi and netela cotton shawl set, hand spun, wholesale bundle","app","scarf","#fbf8f0",1150,1600,10,"sets",230,"ET","Chencha",6,1,0],
-["Men's casual bomber jacket, washed PU leather","app","jacket","#7a5236",1651,2018,2,"pieces",232,"TR","Istanbul",3,1,10],
-["Leather ankle boots, Ethiopian full grain, men's","app","boot","#5a3420",2950,3600,12,"pairs",188,"ET","Modjo",7,1,0],
+["Heavyweight cotton pullover hoodie, custom logo print, unisex sizes S to 3XL","fashion","hoodie","#2f4a7a",890,1240,20,"pieces",412,"CN","Guangzhou",4,1,0],
+["Handwoven Habesha kemis dress with tilet border, cotton","fashion","dress","#f3efe6",4200,6800,2,"pieces",96,"ET","Addis Ababa",9,1,0],
+["Men's wide leg pleated trousers, drape fabric, 6 colours","fashion","pants","#22304f",1359,1359,2,"pieces",46,"CN","Yiwu",1,0,0],
+["Gabi and netela cotton shawl set, hand spun, wholesale bundle","fashion","scarf","#fbf8f0",1150,1600,10,"sets",230,"ET","Chencha",6,1,0],
+["Men's casual bomber jacket, washed PU leather","fashion","jacket","#7a5236",1651,2018,2,"pieces",232,"TR","Istanbul",3,1,10],
+["Leather ankle boots, Ethiopian full grain, men's","fashion","boot","#5a3420",2950,3600,12,"pairs",188,"ET","Modjo",7,1,0],
 ["Enamel cast iron casserole set, 5 pots with lids","home","pot","#6c5aa8",3765,4100,4,"sets",25,"CN","Shijiazhuang",3,0,0],
 ["Clay jebena coffee pot, hand made, 1 litre","home","jebena","#3b2a22",180,260,50,"pieces",1240,"ET","Addis Ababa",11,1,0],
 ["Stainless steel injera mitad, electric, 60 cm","home","mitad","#9aa3ab",6900,7800,5,"units",310,"ET","Adama",5,1,8],
 ["Plastic storage boxes with lids, stackable, 3 sizes","home","box","#3fa7a0",95,160,200,"pieces",3400,"CN","Taizhou",6,1,0],
-["Android smartphone 6.7 inch, 8 GB + 256 GB, dual SIM","elec","phone","#4a4f63",11400,13200,1,"piece",210,"CN","Shenzhen",2,1,10],
+["Android smartphone 6.7 inch, 8 GB + 256 GB, dual SIM","phone","phone","#4a4f63",11400,13200,1,"piece",210,"CN","Shenzhen",2,1,10],
 ["Cordless hair clipper, professional vector motor, USB charge","elec","clipper","#c8322b",1290,1650,10,"units",540,"CN","Ningbo",4,0,0],
 ["Rechargeable LED lantern with phone charging port","elec","lantern","#f2a900",420,560,50,"pieces",890,"IN","Delhi",3,1,0],
 ["Bluetooth speaker, waterproof, 20 W","elec","speaker","#1f7a5a",980,1300,20,"pieces",320,"AE","Dubai",2,0,12],
@@ -285,9 +299,9 @@ const P=[
 ["Monocrystalline solar panel, 450 W","build","solar","#1d3557",9800,11200,10,"panels",145,"CN","Changzhou",8,1,0],
 ["Glazed porcelain floor tiles, 60 x 60 cm","build","tiles","#d9d2c3",780,950,100,"m²",620,"IN","Morbi",6,1,0],
 ["Corrugated roofing sheet (korkoro), 0.3 mm, 3 m","build","sheet","#8c99a6",620,720,100,"sheets",5400,"TR","Mersin",9,1,0],
-["Hand tractor, 15 hp diesel, with rotary tiller","agri","tractor","#c8322b",165000,182000,1,"unit",18,"CN","Changzhou",5,1,0],
-["Knapsack sprayer, 16 litre, manual","agri","sprayer","#e27b1f",1450,1750,20,"pieces",360,"IN","Rajkot",4,0,0],
-["Teff seed, white Magna variety, 50 kg bag","agri","sack","#efe3c4",9200,9900,4,"bags",230,"ET","Debre Zeit",6,1,0]
+["Hand tractor, 15 hp diesel, with rotary tiller","food","tractor","#c8322b",165000,182000,1,"unit",18,"CN","Changzhou",5,1,0],
+["Knapsack sprayer, 16 litre, manual","equip","sprayer","#e27b1f",1450,1750,20,"pieces",360,"IN","Rajkot",4,0,0],
+["Teff seed, white Magna variety, 50 kg bag","food","sack","#efe3c4",9200,9900,4,"bags",230,"ET","Debre Zeit",6,1,0]
 ].map((r,i)=>({id:i,t:r[0],cat:r[1],art:r[2],c:r[3],lo:r[4],hi:r[5],moq:r[6],u:r[7],sold:r[8],o:r[9],city:r[10],yrs:r[11],v:!!r[12],off:r[13]}));
 
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -331,6 +345,8 @@ const st={cat:"all",q:"",org:"",moq:0,pmax:0,ver:false,local:false,sale:false,so
 let inq=[];
 
 $("cats").innerHTML=CATS.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k==="all"}">${n}</button>`).join("");
+const nIn=k=>k==="all"?P.length:P.filter(p=>p.cat===k).length;
+$("clist").innerHTML=CATS.map(([k,n,ic])=>`<button type="button" data-k="${k}" aria-pressed="${k==="all"}"><span class="ci" aria-hidden="true">${ic}</span><span class="cn">${esc(n)}<small>${nIn(k).toLocaleString("en-US")} listing${nIn(k)===1?"":"s"}</small></span><span class="cv" aria-hidden="true">›</span></button>`).join("");
 $("org").innerHTML=`<option value="">All countries</option>`+Object.entries(ORG).map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
 
 const fin=p=>p.off?Math.round(p.lo*(1-p.off/100)):p.lo;
@@ -358,8 +374,8 @@ function render(){
   const cn=CATS.find(c=>c[0]===st.cat)[1];
   $("ttl").textContent=st.q?`Results for “${st.q}”`:(st.cat==="all"?"All products":cn);
   $("cnt").textContent=`${r.length} product${r.length===1?"":"s"}${st.q&&st.cat!=="all"?" in "+cn:""}`;
-  $("grid").innerHTML=r.length?r.map(card).join(""):`<div class="empty"><b>No products match.</b><br>Try a shorter search or clear the filters.</div>`;
-  document.querySelectorAll("#cats button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===st.cat));
+  $("grid").innerHTML=r.length?r.map(card).join(""):(st.cat!=="all"&&!st.q&&!nIn(st.cat)?`<div class="empty"><b>No listings in ${esc(cn)} yet.</b><br>Sellers will be able to post here soon.</div>`:`<div class="empty"><b>No products match.</b><br>Try a shorter search or clear the filters.</div>`);
+  document.querySelectorAll("#cats button,#clist button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===st.cat));
 }
 let tt;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)}
@@ -391,7 +407,7 @@ function open(id){
 }
 function close(){$("dr").classList.remove("on");$("scrim").classList.remove("on")}
 
-$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.cat=b.dataset.k;render()});
+["cats","clist"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.cat=b.dataset.k;render();if(id==="clist")window.scrollTo({top:0,behavior:"smooth"})}));
 $("sf").addEventListener("submit",e=>{e.preventDefault();st.q=$("q").value.trim();render()});
 $("q").addEventListener("input",e=>{if(!e.target.value){st.q="";render()}});
 $("org").addEventListener("change",e=>{st.org=e.target.value;render()});
