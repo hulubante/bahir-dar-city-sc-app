@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:ui' show FontFeature;
 
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../api.dart';
 import '../strings.dart';
 import '../ui.dart';
 import 'matches.dart' show isLive, StandingsTable;
+import 'news.dart' show NewsRow;
 
 /// Match Centre (BeSoccer-style): scoreboard with possession rings and a running
 /// clock, then tabs: Events · Line-ups · Stats · Table. Refreshes every 15 s while live.
@@ -381,7 +383,14 @@ class _EventsTab extends StatelessWidget {
     final tl = ev.where((e) => s(e['type']) != 'status' || s(e['text']).isNotEmpty).toList();
     final y = '${_count(ev, 'yellow', 'home')}-${_count(ev, 'yellow', 'away')}';
     final r = '${_count(ev, 'red', 'home')}-${_count(ev, 'red', 'away')}';
+    final news = l(d['news']).map((e) => m(e)).toList();
     return Column(children: [
+      if (s(mt['status']) == 'scheduled' && i(m(mt['home'])['is_us']) == 1) const _TicketBox(),
+      if (news.isNotEmpty)
+        _Box(title: t('mc_news'), children: [
+          for (final n in news) Padding(padding: const EdgeInsets.fromLTRB(4, 4, 4, 0), child: NewsRow(n)),
+          const SizedBox(height: 4),
+        ]),
       _Box(title: t('mc_goals'), children: goals.isEmpty
           ? [_EmptyLine(t('mc_no_goals'))]
           : [
@@ -793,4 +802,60 @@ class _StatRow extends StatelessWidget {
       ]),
     );
   }
+}
+
+
+/* ---------------- official tickets (EthioSport) ---------------- */
+const _ticketUrl = 'https://ticket.ethiosport.pro/home';
+const _ticketCats = [
+  ['Cat.1', 'Belay Zeleke', ''],
+  ['Cat.2', 'Zimbaba', 'ETB 100'],
+  ['Cat.3', '', 'ETB 200'],
+  ['Premium', '', 'ETB 400'],
+  ['VIP', '', 'ETB 700'],
+];
+
+class _TicketBox extends StatelessWidget {
+  const _TicketBox();
+
+  @override
+  Widget build(BuildContext context) => Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: _line)),
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
+            child: Row(children: [
+              NetImage(img('/app/stadium-bahirdar.jpg'), width: 56, height: 38, radius: BorderRadius.circular(8)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('🎟 ${t('mc_tickets')}', style: const TextStyle(color: navy, fontWeight: FontWeight.w900, fontSize: 14)),
+                  Text(t('mc_tickets_sub'), style: const TextStyle(color: Colors.black54, fontSize: 11.5)),
+                ]),
+              ),
+              FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: navy, padding: const EdgeInsets.symmetric(horizontal: 16), minimumSize: const Size(0, 34)),
+                onPressed: () => launchUrl(Uri.parse(_ticketUrl), mode: LaunchMode.externalApplication),
+                child: Text(t('mc_buy'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+              ),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+            child: Wrap(spacing: 6, runSpacing: 6, children: [
+              for (final c in _ticketCats)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+                  decoration: BoxDecoration(color: const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(8), border: Border.all(color: _line)),
+                  child: Text.rich(TextSpan(children: [
+                    TextSpan(text: c[0], style: const TextStyle(fontWeight: FontWeight.w700)),
+                    if (c[1].isNotEmpty) TextSpan(text: ' ${c[1]}', style: const TextStyle(color: Colors.black54, fontSize: 11)),
+                    TextSpan(text: '  ${c[2].isEmpty ? '—' : c[2]}', style: const TextStyle(color: navy, fontWeight: FontWeight.w900)),
+                  ]), style: const TextStyle(fontSize: 12.5)),
+                ),
+            ]),
+          ),
+        ]),
+      );
 }
