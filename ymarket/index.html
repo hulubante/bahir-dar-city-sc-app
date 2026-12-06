@@ -104,6 +104,8 @@ aside h2{font-size:17px;margin:0 0 12px}
 .ok.on{display:block}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:#17171a;color:#fff;padding:10px 18px;border-radius:999px;z-index:30;transition:transform .2s;font-weight:600}
 .toast.on{transform:translate(-50%,0)}
+a.happ{background:var(--yel);color:#17171a;text-decoration:none;font-weight:800;padding:8px 14px;border-radius:999px;white-space:nowrap}
+a.happ:hover{filter:brightness(1.05)}
 a.hcall{color:#fff;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px;white-space:nowrap}
 a.hcall:hover{background:rgba(255,255,255,.15)}
 .ph img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
@@ -278,6 +280,7 @@ body:not(.is-home) #home{display:none}
     <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="What are you looking for?" aria-label="Search products"><button type="submit">Search</button></form>
     <div class="acts">
       <button type="button" id="cartBtn"><span class="lbl">Quote list</span><span class="badge" id="cartN">0</span></button>
+      <a class="happ" href="/app/">📲 <span class="lbl">Get the app</span></a>
       <a class="hcall" href="tel:+251903202092">📞 <span class="lbl">0903 20 20 92</span></a>
     </div>
   </div>
@@ -308,7 +311,7 @@ body:not(.is-home) #home{display:none}
   </section>
 </main>
 
-<footer class="ft"><div><b>Bazargebeya</b> · Products supplied by <a href="https://epowereth.com" rel="noopener">Epower Trading PLC</a>, Garad Building, 1st Floor, Office No. 6, Wolo Sefer, Addis Ababa · <a href="tel:+251903202092">+251 903 20 20 92</a> · Mon–Fri 8:30 AM – 6:00 PM</div><div class="mute">Prices on request. Powered by Youtopia Events &amp; Promotion.</div></footer>
+<footer class="ft"><div><b>Bazargebeya</b> · Products supplied by <a href="https://epowereth.com" rel="noopener">Epower Trading PLC</a>, Garad Building, 1st Floor, Office No. 6, Wolo Sefer, Addis Ababa · <a href="tel:+251903202092">+251 903 20 20 92</a> · Mon–Fri 8:30 AM – 6:00 PM</div><div class="mute"><a href="/app/">📲 Get the Bazargebeya Android app</a> · Prices on request. Powered by Youtopia Events &amp; Promotion.</div></footer>
 <div class="mscrim" id="mscrim"></div>
 <nav class="mnav" id="mnav" aria-label="All categories"><div class="mh">Categories<button type="button" id="mClose" aria-label="Close">×</button></div><div class="clist cnav" id="mlist"></div></nav>
 <div class="scrim" id="scrim"></div>
