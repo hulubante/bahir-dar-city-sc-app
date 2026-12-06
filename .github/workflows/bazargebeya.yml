@@ -54,8 +54,15 @@ jobs:
       - name: Add the release signing key
         env:
           BZ_KEYSTORE_BASE64: ${{ secrets.BZ_KEYSTORE_BASE64 }}
+          BZ_KEYSTORE_PASSWORD: ${{ secrets.BZ_KEYSTORE_PASSWORD }}
+          BZ_KEY_ALIAS: ${{ secrets.BZ_KEY_ALIAS }}
         run: |
-          echo "$BZ_KEYSTORE_BASE64" | base64 -d > bz/android/app/release.keystore
+          # tolerate spaces, line breaks or quotes picked up when the secret was pasted
+          printf '%s' "$BZ_KEYSTORE_BASE64" | tr -d ' \r\n\t"' | base64 -d --ignore-garbage > bz/android/app/release.keystore \
+            || { echo "::error::BZ_KEYSTORE_BASE64 is not valid base64. Paste the long line again, all of it."; exit 1; }
+          echo "keystore size: $(wc -c < bz/android/app/release.keystore) bytes (expected about 2650)"
+          keytool -list -keystore bz/android/app/release.keystore -storepass "$(printf '%s' "$BZ_KEYSTORE_PASSWORD" | tr -d '\r\n')" -alias "$(printf '%s' "$BZ_KEY_ALIAS" | tr -d ' \r\n')" > /dev/null \
+            || { echo "::error::The keystore could not be opened. Check BZ_KEYSTORE_BASE64 (complete?), BZ_KEYSTORE_PASSWORD and BZ_KEY_ALIAS (bazargebeya)."; exit 1; }
           cat >> bz/android/app/build.gradle <<'EOF'
 
           android {
