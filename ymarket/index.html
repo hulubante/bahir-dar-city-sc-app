@@ -104,6 +104,8 @@ aside h2{font-size:17px;margin:0 0 12px}
 .ok.on{display:block}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:#17171a;color:#fff;padding:10px 18px;border-radius:999px;z-index:30;transition:transform .2s;font-weight:600}
 .toast.on{transform:translate(-50%,0)}
+a.hacct{color:#fff;text-decoration:none;font-weight:700;padding:8px 10px;border-radius:10px;white-space:nowrap}
+a.hacct:hover{background:rgba(255,255,255,.15)}
 a.happ{background:var(--yel);color:#17171a;text-decoration:none;font-weight:800;padding:8px 14px;border-radius:999px;white-space:nowrap}
 a.happ:hover{filter:brightness(1.05)}
 a.hcall{color:#fff;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px;white-space:nowrap}
@@ -280,6 +282,8 @@ body:not(.is-home) #home{display:none}
     <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="What are you looking for?" aria-label="Search products"><button type="submit">Search</button></form>
     <div class="acts">
       <button type="button" id="cartBtn"><span class="lbl">Quote list</span><span class="badge" id="cartN">0</span></button>
+      <a class="hacct" id="acctLink" href="/account/?p=login&amp;ret=/">👤 <span class="lbl">Sign in</span></a>
+      <a class="hacct" href="/seller/">🏪 <span class="lbl">Sell</span></a>
       <a class="happ" href="/app/">📲 <span class="lbl">Get the app</span></a>
       <a class="hcall" href="tel:+251903202092">📞 <span class="lbl">0903 20 20 92</span></a>
     </div>
@@ -311,7 +315,7 @@ body:not(.is-home) #home{display:none}
   </section>
 </main>
 
-<footer class="ft"><div><b>Bazargebeya</b> · Products supplied by <a href="https://epowereth.com" rel="noopener">Epower Trading PLC</a>, Garad Building, 1st Floor, Office No. 6, Wolo Sefer, Addis Ababa · <a href="tel:+251903202092">+251 903 20 20 92</a> · Mon–Fri 8:30 AM – 6:00 PM</div><div class="mute"><a href="/app/">📲 Get the Bazargebeya Android app</a> · Prices on request. Powered by Youtopia Events &amp; Promotion.</div></footer>
+<footer class="ft"><div><b>Bazargebeya</b> · Products supplied by <a href="https://epowereth.com" rel="noopener">Epower Trading PLC</a>, Garad Building, 1st Floor, Office No. 6, Wolo Sefer, Addis Ababa · <a href="tel:+251903202092">+251 903 20 20 92</a> · Mon–Fri 8:30 AM – 6:00 PM</div><div class="mute"><a href="/seller/?p=register">🏪 Sell on Bazargebeya</a> · <a href="/account/">👤 My account</a> · <a href="/app/">📲 Get the Android app</a> · Prices on request. Powered by Youtopia Events &amp; Promotion.</div></footer>
 <div class="mscrim" id="mscrim"></div>
 <nav class="mnav" id="mnav" aria-label="All categories"><div class="mh">Categories<button type="button" id="mClose" aria-label="Close">×</button></div><div class="clist cnav" id="mlist"></div></nav>
 <div class="scrim" id="scrim"></div>
@@ -362,7 +366,7 @@ body:not(.is-home) #home{display:none}
           <div class="opt"><label><input type="radio" name="pm" value="cod"> Payment on delivery</label></div>
         </div>
         <button class="place" type="submit" id="placeBtn">Send quote request on WhatsApp</button>
-        <p class="note">This opens WhatsApp with your list ready to send to Epower Trading PLC (+251 903 20 20 92). Prefer to talk? <a href="tel:+251903202092">Call now</a>.</p>
+        <p class="note">Your request goes to each seller's dashboard, and WhatsApp opens with your list ready to send. <span id="acctHint"><a href="/account/?p=login&amp;ret=/">Sign in</a> to fill in your details automatically.</span></p>
       </div>
     </form>
   </div>
@@ -465,7 +469,7 @@ function card(p){
   <div class="ph">${img(p.images[0]||"",p.name)}${p.featured?`<span class="tag">Featured</span>`:""}</div>
   <div class="cb"><div class="t">${esc(p.name)}</div><div class="ptype">${esc(p.type)}</div>
   <div class="pq">${esc(priceTxt(p))}</div>
-  <div class="org"><span>${esc(SUP.name||"")}</span></div></div></button>`;
+  <div class="org"><span>${esc(sellerOf(p).name||"")}${sellerOf(p).city?" · "+esc(sellerOf(p).city):""}</span></div></div></button>`;
 }
 function render(){
   const r=list(),cn=CATS.find(c=>c[0]===st.cat)[1];
@@ -482,10 +486,14 @@ let tt;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)}
 const byId=id=>P.find(p=>p.id===id);
 const waLink=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+const waTo=(n,t)=>"https://wa.me/"+String(n||WA).replace(/\D/g,"")+"?text="+encodeURIComponent(t);
+const sellerOf=p=>p.seller&&p.seller.name?p.seller:{id:0,name:SUP.name,address:SUP.address,phone:PHONE,whatsapp:WA,city:"",hours:SUP.hours};
+const telTxt=v=>String(v||"").replace(/^\+?251/,"0").replace(/(\d{4})(\d{2})(\d{2})(\d{2})$/,"$1 $2 $3 $4");
+let ME=null;
 
 function open(id){
   const p=byId(id);if(!p)return;
-  const specs=Object.entries(p.specs);
+  const specs=Object.entries(p.specs),S=sellerOf(p);
   $("dr").innerHTML=`<button class="x" type="button" id="xBtn" aria-label="Close">×</button>
   <div class="ph" id="bigPh">${img(p.images[0]||"",p.name,false)}</div>
   ${p.images.length>1?`<div class="gal">${p.images.map((u,i)=>`<button type="button" data-u="${esc(u)}" aria-pressed="${i===0}" aria-label="Photo ${i+1}">${img(u,"")}</button>`).join("")}</div>`:""}
@@ -493,13 +501,13 @@ function open(id){
   <div class="n">${esc(p.type)}</div><div class="pq" style="font-size:22px">${esc(priceTxt(p))}</div>
   <p class="desc2">${esc(p.description)}</p>
   ${specs.length?`<table class="spec"><tbody>${specs.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>`:""}
-  <div class="sup"><b>${esc(SUP.name)}</b><br>${esc(SUP.address)}<br>${esc(SUP.hours)} · <a href="tel:${esc(PHONE)}">${esc(phoneTxt())}</a></div>
+  <div class="sup"><b>${esc(S.name)}</b>${S.about?`<br><span class="n">${esc(S.about)}</span>`:""}<br>${esc(S.address||S.city||"")}${S.hours?"<br>"+esc(S.hours):""} · <a href="tel:${esc(S.phone)}">${esc(telTxt(S.phone))}</a></div>
   <label class="h" for="qty" style="font-weight:700;font-size:14px">Quantity</label>
   <input id="qty" type="number" min="1" value="1" style="width:120px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:16px;display:block;margin-top:4px">
   <div class="row"><button class="btn p" type="button" id="cartAdd">Add to quote list</button><a class="btn wa" id="waOne" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
-  <div class="row"><a class="btn s" href="tel:${esc(PHONE)}" style="text-align:center;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center">📞 Call ${esc(SUP.name||"us")}</a></div>`;
+  <div class="row"><a class="btn s" href="tel:${esc(S.phone)}" style="text-align:center;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center">📞 Call ${esc(S.name||"the seller")}</a></div>`;
   const qty=()=>Math.max(1,Math.round(+$("qty").value||1));
-  const setWa=()=>{$("waOne").href=waLink(`Hello ${SUP.name||""}, I found this on ${SET.market_name||"Bazargebeya"} and would like a price quote:\n\n• ${p.name} × ${qty()}\n\nPlease send the price and delivery time.`)};
+  const setWa=()=>{$("waOne").href=waTo(S.whatsapp,`Hello ${S.name||""}, I found this on ${SET.market_name||"Bazargebeya"} and would like a price quote:\n\n• ${p.name} × ${qty()}\n\nPlease send the price and delivery time.`)};
   setWa();$("qty").addEventListener("input",setWa);
   $("dr").querySelectorAll(".gal button").forEach(b=>b.addEventListener("click",()=>{$("bigPh").innerHTML=img(b.dataset.u,p.name,false);$("dr").querySelectorAll(".gal button").forEach(x=>x.setAttribute("aria-pressed",x===b))}));
   $("cartAdd").addEventListener("click",()=>{addCart(p.id,qty());close();toast("Added to your quote list")});
@@ -563,9 +571,8 @@ function validate(){
 }
 function send(){
   const v=id=>$(id).value.trim(),pm={telebirr:"telebirr",bank:"Bank transfer",cod:"Payment on delivery"}[document.querySelector("input[name=pm]:checked").value];
-  const lines=[
-    `Hello ${SUP.name||""}, I would like a price quote (sent from ${SET.market_name||"Bazargebeya"}):`,"",
-    ...cart.map(c=>`• ${byId(c.id).name} × ${c.q}`+(byId(c.id).price!=null?` (${money(byId(c.id).price)} each)`:"")),"",
+  const groups={};cart.forEach(c=>{const p=byId(c.id),S=sellerOf(p),k=String(S.id||0);(groups[k]=groups[k]||{S,items:[]}).items.push(c)});
+  const tail=[
     `Name: ${v("fn")} ${v("ln")}`+(v("co_n")?` (${v("co_n")})`:""),
     `Phone: ${v("ph")}`+(v("em")?` · Email: ${v("em")}`:""),
     `Location: ${v("loc")}, ${v("city")}, ${$("ctry").value}`,
@@ -574,15 +581,19 @@ function send(){
     `Preferred payment: ${pm}`,
     v("note")?`Notes: ${v("note")}`:null
   ].filter(x=>x!==null);
-  const url=waLink(lines.join("\n"));
-  window.open(url,"_blank","noopener");
-  try{fetch("api.php?a=quote",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({
+  const links=Object.values(groups).map(g=>({S:g.S,n:g.items.length,url:waTo(g.S.whatsapp,[
+    `Hello ${g.S.name||""}, I would like a price quote (sent from ${SET.market_name||"Bazargebeya"}):`,"",
+    ...g.items.map(c=>`• ${byId(c.id).name} × ${c.q}`+(byId(c.id).price!=null?` (${money(byId(c.id).price)} each)`:"")),"",...tail].join("\n"))}));
+  if(links.length===1)window.open(links[0].url,"_blank","noopener");
+  try{fetch("api.php?a=quote",{method:"POST",keepalive:true,credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({
     name:(v("fn")+" "+v("ln")).trim(),company:v("co_n"),phone:v("ph"),email:v("em"),location:v("loc"),city:v("city"),country:$("ctry").value,
     lat:pt?pt.lat:null,lng:pt?pt.lng:null,deliver_to:$("diff").checked?[v("sn"),v("sp"),v("sa")].join(", "):"",payment:pm,notes:v("note"),
     items:cart.map(c=>({id:c.id,qty:c.q}))})}).catch(()=>{})}catch(e){}
+  const btns=links.map(l=>`<div class="btnrow" style="align-items:center"><a class="btn wa" href="${esc(l.url)}" target="_blank" rel="noopener">${links.length>1?"Send to "+esc(l.S.name)+" on WhatsApp":"Open WhatsApp again"}</a><a class="btn s" href="tel:${esc(l.S.phone)}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center">📞 ${esc(telTxt(l.S.phone))}</a><span class="n">${l.n} product${l.n>1?"s":""}</span></div>`).join("");
   $("coW").innerHTML=`<div class="done" role="status"><h2>Almost done, ${esc(v("fn"))}!</h2>
-    <p>WhatsApp has opened with your quote request ready. <b>Press send in WhatsApp</b> to deliver it to Epower Trading PLC.</p>
-    <div class="btnrow"><a class="btn wa" href="${esc(url)}" target="_blank" rel="noopener">Open WhatsApp again</a><a class="btn s" href="tel:${esc(PHONE)}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center">📞 Call ${esc(phoneTxt())}</a></div>
+    ${links.length>1?`<p>Your list has products from <b>${links.length} sellers</b>. Each seller already has your request in their dashboard; press each button to also send it on WhatsApp.</p>`:`<p>WhatsApp has opened with your quote request ready. <b>Press send in WhatsApp</b> to deliver it to ${esc(links[0].S.name)}.</p>`}
+    ${btns}
+    ${ME&&ME.buyer?`<p class="n" style="margin-top:12px">Replies from sellers will also appear in <a href="/account/">your account</a>.</p>`:`<p class="n" style="margin-top:12px"><a href="/account/?p=register">Create a free account</a> to save your details and see sellers' replies in one place.</p>`}
     <div class="btnrow" style="margin-top:14px"><button class="btn p" type="button" id="goShop">Back to the market</button></div></div>`;
   $("goShop").onclick=()=>{cart=[];save();closeCo();location.reload()};
 }
@@ -632,8 +643,7 @@ function applySettings(s){
   SUP={name:s.seller_name||"",address:s.address||"",hours:s.hours||""};
   if(s.market_name){document.title=s.market_name;document.querySelector(".logo .lname").textContent=s.market_name}
   document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+PHONE;if(/\d{2}/.test(a.textContent))a.querySelectorAll(".lbl").length?a.querySelector(".lbl").textContent=phoneTxt():a.textContent=a.textContent.replace(/[+\d][\d ]{7,}\d/,phoneTxt())});
-  const ft=document.querySelector(".ft");if(ft)ft.firstElementChild.innerHTML=`<b>${esc(s.market_name||"Bazargebeya")}</b> · Products supplied by ${esc(SUP.name)}, ${esc(SUP.address)} · <a href="tel:${esc(PHONE)}">${esc(phoneTxt())}</a> · ${esc(SUP.hours)}`;
-  document.querySelectorAll(".note").forEach(n=>{n.innerHTML=n.innerHTML.replace(/Epower Trading PLC \(\+251 903 20 20 92\)/,esc(SUP.name)+" ("+esc(phoneTxt())+")")});
+  const ft=document.querySelector(".ft");if(ft)ft.firstElementChild.innerHTML=`<b>${esc(s.market_name||"Bazargebeya")}</b> · ${esc(SUP.address)} · <a href="tel:${esc(PHONE)}">${esc(phoneTxt())}</a> · ${esc(SUP.hours)}`;
   if(s.brand==="blue"){const r=document.documentElement.style;r.setProperty("--red","#1546a0");r.setProperty("--redd","light-dark(#0f3478,#8fb4ff)");r.setProperty("--tibeb",TIBEB("#1546a0"));document.querySelector('meta[name=theme-color]').content="#1546a0";0}
   if(s.notice){const b=document.createElement("div");b.className="notice";b.textContent=s.notice;document.body.prepend(b)}
 }
@@ -644,6 +654,12 @@ fetch("api.php?a=catalog",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r
   P=d.products;
   $("srcNote").innerHTML=P.some(p=>p.price==null)?`Where no price is shown, ${esc(SUP.name||"the seller")} sends a quote.`:"";
   drawCats();drawHome();badge();render();
+  fetch("api.php?a=me",{credentials:"same-origin",cache:"no-store"}).then(r=>r.json()).then(m=>{ME=m;
+    if(m.buyer){const l=$("acctLink");l.href="/account/";l.querySelector(".lbl").textContent=m.buyer.name.split(" ")[0];
+      const h=$("acctHint");if(h)h.textContent="Replies from sellers will appear in your account.";
+      const nm=m.buyer.name.trim().split(/\s+/),set=(id,v)=>{if(v&&!$(id).value)$(id).value=v};
+      set("fn",nm[0]);set("ln",nm.slice(1).join(" "));set("ph",m.buyer.phone);set("em",m.buyer.email);set("city",m.buyer.city);set("loc",m.buyer.address);set("co_n",m.buyer.business)}
+  }).catch(()=>{});
 }).catch(()=>{$("grid").innerHTML=`<div class="empty"><b>Products could not load.</b><br>Please refresh the page.</div>`});
 }
 </script>
