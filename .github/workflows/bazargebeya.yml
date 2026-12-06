@@ -58,6 +58,7 @@ jobs:
           BZ_KEY_ALIAS: ${{ secrets.BZ_KEY_ALIAS }}
         run: |
           # tolerate spaces, line breaks or quotes picked up when the secret was pasted
+          echo "BZ_KEYSTORE_BASE64 length: $(printf '%s' "$BZ_KEYSTORE_BASE64" | tr -d ' \r\n\t"' | wc -c) characters (expected 3544)"
           printf '%s' "$BZ_KEYSTORE_BASE64" | tr -d ' \r\n\t"' | base64 -d --ignore-garbage > bz/android/app/release.keystore \
             || { echo "::error::BZ_KEYSTORE_BASE64 is not valid base64. Paste the long line again, all of it."; exit 1; }
           echo "keystore size: $(wc -c < bz/android/app/release.keystore) bytes (expected about 2650)"
