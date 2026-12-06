@@ -115,6 +115,9 @@ function acct_session(): void {
   if (session_status() === PHP_SESSION_ACTIVE) return;
   $https = (($_SERVER['HTTPS'] ?? '') !== '' && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
   session_name('bzacct');
+  /* the Android app sends its session id in a header instead of a cookie */
+  $hs = (string)($_SERVER['HTTP_X_BZ_SESSION'] ?? '');
+  if (empty($_COOKIE['bzacct']) && preg_match('/^[A-Za-z0-9,-]{22,128}$/', $hs)) session_id($hs);
   session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 30, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax', 'secure' => $https]);
   ini_set('session.gc_maxlifetime', (string)(60 * 60 * 24 * 30));
   session_start();
