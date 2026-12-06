@@ -1,6 +1,6 @@
 /* Bazargebeya — Android app (React Native / Expo).
    Reads the same catalogue as https://market.epowereth.com (managed in the admin panel)
-   and sends quote requests to the admin panel + the seller's WhatsApp. */
+   and sends quote requests to the admin panel + each seller's WhatsApp. Buyers can sign in to see sellers' replies. */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator, Alert, BackHandler, Dimensions, FlatList, Image, KeyboardAvoidingView, Linking, Platform,
@@ -13,10 +13,13 @@ const SITE = 'https://market.epowereth.com';
 const API = SITE + '/api.php';
 const G = '#05572e', Y = '#ffc93c', INK = '#17171a', MUTE = '#62626a', LINE = '#e4e4e0', BG = '#f4f4f2', ERR = '#c4281f';
 
-type Product = { id: number; name: string; cat: string; sub: string; description: string; specs: Record<string, string>; images: string[]; price: number | null; unit: string; featured: boolean };
+type Seller = { id: number; name: string; city?: string; address: string; phone: string; whatsapp: string; about?: string; hours?: string };
+type Product = { id: number; name: string; cat: string; sub: string; description: string; specs: Record<string, string>; images: string[]; price: number | null; unit: string; featured: boolean; seller?: Seller };
+type Buyer = { name: string; phone: string; email: string; city: string; address: string; business: string };
+type WaLink = { name: string; url: string; phone: string };
 type Settings = { market_name: string; seller_name: string; address: string; phone: string; whatsapp: string; hours: string; notice: string };
 type Item = { id: number; q: number };
-type Route = { name: 'home' } | { name: 'cat'; cat: string; sub?: string } | { name: 'product'; id: number } | { name: 'quote' } | { name: 'search'; q: string } | { name: 'sent'; url: string; first: string };
+type Route = { name: 'home' } | { name: 'cat'; cat: string; sub?: string } | { name: 'product'; id: number } | { name: 'quote' } | { name: 'search'; q: string } | { name: 'sent'; links: WaLink[]; first: string } | { name: 'account' };
 
 const CATS: [string, string, string][] = [
   ['veh', 'Vehicles', '🚗'], ['prop', 'Property', '🏠'], ['phone', 'Phones & Tablets', '📱'], ['elec', 'Electronics', '💻'],
@@ -50,6 +53,9 @@ const priceTxt = (p: Product) => (p.price == null ? 'Price on request' : money(p
 const imgUrl = (u: string) => (u && u.startsWith('/') ? SITE + u : u);
 const phoneOk = (v: string) => /^(?:\+?251|0)?[79]\d{8}$/.test(v.replace(/[\s-]/g, ''));
 const W = Dimensions.get('window').width;
+const waNum = (v: string) => { let d = (v || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '251' + d.slice(1); if (d.length === 9) d = '251' + d; return d; };
+/* who sells this product: the product's own seller, or the market (settings) for older data */
+const sellerOf = (p: Product, st: Settings): Seller => p.seller && p.seller.name ? p.seller : { id: 0, name: st.seller_name, address: st.address, phone: st.phone, whatsapp: waNum(st.whatsapp), hours: st.hours };
 
 export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -58,6 +64,8 @@ export default function App() {
   const [error, setError] = useState('');
   const [stack, setStack] = useState<Route[]>([{ name: 'home' }]);
   const [cart, setCart] = useState<Item[]>([]);
+  const [sid, setSid] = useState('');
+  const [buyer, setBuyer] = useState<Buyer | null>(null);
   const route = stack[stack.length - 1];
   const go = (r: Route) => setStack(s => [...s, r]);
   const back = () => setStack(s => (s.length > 1 ? s.slice(0, -1) : s));
@@ -74,7 +82,31 @@ export default function App() {
     } finally { setLoading(false); }
   }, []);
 
-  useEffect(() => { load(); AsyncStorage.getItem('bz_quote').then(v => { try { if (v) setCart(JSON.parse(v)); } catch {} }); }, [load]);
+  /* API call with the buyer's session (sent as a header, so sign-in survives app restarts) */
+  const api = useCallback(async (a: string, body?: any, id = sid) => {
+    const h: Record<string, string> = { 'Cache-Control': 'no-cache' };
+    if (id) h['X-BZ-Session'] = id;
+    if (body !== undefined) h['Content-Type'] = 'application/json';
+    const r = await fetch(API + '?a=' + a, { method: body !== undefined ? 'POST' : 'GET', headers: h, body: body !== undefined ? JSON.stringify(body) : undefined });
+    let d: any = {}; try { d = await r.json(); } catch {}
+    return { ok: r.ok, status: r.status, d };
+  }, [sid]);
+  const signIn = (newSid: string, b: Buyer) => { setSid(newSid); setBuyer(b); AsyncStorage.setItem('bz_sid', newSid).catch(() => {}); };
+  const signOut = async () => { try { await api('logout', {}); } catch {} setSid(''); setBuyer(null); AsyncStorage.removeItem('bz_sid').catch(() => {}); };
+
+  useEffect(() => {
+    load();
+    AsyncStorage.getItem('bz_quote').then(v => { try { if (v) setCart(JSON.parse(v)); } catch {} });
+    AsyncStorage.getItem('bz_sid').then(async v => {
+      if (!v) return;
+      setSid(v);
+      try {
+        const r = await fetch(API + '?a=me', { headers: { 'X-BZ-Session': v, 'Cache-Control': 'no-cache' } });
+        const d = await r.json();
+        if (d.buyer) setBuyer(d.buyer); else { setSid(''); AsyncStorage.removeItem('bz_sid').catch(() => {}); }
+      } catch {}
+    });
+  }, [load]);
   useEffect(() => { AsyncStorage.setItem('bz_quote', JSON.stringify(cart)).catch(() => {}); }, [cart]);
   useEffect(() => {
     const h = BackHandler.addEventListener('hardwareBackPress', () => { if (stack.length > 1) { back(); return true; } return false; });
@@ -83,7 +115,7 @@ export default function App() {
 
   const byId = (id: number) => products.find(p => p.id === id);
   const addCart = (id: number, q: number) => setCart(c => { const x = c.find(i => i.id === id); return x ? c.map(i => (i.id === id ? { ...i, q: i.q + q } : i)) : [...c, { id, q }]; });
-  const ctx = { products, settings, cart, setCart, addCart, byId, go, back, load, loading, error };
+  const ctx = { products, settings, cart, setCart, addCart, byId, go, back, load, loading, error, api, sid, buyer, setBuyer, signIn, signOut };
 
   let screen: React.ReactNode = null;
   if (route.name === 'home') screen = <Home ctx={ctx} />;
@@ -91,7 +123,8 @@ export default function App() {
   else if (route.name === 'search') screen = <SearchScreen ctx={ctx} q={route.q} />;
   else if (route.name === 'product') screen = <ProductScreen ctx={ctx} id={route.id} />;
   else if (route.name === 'quote') screen = <QuoteScreen ctx={ctx} />;
-  else if (route.name === 'sent') screen = <SentScreen ctx={ctx} url={route.url} first={route.first} />;
+  else if (route.name === 'sent') screen = <SentScreen ctx={ctx} links={route.links} first={route.first} />;
+  else if (route.name === 'account') screen = <AccountScreen ctx={ctx} />;
 
   return (
     <View style={{ flex: 1, backgroundColor: BG }}>
@@ -123,8 +156,11 @@ function Header({ ctx, canBack }: any) {
         {canBack ? <Pressable onPress={ctx.back} hitSlop={10} style={s.hbtn}><Text style={s.htxt}>‹</Text></Pressable> : null}
         <Image source={require('./assets/mark.png')} style={s.logo} />
         <Text style={s.brand} numberOfLines={1}>{ctx.settings.market_name || 'Bazargebeya'}</Text>
+        <Pressable onPress={() => ctx.go({ name: 'account' })} style={s.qbtn} accessibilityLabel={ctx.buyer ? 'My account' : 'Sign in'}>
+          <Text style={s.qtxt}>👤 {ctx.buyer ? ctx.buyer.name.split(' ')[0] : 'Sign in'}</Text>
+        </Pressable>
         <Pressable onPress={() => ctx.go({ name: 'quote' })} style={s.qbtn} accessibilityLabel="Quote list">
-          <Text style={s.qtxt}>Quote list</Text><Text style={s.badge}>{ctx.cart.length}</Text>
+          <Text style={s.qtxt}>Quotes</Text><Text style={s.badge}>{ctx.cart.length}</Text>
         </Pressable>
       </View>
       <View style={s.search}>
@@ -271,7 +307,8 @@ function ProductScreen({ ctx, id }: any) {
   if (!p) return <Text style={s.empty}>This product is no longer available.</Text>;
   const st = ctx.settings as Settings;
   const n = Math.max(1, parseInt(qty || '1', 10) || 1);
-  const waOne = `https://wa.me/${st.whatsapp}?text=` + encodeURIComponent(`Hello ${st.seller_name}, I found this on ${st.market_name} and would like a price quote:\n\n• ${p.name} × ${n}\n\nPlease send the price and delivery time.`);
+  const sl = sellerOf(p, st);
+  const waOne = `https://wa.me/${sl.whatsapp}?text=` + encodeURIComponent(`Hello ${sl.name}, I found this on ${st.market_name} and would like a price quote:\n\n• ${p.name} × ${n}\n\nPlease send the price and delivery time.`);
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
       <View style={s.pimgw}>{p.images[img] ? <Image source={{ uri: imgUrl(p.images[img]) }} style={{ flex: 1 }} resizeMode="contain" /> : null}</View>
@@ -291,12 +328,19 @@ function ProductScreen({ ctx, id }: any) {
           <View style={s.specs}>{Object.entries(p.specs).map(([k, v]) => (
             <View key={k} style={s.srow}><Text style={s.sk}>{k}</Text><Text style={s.sv}>{String(v)}</Text></View>))}</View>
         ) : null}
-        <View style={s.seller}><Text style={{ fontWeight: '800' }}>{st.seller_name}</Text><Text style={s.csub}>{st.address}</Text><Text style={s.csub}>{st.hours}</Text></View>
+        <View style={s.seller}>
+          <Text style={s.csub}>Sold by</Text>
+          <Text style={{ fontWeight: '800', fontSize: 16 }}>{sl.name}</Text>
+          {sl.city ? <Text style={s.csub}>{sl.city}</Text> : null}
+          {sl.address ? <Text style={s.csub}>{sl.address}</Text> : null}
+          {sl.hours ? <Text style={s.csub}>{sl.hours}</Text> : null}
+          {sl.about ? <Text style={[s.csub, { marginTop: 4 }]}>{sl.about}</Text> : null}
+        </View>
         <Text style={s.label}>Quantity</Text>
         <TextInput value={qty} onChangeText={setQty} keyboardType="number-pad" style={[s.input, { width: 110 }]} />
         <Pressable style={s.btnP} onPress={() => { ctx.addCart(p.id, n); Alert.alert('Added', 'Added to your quote list.'); }}><Text style={s.btnPt}>Add to quote list</Text></Pressable>
         <Pressable style={s.btnW} onPress={() => Linking.openURL(waOne)}><Text style={s.btnWt}>Ask on WhatsApp</Text></Pressable>
-        <Pressable style={s.btnS} onPress={() => Linking.openURL('tel:' + st.phone)}><Text style={s.btnSt}>📞 Call {st.seller_name || 'the seller'}</Text></Pressable>
+        <Pressable style={s.btnS} onPress={() => Linking.openURL('tel:' + sl.phone)}><Text style={s.btnSt}>📞 Call {sl.name || 'the seller'}</Text></Pressable>
       </View>
     </ScrollView>
   );
@@ -305,13 +349,16 @@ function ProductScreen({ ctx, id }: any) {
 function QuoteScreen({ ctx }: any) {
   const st = ctx.settings as Settings;
   const items: Item[] = ctx.cart.filter((c: Item) => ctx.byId(c.id));
-  const [f, setF] = useState({ first: '', last: '', company: '', phone: '', email: '', location: '', city: '', notes: '' });
+  const b0: Buyer | null = ctx.buyer;
+  const nm = (b0?.name || '').trim().split(/\s+/);
+  const [f, setF] = useState({ first: nm[0] || '', last: nm.slice(1).join(' '), company: b0?.business || '', phone: b0?.phone || '', email: b0?.email || '', location: b0?.address || '', city: b0?.city || '', notes: '' });
   const [pay, setPay] = useState('telebirr');
   const [pt, setPt] = useState<{ lat: number; lng: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [bad, setBad] = useState<string[]>([]);
   const set = (k: string) => (v: string) => setF(x => ({ ...x, [k]: v }));
   const setQ = (i: number, q: number) => ctx.setCart((c: Item[]) => c.map((x, k) => (k === i ? { ...x, q: Math.max(1, q) } : x)));
+  const sellersIn = new Set(items.map(c => sellerOf(ctx.byId(c.id), st).id)).size;
   const allPriced = items.length > 0 && items.every(c => ctx.byId(c.id).price != null);
 
   const locate = async () => {
@@ -331,27 +378,32 @@ function QuoteScreen({ ctx }: any) {
     setBad(b);
     if (b.length) { Alert.alert('Please check', 'Some details are missing or not correct. They are marked in red.'); return; }
     const payTxt = ({ telebirr: 'telebirr', bank: 'Bank transfer', cod: 'Payment on delivery' } as any)[pay];
-    const lines = [
-      `Hello ${st.seller_name}, I would like a price quote (sent from the ${st.market_name} app):`, '',
-      ...items.map(c => { const p = ctx.byId(c.id); return `• ${p.name} × ${c.q}` + (p.price != null ? ` (${money(p.price)} each)` : ''); }), '',
-      `Name: ${f.first.trim()} ${f.last.trim()}` + (f.company.trim() ? ` (${f.company.trim()})` : ''),
-      `Phone: ${f.phone.trim()}` + (f.email.trim() ? ` · Email: ${f.email.trim()}` : ''),
-      `Location: ${f.location.trim()}, ${f.city.trim()}, Ethiopia`,
-      ...(pt ? [`Map: https://maps.google.com/?q=${pt.lat.toFixed(6)},${pt.lng.toFixed(6)}`] : []),
-      `Preferred payment: ${payTxt}`,
-      ...(f.notes.trim() ? [`Notes: ${f.notes.trim()}`] : []),
-    ];
-    const url = `https://wa.me/${st.whatsapp}?text=` + encodeURIComponent(lines.join('\n'));
+    /* one WhatsApp message per seller */
+    const groups: { sl: Seller; list: Item[] }[] = [];
+    items.forEach(c => { const sl = sellerOf(ctx.byId(c.id), st); const g = groups.find(x => x.sl.id === sl.id); if (g) g.list.push(c); else groups.push({ sl, list: [c] }); });
+    const links: WaLink[] = groups.map(({ sl, list }) => {
+      const lines = [
+        `Hello ${sl.name}, I would like a price quote (sent from the ${st.market_name} app):`, '',
+        ...list.map(c => { const p = ctx.byId(c.id); return `• ${p.name} × ${c.q}` + (p.price != null ? ` (${money(p.price)} each)` : ''); }), '',
+        `Name: ${f.first.trim()} ${f.last.trim()}` + (f.company.trim() ? ` (${f.company.trim()})` : ''),
+        `Phone: ${f.phone.trim()}` + (f.email.trim() ? ` · Email: ${f.email.trim()}` : ''),
+        `Location: ${f.location.trim()}, ${f.city.trim()}, Ethiopia`,
+        ...(pt ? [`Map: https://maps.google.com/?q=${pt.lat.toFixed(6)},${pt.lng.toFixed(6)}`] : []),
+        `Preferred payment: ${payTxt}`,
+        ...(f.notes.trim() ? [`Notes: ${f.notes.trim()}`] : []),
+      ];
+      return { name: sl.name, phone: sl.phone, url: `https://wa.me/${sl.whatsapp}?text=` + encodeURIComponent(lines.join('\n')) };
+    });
     setBusy(true);
     try {
-      await fetch(API + '?a=quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      await ctx.api('quote', {
         name: `${f.first.trim()} ${f.last.trim()}`, company: f.company, phone: f.phone, email: f.email, location: f.location, city: f.city, country: 'Ethiopia',
-        lat: pt?.lat ?? null, lng: pt?.lng ?? null, payment: payTxt, notes: f.notes, items: items.map(c => ({ id: c.id, qty: c.q })) }) });
+        lat: pt?.lat ?? null, lng: pt?.lng ?? null, payment: payTxt, notes: f.notes, items: items.map(c => ({ id: c.id, qty: c.q })) });
     } catch {}
     setBusy(false);
-    Linking.openURL(url);
+    if (links.length === 1) Linking.openURL(links[0].url);
     ctx.setCart([]);
-    ctx.go({ name: 'sent', url, first: f.first.trim() });
+    ctx.go({ name: 'sent', links, first: f.first.trim() });
   };
 
   if (!items.length) return (
@@ -365,7 +417,8 @@ function QuoteScreen({ ctx }: any) {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={{ padding: 14, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
         <Text style={s.h1n}>Request a quote</Text>
-        <Text style={s.coup}>Send your list and {st.seller_name || 'the seller'} will reply with prices and delivery time.</Text>
+        <Text style={s.coup}>Send your list and the seller will reply with prices and delivery time.{sellersIn > 1 ? ` Your list has products from ${sellersIn} sellers, so each seller gets their own message.` : ''}</Text>
+        {!b0 ? <Pressable onPress={() => ctx.go({ name: 'account' })}><Text style={[s.csub, { color: G, fontWeight: '700', marginBottom: 6 }]}>👤 Sign in to fill in your details and see sellers' replies</Text></Pressable> : null}
         {items.map((c, i) => { const p = ctx.byId(c.id); return (
           <View key={c.id} style={s.qrow}>
             <View style={{ flex: 1 }}><Text style={{ fontWeight: '700' }} numberOfLines={2}>{p.name}</Text><Text style={s.csub}>{p.price != null ? money(p.price * c.q) : 'Price on request'}</Text></View>
@@ -389,21 +442,151 @@ function QuoteScreen({ ctx }: any) {
           <Pressable key={k} style={s.radio} onPress={() => setPay(k)}><View style={[s.rdot, pay === k && s.rdoton]} /><Text style={{ fontWeight: '600' }}>{l}</Text></Pressable>
         ))}
         <Pressable style={[s.place, busy && { opacity: 0.6 }]} onPress={send} disabled={busy}><Text style={s.placet}>{busy ? 'Sending…' : 'Send quote request on WhatsApp'}</Text></Pressable>
-        <Text style={[s.csub, { marginTop: 8 }]}>This opens WhatsApp with your list ready to send. Prefer to talk? Call {st.phone}.</Text>
+        <Text style={[s.csub, { marginTop: 8 }]}>{sellersIn > 1 ? 'You will get one WhatsApp button per seller.' : 'This opens WhatsApp with your list ready to send.'}{b0 ? ' Replies also appear under 👤 My requests.' : ''}</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
-function SentScreen({ ctx, url, first }: any) {
+function SentScreen({ ctx, links, first }: any) {
+  const many = links.length > 1;
   return (
-    <View style={{ padding: 24 }}>
+    <ScrollView contentContainerStyle={{ padding: 24 }}>
       <Text style={s.h1n}>Almost done{first ? ', ' + first : ''}!</Text>
-      <Text style={{ fontSize: 16, marginVertical: 10 }}>WhatsApp has opened with your quote request ready. <Text style={{ fontWeight: '800' }}>Press send in WhatsApp</Text> to deliver it.</Text>
-      <Pressable style={s.btnW} onPress={() => Linking.openURL(url)}><Text style={s.btnWt}>Open WhatsApp again</Text></Pressable>
-      <Pressable style={s.btnS} onPress={() => Linking.openURL('tel:' + ctx.settings.phone)}><Text style={s.btnSt}>📞 Call {ctx.settings.phone}</Text></Pressable>
+      <Text style={{ fontSize: 16, marginVertical: 10 }}>
+        {many ? <>Your list has products from <Text style={{ fontWeight: '800' }}>{links.length} sellers</Text>. Tap each button, then <Text style={{ fontWeight: '800' }}>press send in WhatsApp</Text>.</>
+          : <>WhatsApp has opened with your quote request ready. <Text style={{ fontWeight: '800' }}>Press send in WhatsApp</Text> to deliver it.</>}
+      </Text>
+      {links.map((l: WaLink) => (
+        <View key={l.url}>
+          <Pressable style={s.btnW} onPress={() => Linking.openURL(l.url)}><Text style={s.btnWt}>{many ? `WhatsApp ${l.name}` : 'Open WhatsApp again'}</Text></Pressable>
+          {l.phone ? <Pressable style={s.btnS} onPress={() => Linking.openURL('tel:' + l.phone)}><Text style={s.btnSt}>📞 Call {l.name}</Text></Pressable> : null}
+        </View>
+      ))}
+      {ctx.buyer ? <Pressable style={s.btnS} onPress={() => { ctx.back(); ctx.back(); ctx.go({ name: 'account' }); }}><Text style={s.btnSt}>👤 My requests</Text></Pressable> : null}
       <Pressable style={s.btnP} onPress={() => { ctx.back(); ctx.back(); }}><Text style={s.btnPt}>Back to the market</Text></Pressable>
-    </View>
+    </ScrollView>
+  );
+}
+
+/* buyer account: sign in / create account, then "My requests" with sellers' replies */
+function AccountScreen({ ctx }: any) {
+  const b: Buyer | null = ctx.buyer;
+  const [mode, setMode] = useState<'login' | 'register' | 'details'>('login');
+  const [f, setF] = useState<any>({ name: '', phone: '', password: '', password2: '', city: '', address: '', email: '', business: '' });
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const [quotes, setQuotes] = useState<any[] | null>(null);
+  const set = (k: string) => (v: string) => setF((x: any) => ({ ...x, [k]: v }));
+  const inp = (k: string, ph: string, extra: any = {}) => <TextInput value={f[k]} onChangeText={set(k)} placeholder={ph} placeholderTextColor="#999" style={s.input} {...extra} />;
+
+  const loadQuotes = useCallback(async () => {
+    try {
+      const r = await ctx.api('myquotes');
+      if (r.status === 401) { ctx.signOut(); return; }
+      setQuotes(r.d.quotes || []);
+    } catch { setMsg('Could not load your requests. Check your internet connection.'); setQuotes([]); }
+  }, [ctx.sid]);
+  useEffect(() => { if (b) loadQuotes(); }, [b?.phone]);
+
+  const submit = async () => {
+    setMsg('');
+    if (!phoneOk(f.phone)) { setMsg('Enter a valid Ethiopian phone number, e.g. 0911 234 567.'); return; }
+    if (f.password.length < 8) { setMsg('Password: at least 8 characters.'); return; }
+    if (mode === 'register') {
+      if (f.name.trim().length < 2) { setMsg('Please enter your name.'); return; }
+      if (f.password !== f.password2) { setMsg('The two passwords are not the same.'); return; }
+    }
+    setBusy(true);
+    try {
+      const r = await ctx.api(mode, mode === 'login' ? { phone: f.phone, password: f.password } : { name: f.name, phone: f.phone, password: f.password, city: f.city, address: f.address, email: f.email, business: f.business }, '');
+      if (r.ok && r.d.sid) { ctx.signIn(r.d.sid, r.d.buyer); setF((x: any) => ({ ...x, password: '', password2: '' })); }
+      else setMsg(r.d.error || 'Something went wrong. Please try again.');
+    } catch { setMsg('No internet connection. Please try again.'); }
+    setBusy(false);
+  };
+
+  const saveDetails = async () => {
+    setBusy(true); setMsg('');
+    try {
+      const r = await ctx.api('profile', { name: f.name, city: f.city, address: f.address, email: f.email, business: f.business });
+      if (r.ok && r.d.buyer) { ctx.setBuyer(r.d.buyer); setMode('login'); Alert.alert('Saved', 'Your details will fill in your next quote request.'); }
+      else if (r.status === 401) ctx.signOut(); else setMsg(r.d.error || 'Could not save.');
+    } catch { setMsg('No internet connection. Please try again.'); }
+    setBusy(false);
+  };
+
+  if (!b) return (
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+        <View style={{ flexDirection: 'row', gap: 8, marginBottom: 14 }}>
+          {[['login', 'Sign in'], ['register', 'Create account']].map(([k, l]) => (
+            <Pressable key={k} onPress={() => { setMode(k as any); setMsg(''); }} style={[s.chip, mode === k && s.chipon]}><Text style={[s.chiptxt, mode === k && { color: G }]}>{l}</Text></Pressable>
+          ))}
+        </View>
+        <Text style={s.h1n}>{mode === 'login' ? 'Welcome back' : 'Create your buyer account'}</Text>
+        <Text style={[s.csub, { marginVertical: 8 }]}>An account is optional. It fills in your details and shows the sellers' replies to your quote requests.</Text>
+        {mode === 'register' ? inp('name', 'Full name *') : null}
+        {inp('phone', 'Phone number * e.g. 0911 234 567', { keyboardType: 'phone-pad', autoComplete: 'tel' })}
+        {inp('password', mode === 'login' ? 'Password' : 'Password * (8+ characters)', { secureTextEntry: true, autoCapitalize: 'none' })}
+        {mode === 'register' ? <>
+          {inp('password2', 'Password again *', { secureTextEntry: true, autoCapitalize: 'none' })}
+          {inp('city', 'City / Town')}
+          {inp('address', 'Delivery address / area')}
+          {inp('business', 'Company / business (optional)')}
+          {inp('email', 'Email (optional)', { keyboardType: 'email-address', autoCapitalize: 'none' })}
+        </> : null}
+        {msg ? <Text style={s.err}>{msg}</Text> : null}
+        <Pressable style={[s.btnP, busy && { opacity: 0.6 }]} onPress={submit} disabled={busy}><Text style={s.btnPt}>{busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}</Text></Pressable>
+        {mode === 'login' ? <Text style={[s.csub, { marginTop: 12 }]}>Forgot your password? Call {ctx.settings.phone} and the market will reset it for you.</Text> : null}
+        <Pressable style={s.btnS} onPress={() => Linking.openURL(SITE + '/seller/')}><Text style={s.btnSt}>🏪 Want to sell? Open a seller account</Text></Pressable>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+
+  if (mode === 'details') return (
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+        <Text style={s.h1n}>My details</Text>
+        <Text style={[s.csub, { marginVertical: 8 }]}>Sign-in phone: {b.phone}. These details fill in your quote requests.</Text>
+        {inp('name', 'Full name')}{inp('city', 'City / Town')}{inp('address', 'Delivery address / area')}{inp('business', 'Company / business')}
+        {inp('email', 'Email', { keyboardType: 'email-address', autoCapitalize: 'none' })}
+        {msg ? <Text style={s.err}>{msg}</Text> : null}
+        <Pressable style={[s.btnP, busy && { opacity: 0.6 }]} onPress={saveDetails} disabled={busy}><Text style={s.btnPt}>{busy ? 'Saving…' : 'Save'}</Text></Pressable>
+        <Pressable style={s.btnS} onPress={() => setMode('login')}><Text style={s.btnSt}>Cancel</Text></Pressable>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+
+  return (
+    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }} refreshControl={<RefreshControl refreshing={false} onRefresh={loadQuotes} colors={[G]} />}>
+      <Text style={s.h1n}>Hello, {b.name.split(' ')[0]}</Text>
+      <View style={{ flexDirection: 'row', gap: 8, marginTop: 4 }}>
+        <Pressable style={[s.btnS, { flex: 1 }]} onPress={() => { setF((x: any) => ({ ...x, name: b.name, city: b.city, address: b.address, email: b.email, business: b.business })); setMode('details'); }}><Text style={s.btnSt}>My details</Text></Pressable>
+        <Pressable style={[s.btnS, { flex: 1 }]} onPress={() => Alert.alert('Sign out', 'Sign out of your account on this phone?', [{ text: 'Cancel', style: 'cancel' }, { text: 'Sign out', onPress: ctx.signOut }])}><Text style={s.btnSt}>Sign out</Text></Pressable>
+      </View>
+      <Text style={s.h2n}>My quote requests</Text>
+      {msg ? <Text style={s.err}>{msg}</Text> : null}
+      {quotes === null ? <ActivityIndicator color={G} style={{ marginTop: 20 }} /> : !quotes.length ? (
+        <View style={s.seller}><Text>You have not sent any quote requests yet.</Text><Pressable style={s.btnP} onPress={ctx.back}><Text style={s.btnPt}>Browse the market</Text></Pressable></View>
+      ) : quotes.map(q => (
+        <View key={q.id} style={[s.seller, { marginTop: 10 }]}>
+          <Text style={{ fontWeight: '800' }}>Request #{q.id} to {q.seller.name}</Text>
+          <Text style={s.csub}>{new Date(q.created * 1000).toLocaleString()} · {q.replied ? '✅ Seller replied' : '⏳ Waiting for reply'}</Text>
+          {q.items.map((x: any) => <Text key={x.id + '-' + x.qty} style={{ marginTop: 4 }}>• {x.name} × {x.qty}{x.price != null ? `  (listed ${money(x.price)} each)` : ''}</Text>)}
+          {q.replied ? (
+            <View style={s.reply}>
+              <Text style={{ fontWeight: '800' }}>Reply from {q.seller.name}{q.reply_total != null ? ` · Total offered: ${money(q.reply_total)}` : ''}</Text>
+              <Text style={{ marginTop: 4 }}>{q.reply}</Text>
+            </View>
+          ) : null}
+          <View style={{ flexDirection: 'row', gap: 16, marginTop: 8 }}>
+            <Pressable onPress={() => Linking.openURL(`https://wa.me/${q.seller.whatsapp}`)}><Text style={{ color: G, fontWeight: '700' }}>WhatsApp</Text></Pressable>
+            <Pressable onPress={() => Linking.openURL('tel:' + q.seller.phone)}><Text style={{ color: G, fontWeight: '700' }}>Call</Text></Pressable>
+          </View>
+        </View>
+      ))}
+    </ScrollView>
   );
 }
 
@@ -480,4 +663,6 @@ const s = StyleSheet.create({
   rdoton: { borderColor: G, backgroundColor: G },
   place: { backgroundColor: Y, borderRadius: 999, padding: 16, alignItems: 'center', marginTop: 18 },
   placet: { color: INK, fontWeight: '800', fontSize: 17 },
+  err: { backgroundColor: '#fdecea', color: '#8a1c14', padding: 10, borderRadius: 10, fontWeight: '600', marginTop: 4 },
+  reply: { backgroundColor: '#f0faf4', borderWidth: 1, borderColor: '#cfe9da', borderRadius: 10, padding: 10, marginTop: 8 },
 });
