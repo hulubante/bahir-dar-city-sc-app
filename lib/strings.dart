@@ -125,6 +125,13 @@ const Map<String, List<String>> _t = {
   'mc_fouls': ['Fouls', 'ጥፋቶች'],
   'mc_yellow_cards': ['Yellow cards', 'ቢጫ ካርዶች'],
   'mc_red_cards': ['Red cards', 'ቀይ ካርዶች'],
+  'fan_fund': ['Fan Fund', 'የደጋፊዎች ፈንድ'],
+  'fan_fund_title': ['Let’s make the club powerful', 'ክለባችንን እናጠንክር'],
+  'fan_fund_sub': ['Give directly to the club — from 10 ETB with telebirr, CBE Birr or card.', 'በቀጥታ ለክለቡ ይለግሱ — ከ10 ብር ጀምሮ በቴሌብር፣ በሲቢኢ ብር ወይም በካርድ።'],
+  'give_now': ['Give now', 'አሁን ይለግሱ'],
+  'my_account': ['My account & member card', 'መለያዬና የአባልነት ካርድ'],
+  'sign_up': ['Create an account', 'መለያ ይክፈቱ'],
+  'help': ['Help & questions', 'እገዛና ጥያቄዎች'],
 };
 
 String t(String key) {

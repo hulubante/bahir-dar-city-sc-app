@@ -7,6 +7,7 @@ import '../strings.dart';
 import '../ui.dart';
 import 'matches.dart';
 import 'news.dart';
+import 'web.dart';
 
 class HomeScreen extends StatefulWidget {
   final void Function(int tab) goTab;
@@ -82,6 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
                   if (offline) const OfflineBar(),
                   if (next != null) _nextCard(next!),
+                  _fundCard(),
                   if (last != null) ...[
                     SectionTitle(t('last_result'), action: t('see_all'), onAction: () => widget.goTab(1)),
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: MatchTile(last!)),
@@ -158,6 +160,41 @@ class _HomeScreenState extends State<HomeScreen> {
           if (s(mt['stadium']).isNotEmpty)
             Padding(padding: const EdgeInsets.only(top: 12),
                 child: Text(s(mt['stadium']), style: const TextStyle(color: Colors.white70, fontSize: 12))),
+        ]),
+      ),
+    );
+  }
+
+  Widget _fundCard() {
+    return GestureDetector(
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => WebScreen(title: t('fan_fund'), url: '${Api.site}/support'))),
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [navy, Color(0xFF16A34A)]),
+        ),
+        child: Row(children: [
+          Container(
+            width: 46, height: 46,
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+            child: const Icon(Icons.favorite, color: Color(0xFFDC2626)),
+          ),
+          const SizedBox(width: 12),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(t('fan_fund').toUpperCase(), style: const TextStyle(color: Colors.white70, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1)),
+            const SizedBox(height: 2),
+            Text(t('fan_fund_title'), style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 2),
+            Text(t('fan_fund_sub'), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+          ])),
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+            child: Text(t('give_now'), style: const TextStyle(color: navy, fontWeight: FontWeight.w800, fontSize: 12)),
+          ),
         ]),
       ),
     );

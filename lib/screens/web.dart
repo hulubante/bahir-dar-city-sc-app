@@ -21,7 +21,7 @@ class _WebScreenState extends State<WebScreen> {
 
   static const _inside = ['bahirdarcitysc.com', 'chapa.co', 'chapaservices.net'];
   /* hides the website's own bottom bar and install prompts, which the app already replaces */
-  static const _css = '.bdk-bnav,.bdk-app-bar,[data-bdk-app],.bdk-top{display:none!important}body{padding-bottom:0!important}';
+  static const _css = '.bdk-bnav,.bdk-app-bar,[data-bdk-app],.bdk-top,#bdkInvite{display:none!important}body{padding-bottom:0!important}#bdkHelp .th-fab{bottom:18px!important}#bdkHelp .th-win{bottom:84px!important}';
 
   @override
   void initState() {
@@ -33,7 +33,7 @@ class _WebScreenState extends State<WebScreen> {
         onProgress: (p) { if (mounted) setState(() => progress = p); },
         onPageStarted: (_) { if (mounted) setState(() => failed = false); },
         onPageFinished: (_) {
-          _c.runJavaScript("(function(){var s=document.getElementById('bdk-inapp');if(!s){s=document.createElement('style');s.id='bdk-inapp';s.textContent='$_css';document.head.appendChild(s);}document.documentElement.classList.add('bdk-standalone');})();");
+          _c.runJavaScript("(function(){var s=document.getElementById('bdk-inapp');if(!s){s=document.createElement('style');s.id='bdk-inapp';s.textContent='$_css';document.head.appendChild(s);}document.documentElement.classList.add('bdk-standalone');if(/[?&]help=1/.test(location.search)){var n=0,iv=setInterval(function(){var b=document.querySelector('#bdkHelp .th-fab');if(b&&!document.querySelector('#bdkHelp.open')){b.click();clearInterval(iv);}if(++n>40)clearInterval(iv);},250);}})();");
         },
         onWebResourceError: (e) {
           if (e.isForMainFrame == true && mounted) setState(() => failed = true);
