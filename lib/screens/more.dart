@@ -44,7 +44,7 @@ class _MoreScreenState extends State<MoreScreen> {
       body: ListView(padding: const EdgeInsets.only(bottom: 30), children: [
         const SizedBox(height: 8),
         card([
-          tile(Icons.favorite_border, t('fan_fund'), () => _web(t('fan_fund'), '/support')),
+          if (!playStore) tile(Icons.favorite_border, t('fan_fund'), () => _web(t('fan_fund'), '/support')),
           tile(Icons.badge_outlined, t('my_account'), () => _web(t('my_account'), '/userPage')),
           tile(Icons.person_add_alt, t('sign_up'), () => _web(t('sign_up'), '/signup')),
         ]),
@@ -85,6 +85,8 @@ class _MoreScreenState extends State<MoreScreen> {
         SectionTitle(t('about_app')),
         card([
           tile(Icons.public, t('website'), () => launchUrl(Uri.parse(Api.site), mode: LaunchMode.externalApplication)),
+          tile(Icons.privacy_tip_outlined, t('privacy'), () => _web(t('privacy'), '/privacy-policy')),
+          tile(Icons.person_remove_outlined, t('delete_account'), () => _web(t('delete_account'), '/delete-account')),
           const ListTile(
             title: Text('Bahir Dar City Sport Club', style: TextStyle(fontWeight: FontWeight.w700, color: navy)),
             subtitle: Text('ባሕር ዳር ከተማ ስፖርት ክለብ · Est. 1973 E.C.'),

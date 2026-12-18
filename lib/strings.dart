@@ -132,6 +132,8 @@ const Map<String, List<String>> _t = {
   'my_account': ['My account & member card', 'መለያዬና የአባልነት ካርድ'],
   'sign_up': ['Create an account', 'መለያ ይክፈቱ'],
   'help': ['Help & questions', 'እገዛና ጥያቄዎች'],
+  'privacy': ['Privacy policy', 'የግላዊነት ፖሊሲ'],
+  'delete_account': ['Delete my account', 'መለያዬን ሰርዝ'],
 };
 
 String t(String key) {

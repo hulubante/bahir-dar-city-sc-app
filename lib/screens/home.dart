@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../api.dart';
 import '../strings.dart';
 import '../ui.dart';
+import '../version.dart';
 import 'matches.dart';
 import 'news.dart';
 import 'web.dart';
@@ -83,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
                   if (offline) const OfflineBar(),
                   if (next != null) _nextCard(next!),
-                  _fundCard(),
+                  if (!playStore) _fundCard(),
                   if (last != null) ...[
                     SectionTitle(t('last_result'), action: t('see_all'), onAction: () => widget.goTab(1)),
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: MatchTile(last!)),

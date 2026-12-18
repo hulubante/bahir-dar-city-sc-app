@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../ui.dart';
+import '../version.dart';
 
 /// Shows a page of the club website inside the app (shop, membership, visit Bahir Dar).
 /// Payment pages stay inside; other websites, phone numbers and Telegram links open in their own apps.
@@ -21,7 +22,9 @@ class _WebScreenState extends State<WebScreen> {
 
   static const _inside = ['bahirdarcitysc.com', 'chapa.co', 'chapaservices.net'];
   /* hides the website's own bottom bar and install prompts, which the app already replaces */
-  static const _css = '.bdk-bnav,.bdk-app-bar,[data-bdk-app],.bdk-top,#bdkInvite{display:none!important}body{padding-bottom:0!important}#bdkHelp .th-fab{bottom:18px!important}#bdkHelp .th-win{bottom:84px!important}';
+  static const _css = '.bdk-bnav,.bdk-app-bar,[data-bdk-app],.bdk-top,#bdkInvite{display:none!important}body{padding-bottom:0!important}#bdkHelp .th-fab{bottom:18px!important}#bdkHelp .th-win{bottom:84px!important}'
+      /* Google Play build: no Fan Fund (donations) links */
+      '${playStore ? 'a[href="/support"],a[href^="/support?"],a[href$="bahirdarcitysc.com/support"]{display:none!important}' : ''}';
 
   @override
   void initState() {
@@ -43,6 +46,7 @@ class _WebScreenState extends State<WebScreen> {
           if (uri == null) return NavigationDecision.prevent;
           final web = uri.scheme == 'http' || uri.scheme == 'https';
           final ours = web && _inside.any((d) => uri.host == d || uri.host.endsWith('.$d'));
+          if (playStore && uri.path.startsWith('/support')) return NavigationDecision.prevent;
           if (ours) return NavigationDecision.navigate;
           launchUrl(uri, mode: LaunchMode.externalApplication);
           return NavigationDecision.prevent;

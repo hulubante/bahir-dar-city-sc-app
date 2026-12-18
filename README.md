@@ -13,3 +13,11 @@ Builds are signed with the club key when these repository secrets exist
 `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
 Without them the build is a test build that cannot be installed over the current app.
 Never commit the keystore or its passwords to this repository.
+
+## Google Play
+- The `.aab` in each build is the Google Play file. It targets Android 16 (API 36), as Play requires since 31 Aug 2026.
+- The Play build is made with `--dart-define=PLAY_STORE=true`: it leaves out the Fan Fund (Google Play only allows
+  donations outside Play billing for registered charities). The `.apk` files for bahirdarcitysc.com/app keep it.
+- Privacy policy: https://bahirdarcitysc.com/privacy-policy · Account deletion: https://bahirdarcitysc.com/delete-account
+  (both are also in the app under More).
+- Raise `version:` in pubspec.yaml (the number after `+` must go up) and `appVersion` in lib/version.dart for every Play upload.

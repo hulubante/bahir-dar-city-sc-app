@@ -27,6 +27,14 @@ s, n = re.subn(r'minSdk\s*=\s*flutter\.minSdkVersion', 'minSdk = 23', s)
 if n == 0 and 'minSdk = 23' not in s:
     die('minSdk line not found')
 
+# Google Play: new apps and updates must target Android 16 (API 36) or higher (since 31 Aug 2026)
+s, n = re.subn(r'targetSdk\s*=\s*flutter\.targetSdkVersion', 'targetSdk = maxOf(flutter.targetSdkVersion, 36)', s)
+if n == 0 and 'targetSdk = maxOf(' not in s:
+    die('targetSdk line not found')
+s, n = re.subn(r'compileSdk\s*=\s*flutter\.compileSdkVersion', 'compileSdk = maxOf(flutter.compileSdkVersion, 36)', s)
+if n == 0 and 'compileSdk = maxOf(' not in s:
+    die('compileSdk line not found')
+
 if 'signingConfigs {' not in s:
     s, n = re.subn(r'(\n\s*buildTypes\s*\{)', '''
     signingConfigs {
