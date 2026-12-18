@@ -96,9 +96,11 @@ jobs:
             On an Android phone, tap the .apk file below to download and install it:
             - Bahir-Dar-City-SC-${{ github.run_number }}.apk: almost all phones from about 2017 onwards.
             - Bahir-Dar-City-SC-${{ github.run_number }}-older-phones.apk: only if the first one says "App not installed" on an older phone.
+            - Bahir-Dar-City-SC-${{ github.run_number }}.aab: the Google Play file (upload it in Play Console; it cannot be installed on a phone directly).
           files: |
             out/Bahir-Dar-City-SC-${{ github.run_number }}.apk
             out/Bahir-Dar-City-SC-${{ github.run_number }}-older-phones.apk
+            out/Bahir-Dar-City-SC-${{ github.run_number }}.aab
 
       - uses: actions/upload-artifact@v4
         with:
