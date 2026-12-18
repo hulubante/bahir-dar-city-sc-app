@@ -68,4 +68,8 @@ for p in perms:
         x = x.replace('<application', f'<uses-permission android:name="{p}"/>\n    <application', 1)
 x = re.sub(r'android:label="[^"]*"', 'android:label="Bahir Dar SC"', x, count=1)
 m.write_text(x)
+# Android developer verification: proof that this signing key belongs to our Play Console account
+import shutil
+a = pathlib.Path('android/app/src/main/assets'); a.mkdir(parents=True, exist_ok=True)
+shutil.copy('tool/adi-registration.properties', a / 'adi-registration.properties')
 print('patch_android: ok')
