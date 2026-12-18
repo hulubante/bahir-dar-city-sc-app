@@ -31,8 +31,10 @@ jobs:
       - name: Club icons
         run: |
           mkdir -p assets
-          curl -fsSL https://bahirdarcitysc.com/app-icon-512.png -o assets/crest.png
           pip install --quiet pillow
+          # the crest from the website; if the site refuses the build server, use the copy kept in tool/crest.png
+          curl -fsSL --retry 2 https://bahirdarcitysc.com/app-icon-512.png -o assets/crest.png || true
+          python3 -c "from PIL import Image; Image.open('assets/crest.png').verify()" 2>/dev/null || { echo "::warning::Crest download failed, using tool/crest.png"; cp tool/crest.png assets/crest.png; }
           python3 tool/make_icons.py
 
       - name: Android settings
