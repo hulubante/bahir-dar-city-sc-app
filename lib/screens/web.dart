@@ -24,7 +24,7 @@ class _WebScreenState extends State<WebScreen> {
   /* hides the website's own bottom bar and install prompts, which the app already replaces */
   static const _css = '.bdk-bnav,.bdk-app-bar,[data-bdk-app],.bdk-top,#bdkInvite{display:none!important}body{padding-bottom:0!important}#bdkHelp .th-fab{bottom:18px!important}#bdkHelp .th-win{bottom:84px!important}'
       /* Google Play build: no Fan Fund (donations) links */
-      '${playStore ? 'a[href="/support"],a[href^="/support?"],a[href$="bahirdarcitysc.com/support"]{display:none!important}' : ''}';
+      '${playStore ? 'a[href="/support"],a[href^="/support?"],a[href\$="bahirdarcitysc.com/support"]{display:none!important}' : ''}';
 
   @override
   void initState() {
